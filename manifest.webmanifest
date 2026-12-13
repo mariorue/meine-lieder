@@ -1,0 +1,18 @@
+{
+  "name": "Meine Lieder – Blockflöte, Keyboard, Gitarre",
+  "short_name": "Meine Lieder",
+  "description": "Weihnachts-, Kinderlieder und Klassiker mit Farben, Griffen und Mitspielen – und eigene Lieder.",
+  "lang": "de",
+  "start_url": "./index.html#liste",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#c8102e",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

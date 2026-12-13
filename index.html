@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachts- und Kinderlieder für Blockflöte, Keyboard und Gitarre</title>
+<meta name="claude:search" content="Kindgerechte Übungsseite mit 44 Weihnachts-, Winter-, Kinderliedern und bekannten Klassikern für Sopranblockflöte, Keyboard und Gitarre mit Akkordgriffen und Kapodaster. Jede Note hat dieselbe Farbe wie die markierte Taste am Keyboard; man wählt oben Blockflöte oder Keyboard und sieht dazu Griffbilder oder eine Mini-Tastatur. Lieder lassen sich anhören, die aktuelle Note leuchtet auf. Für das Tablet gemacht.">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#1d1a18;--soft:#f6f1ea;--line:#3a3530;--red:#c8102e;--green:#1f6b4a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+button{font:600 17px Fredoka,sans-serif;border:0;border-radius:14px;padding:10px 16px;min-height:48px;cursor:pointer;color:var(--ink);background:var(--soft)}
+button:focus-visible,a:focus-visible{outline:3px solid #1d1a18;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<meta name="robots" content="noindex, nofollow">
+<style>@font-face{font-family:Fredoka;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Fredoka;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Fredoka;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format('woff2')}@font-face{font-family:Nunito;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Nunito;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}@font-face{font-family:Nunito;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c8102e">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+
+<style>
+.top{background:var(--red);color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.top h1{font-size:clamp(22px,3.2vw,32px)}
+.top h1 a{color:#fff;text-decoration:none}
+.mode{display:flex;background:rgba(255,255,255,.18);border-radius:16px;padding:4px;gap:4px}
+.mode button{background:transparent;color:#fff;min-width:118px;font-size:18px}
+.mode button[aria-pressed=true]{background:#fff;color:var(--red)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <h1><a href="#liste">🎄 Meine Lieder</a></h1>
+    <div class="mode" role="group" aria-label="Instrument">
+      <button id="m-flute" aria-pressed="true">Blockflöte</button>
+      <button id="m-kb" aria-pressed="false">Keyboard</button>
+      <button id="m-git" aria-pressed="false">Gitarre</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.list{padding-top:22px;padding-bottom:140px}
+.list h2{font-size:24px;margin:18px 0 10px}
+.list .intro{margin:0 0 6px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left;padding:16px;border-radius:20px;background:var(--soft);border-left:10px solid var(--lc);min-height:120px}
+.card b{font:600 20px/1.15 Fredoka,sans-serif}
+.card small{font-size:14px;opacity:.8}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 7px;border-radius:999px;font:700 14px Fredoka,sans-serif;border:1.5px solid rgba(0,0,0,.18)}
+.lv{letter-spacing:2px}
+.extra{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+</style>
+<main id="liste" class="list wrap" hidden>
+  <p class="intro">Tippe auf ein Lied. Oben wählst du, ob du <b>Blockflöte</b>, <b>Keyboard</b> oder <b>Gitarre</b> spielst – alle passen zusammen. Die Farben sind auf beiden gleich: Gleiche Farbe = gleicher Ton = gleiche Taste. Ein ↑ heißt: die schwarze Taste rechts daneben.</p>
+  <div class="extra" style="margin:10px 0 0"><button data-oact="jump">⭐ Meine eigenen Lieder</button><button data-oact="new">＋ Neues Lied eintragen</button></div>
+  <div id="groups"></div>
+  <div class="extra"><button data-go="griffe">Alle Griffe und Tasten ansehen</button></div>
+<p style="margin:28px 0 0;font-size:13px;opacity:.7;max-width:820px">Offenlegung gemäß § 25 Mediengesetz: Mario Rührnößl, St. Leonhard bei Freistadt. Private, nicht kommerzielle Liederseite für die Familie.</p>
+</main>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e7dfd4;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:8px;padding-bottom:8px}
+.bar .t{flex:1 1 220px;font:600 20px/1.15 Fredoka,sans-serif;padding:0 6px}
+.bar .play{background:var(--sc);color:#fff;min-width:130px}
+.bar .mitbtn{background:#c8102e;color:#fff;min-width:150px}
+.bar .grp{display:flex;gap:8px;flex-wrap:wrap}
+.song{padding-top:16px;padding-bottom:170px}
+.info{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:2px 0 10px;font-size:15px}
+.info .tag{background:var(--soft);border-radius:999px;padding:4px 12px}
+.hint{margin:0 0 12px;font-size:16px;max-width:820px}
+.uses{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.uses .chip{height:40px;min-width:40px;font-size:17px;cursor:pointer}
+.line{margin:0 0 4px;overflow-x:auto}
+.line svg{display:block;height:auto;max-width:none}
+.note{cursor:pointer}
+.note .bub{transition:transform .12s}
+.note.on .bub{transform:scale(1.22)}
+.note.on .hl{opacity:1}
+.hl{opacity:0}
+.rst.on .rh{fill-opacity:.14}
+.syl{font:700 15px Nunito,sans-serif;fill:#1d1a18}
+.stf{stroke:#3a3530;stroke-width:1.3;opacity:.5}
+.lt{font:700 16px Fredoka,sans-serif;pointer-events:none}
+.credit{font-size:14px;opacity:.75;margin:10px 0 0}
+.gopt{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 10px}
+.seg2{display:flex;background:var(--soft);border-radius:14px;padding:3px;gap:3px}
+.seg2 button{background:transparent;min-height:42px;font-size:16px}
+.seg2 button[aria-pressed=true]{background:#1d1a18;color:#fff}
+.capinfo{font-size:15px;max-width:640px}
+.pat{font:700 20px Fredoka,sans-serif;letter-spacing:4px;color:#c8102e}
+.chords{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.chd{background:var(--soft);border-radius:16px;padding:8px 8px 6px;display:flex;flex-direction:column;align-items:center;cursor:pointer;min-width:120px}
+.chd b{font:700 20px Fredoka,sans-serif}
+.chd small{font-size:12px}
+.lvl{border-radius:999px;padding:1px 8px;font-weight:700}
+.l0{background:#dff1e7}.l1{background:#fff1c2}.l2,.l3{background:#fbe3e7}
+</style>
+<section id="lied" hidden>
+  <div class="bar">
+    <div class="wrap">
+      <button data-go="liste" aria-label="Zur Liederliste">☰ Lieder</button>
+      <button id="prev" aria-label="Voriges Lied">◀</button>
+      <div class="t" id="stitle"></div>
+      <button id="next" aria-label="Nächstes Lied">▶</button>
+      <div class="grp">
+        <button class="mitbtn" id="mitopen">🎵 Mitspielen</button>
+        <button class="play" id="play">▶ Anhören</button>
+        <button id="slow">Langsam</button>
+        <button id="stop">■ Stopp</button>
+      </div>
+    </div>
+  </div>
+  <div class="song wrap" id="songbody"></div>
+</section>
+
+<style>
+.gr{padding-top:22px;padding-bottom:160px}
+.gr h2{font-size:28px;margin:0 0 6px}
+.gr p{max-width:820px;margin:4px 0 14px}
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.g{background:var(--soft);border-radius:18px;padding:12px 8px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.g small{font-size:13px;line-height:1.3}
+.g i{font-style:normal;font-size:12px;opacity:.75}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin:14px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend em{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}
+.kbbig{overflow-x:auto;background:var(--soft);border-radius:18px;padding:14px}
+.kbbig svg{display:block;width:100%;min-width:640px;height:auto}
+</style>
+<section id="griffe" class="gr wrap" hidden>
+  <div class="extra" style="margin:14px 0 4px"><button data-go="liste" aria-label="Zurück zur Liederliste">☰ Zurück zu den Liedern</button></div>
+  <div id="grbody"></div>
+</section>
+<style>
+.ownh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 10px}
+.ownh h2{margin:0!important}
+.addcard{border-left-color:#1d1a18!important;border:2px dashed #b9ad9f;background:#fff;justify-content:center}
+.addcard b{font-size:21px}
+.owntools{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}
+.ownnote{font-size:15px;background:#fff6db;border-radius:14px;padding:10px 14px;margin:0 0 12px;max-width:820px}
+.ownnote button{min-height:40px;padding:6px 12px;font-size:15px;margin:6px 6px 0 0;background:#fff}
+.ownbar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+button.warn{background:#c8102e!important;color:#fff!important}
+.ed{padding-top:14px;padding-bottom:30px}
+.edmsg{border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:700;max-width:860px}
+.edmsg.ok{background:#dff1e7}.edmsg.bad{background:#fbe3e7}.edmsg.info{background:#fff6db}
+.edset{background:var(--soft);border-radius:18px;padding:12px 14px;margin:0 0 12px}
+.edset summary{font:600 19px Fredoka,sans-serif;cursor:pointer;min-height:36px;display:flex;align-items:center}
+.edgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 14px;margin-top:8px}
+.edgrid label{display:flex;flex-direction:column;gap:3px;font-size:14px;font-weight:700}
+.edgrid .wide{grid-column:1/-1}
+.ed input[type=text],.ed select,.edpad input[type=text],.dlg textarea,.dlg input[type=text]{font:600 17px Nunito,sans-serif;border:1.5px solid #cfc4b6;border-radius:12px;padding:9px 12px;min-height:46px;background:#fff;color:var(--ink);width:100%}
+.edhelp{font-size:15px;margin:0 0 12px;max-width:900px}
+.edhelp summary{font-weight:800;cursor:pointer;min-height:36px;display:flex;align-items:center}
+.edhelp ol{margin:6px 0 0;padding-left:22px}
+.edline{border:2px solid transparent;border-radius:16px;padding:6px 8px 2px;margin:0 0 8px}
+.edline.act{border-color:#3b2fa8;background:#f7f6ff}
+.edlh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px}
+.edlh b{font:600 17px Fredoka,sans-serif}
+.edlh button{min-height:40px;padding:6px 12px;font-size:15px}
+.edlh .cnt{opacity:.75}
+.edempty{border:2px dashed #cfc4b6;border-radius:14px;padding:18px;text-align:center;color:#6b625a;margin:6px 0;cursor:pointer}
+.edwarn{font-size:14px;color:#a10d26;font-weight:700;margin:2px 0 4px}
+.edcaret{font-size:13px;color:#3b2fa8;font-weight:800;margin:0 0 4px}
+.edline .line{cursor:pointer}
+.edtot{font-size:14px;opacity:.8;margin:4px 0 0}
+.edpad{position:sticky;bottom:0;z-index:15;background:#fff;border-top:1px solid #e7dfd4;box-shadow:0 -6px 18px rgba(0,0,0,.08)}
+.edpad .wrap{padding-top:8px;padding-bottom:10px;display:flex;flex-direction:column;gap:8px}
+.edrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.edrow button{min-height:46px;padding:6px 10px;font-size:15px}
+.edlen button{display:inline-flex;align-items:center;gap:2px;padding:4px 8px}
+.edlen button[aria-pressed=true],.edrow button.on{background:#1d1a18;color:#fff}
+.edlen button[aria-pressed=true] svg *{stroke:#fff}
+.edlen button[aria-pressed=true] svg .hd{fill:#fff}
+.edlen button[aria-pressed=true] svg .hh{fill:#1d1a18}
+.edlen small{font-size:12px;font-weight:700}
+.edsel{background:#f7f6ff;border-radius:14px;padding:6px 8px}
+.edsel .lab{font-weight:800;font-size:15px}
+.edsel input[type=text]{width:150px;min-height:44px}
+.edsep{width:1px;align-self:stretch;background:#e7dfd4;margin:0 2px}
+.edpiano{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));grid-template-rows:40px 52px;gap:4px 2px}
+.edpiano button{min-height:0;padding:0;border-radius:10px;font:700 15px Fredoka,sans-serif;border:1.5px solid rgba(0,0,0,.22);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.edpiano button:active{transform:translateY(2px);box-shadow:none}
+.edpiano .bk{border:2.5px solid #1d1a18}
+.edpiano .nu{opacity:.92}
+.edpiano .tip{grid-column:1/-1;font-size:12px;opacity:.7}
+.edpiano.pics{grid-template-rows:auto auto}
+.edpiano.pics button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:3px 0 2px;gap:1px;line-height:1.05}
+.edpiano .ms{display:block;width:calc(100% - 8px);max-width:74px;height:auto;background:#fff;border-radius:6px}
+.edpiano.pics button>span{font-size:14px}
+.edpiano .sg{box-shadow:0 0 0 3px #fff inset,0 2px 0 rgba(0,0,0,.18)}
+.edpiano .tool{background:var(--soft)!important;color:var(--ink)!important;border:1.5px solid #cfc4b6;font:700 22px Fredoka,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.05}
+.edpiano .tool small{font:700 12px Nunito,sans-serif}
+.edpiano .tool[aria-pressed=true]{background:#1d1a18!important;color:#fff!important}
+@media (max-width:600px){.edpiano .tool small{display:none}.edpiano .tool{font-size:15px}.edpiano .ms,#edpics{display:none!important}.edpiano.pics{grid-template-rows:36px 46px}.edpiano.pics button{justify-content:center}}
+@media (max-width:600px){.edpiano button{font-size:11px;letter-spacing:-.3px;border-radius:7px}.edpiano:not(.pics){grid-template-rows:36px 46px}.edpiano .ms{border-radius:3px}.edrow button{font-size:14px;padding:4px 8px}.edlen small{display:none}.edlen{width:100%;flex-wrap:nowrap!important}.edlen button{flex:1 1 0;justify-content:center;padding:2px}.edlen+.edsep{display:none}#eigen .bar .t{display:none}#eigen .bar button{padding:8px 11px}#eigen .bar .play{min-width:0}.edtx{display:none}#eigen .bar .grp{margin-left:auto}#eigen .bar .wrap{gap:6px}}
+.dlgw{position:fixed;inset:0;z-index:60;background:rgba(29,26,24,.45);display:flex;align-items:center;justify-content:center;padding:14px}
+.dlg{background:#fff;border-radius:22px;padding:18px 20px;max-width:620px;width:100%;max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.dlg h3{font-size:22px}
+.dlg p{margin:0;font-size:15px}
+.dlg textarea{min-height:120px;resize:vertical;font-size:16px}
+.dlg .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dlg .row button[aria-pressed=true]{background:#1d1a18;color:#fff}
+.dlg .roots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.dlg .roots button{padding:6px 4px}
+.dlg .cprev{display:flex;align-items:center;gap:14px;min-height:120px}
+.dlg .cprev b{font:700 34px Fredoka,sans-serif}
+.dlg .cnt{font-weight:800}
+.dlg .cnt.bad{color:#a10d26}.dlg .cnt.ok{color:#1f6b4a}
+.dlg .pri{background:#1d1a18;color:#fff}
+</style>
+<section id="eigen" hidden>
+  <div class="bar">
+    <div class="wrap">
+      <button id="edback" aria-label="Zur Liederliste">☰ Lieder</button>
+      <div class="t" id="edtitle">✏️ Eigenes Lied</div>
+      <div class="grp">
+        <button id="edplay" class="play" style="--sc:#3b2fa8" aria-label="Anhören">▶<span class="edtx"> Anhören</span></button>
+        <button id="edstop" aria-label="Stopp">■<span class="edtx"> Stopp</span></button>
+        <button id="edsave" class="mitbtn">💾 Speichern</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap ed">
+    <p id="edmsg" class="edmsg" hidden></p>
+    <details class="edset" id="edsetbox" open>
+      <summary>Liedangaben</summary>
+      <div class="edgrid">
+        <label class="wide">Titel des Liedes *<input type="text" id="edT" maxlength="80" placeholder="z. B. Mein Weihnachtslied" autocomplete="off"></label>
+        <label>Takt<select id="edTime"><option value="4/4">4/4 (vier Viertel)</option><option value="3/4">3/4 (drei Viertel)</option><option value="2/4">2/4 (zwei Viertel)</option><option value="2/2">2/2 (alla breve)</option><option value="6/8">6/8 (sechs Achtel)</option><option value="3/8">3/8 (drei Achtel)</option></select></label>
+        <label>Auftakt (Töne vor dem 1. Taktstrich)<select id="edPick"></select></label>
+        <label>Tempo<select id="edBpm"><option value="140">sehr ruhig</option><option value="160">ruhig</option><option value="190">mittel</option><option value="220">flott</option><option value="260">schnell</option></select></label>
+        <label>Vorzeichen am Zeilenanfang<select id="edSig"><option value="0">keine</option><option value="1">1 ♯ (fis) – z. B. G-Dur</option><option value="2">2 ♯ (fis, cis) – z. B. D-Dur</option><option value="3">3 ♯ (fis, cis, gis) – A-Dur</option><option value="4">4 ♯ (fis, cis, gis, dis) – E-Dur</option><option value="-1">1 ♭ (b) – z. B. F-Dur</option><option value="-2">2 ♭ (b, es) – B-Dur, g-Moll</option><option value="-3">3 ♭ (b, es, as) – Es-Dur</option></select></label>
+        <label>Tonart (freiwillig)<input type="text" id="edKey" maxlength="20" placeholder="z. B. G-Dur" autocomplete="off"></label>
+        <label class="wide">Woher? (freiwillig)<input type="text" id="edSrc" maxlength="80" placeholder="z. B. Liederbuch, Seite 12" autocomplete="off"></label>
+      </div>
+    </details>
+    <details class="edhelp" id="edhelpbox">
+      <summary>So trägst du ein Lied ein</summary>
+      <ol>
+        <li>Oben die <b>Vorzeichen</b> einstellen, die im Buch am Anfang jeder Zeile stehen (♯ oder ♭). Dann passen die Tasten automatisch – bei einem ♯ wird aus f zum Beispiel fis↑.</li>
+        <li>Unten die <b>Länge</b> wählen (Viertel, Achtel …), dann die <b>Taste</b> tippen, deren Notenbild genauso aussieht wie die Note im Buch: gleiche Linie oder gleicher Zwischenraum. Jeder Ton kommt hinter den markierten Ton.</li>
+        <li>Steht im Buch direkt vor einer Note ein <b>♯</b> oder <b>♭</b>: obere Tastenreihe. Steht ein <b>♮</b> davor: erst rechts oben <b>♮</b> tippen, dann die Taste. Mit <b>🎼</b> schaltest du die Notenbilder auf den Tasten aus und ein.</li>
+        <li><b>Taktstriche</b> setzt die Seite von selbst – wähle nur oben den richtigen Takt und Auftakt.</li>
+        <li>Am Ende einer Notenzeile im Buch: <b>↵ Neue Zeile</b>.</li>
+        <li>Den <b>Liedtext</b> trägst du am schnellsten mit <b>✎ Text</b> bei jeder Zeile ein, oder Silbe für Silbe im Feld „Silbe“ (Enter springt zum nächsten Ton).</li>
+        <li><b>Akkorde</b> für die Gitarre: Ton antippen und unten <b>Akkord</b> wählen – genau bei dem Ton, über dem er im Buch steht.</li>
+        <li>Falscher Ton? Antippen und <b>✎ Ändern</b> einschalten, dann Taste oder Länge tippen. <b>↶</b> macht den letzten Schritt rückgängig.</li>
+        <li>Zum Schluss <b>💾 Speichern</b>. Dein Lied steht dann in der Liste unter „Meine eigenen Lieder“ – mit Farben, Griffen und Mitspielen.</li>
+      </ol>
+    </details>
+    <div id="edlines"></div>
+    <p class="edtot" id="edtot"></p>
+  </div>
+  <div class="edpad" id="edpad">
+    <div class="wrap">
+      <div class="edrow edsel" id="edsel" hidden></div>
+      <div class="edrow">
+        <span class="edrow edlen" role="group" aria-label="Notenlänge" id="edlen"></span>
+        <span class="edsep"></span>
+        <button id="edrest">Pause</button>
+        <button id="ednl">↵ Neue Zeile</button>
+        <button id="edundo" aria-label="Rückgängig">↶</button>
+        <button id="eddel" aria-label="Markierten Ton löschen">⌫</button>
+
+      </div>
+      <div class="edpiano" id="edpiano" role="group" aria-label="Töne"></div>
+    </div>
+  </div>
+</section>
+<div class="dlgw" id="dlgw" hidden><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
+
+
+<style>
+.mit{position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+.mit .mt{display:flex;align-items:center;gap:10px;padding:6px 14px;background:var(--red);color:#fff}
+.mit .mt button{min-height:40px}
+.mit .mt b{flex:1;font:600 20px/1.15 Fredoka,sans-serif}
+.mit .mt button{background:rgba(255,255,255,.2);color:#fff}
+.mit .stage{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px;padding:8px 14px;min-height:0;overflow:hidden}
+.mit .lines{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:0;overflow:hidden;cursor:pointer}
+.mit .lines svg{display:block;max-width:none;height:auto}
+.mit #mnext{opacity:.45}
+.mit .lbl{font-size:13px;font-weight:700;opacity:.6;margin:0}
+.mit .side{background:var(--soft);border-radius:22px;padding:10px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:0}
+.mit .bigb{flex:none;width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 44px Fredoka,sans-serif;border:2px solid rgba(0,0,0,.15)}
+.mit .nm{font:600 20px Fredoka,sans-serif}
+.mit .nx{display:flex;align-items:center;gap:8px;font-size:14px}
+.mit .vrow{display:flex;align-items:center;justify-content:center;gap:10px;max-width:100%}
+.mit .vcol{display:flex;flex-direction:column;align-items:center;gap:8px}
+.mit .vnext{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px;border:2px dashed #c9bfb3;border-radius:14px;background:#fff}
+.mit .vlab{font:700 13px Nunito,sans-serif;color:#3a3530;display:flex;flex-direction:column;align-items:center;gap:4px}
+.mit .ctrl{position:relative;z-index:3;background:#fff;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 14px 10px;border-top:1px solid #e7dfd4}
+.mit .seg{display:flex;background:var(--soft);border-radius:14px;padding:3px;gap:3px}
+.mit .seg button{background:transparent;min-height:42px;padding:6px 11px;font-size:15px}
+.mit .seg button[aria-pressed=true]{background:#1d1a18;color:#fff}
+.mit .go{background:#1f6b4a;color:#fff;min-width:140px;font-size:19px}
+.mit .tempo{display:flex;align-items:center;gap:8px;font:600 15px Fredoka,sans-serif}
+.mit input[type=range]{width:160px;height:32px;accent-color:#c8102e}
+.mit .count{z-index:2;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 160px Fredoka,sans-serif;color:#c8102e;pointer-events:none;background:rgba(255,255,255,.45)}
+@media(max-width:820px){.mit .stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.mit .side{flex-direction:row;flex-wrap:wrap;padding:10px}.mit .bigb{width:70px;height:70px;font-size:28px}}
+</style>
+<div class="mit" id="mit" hidden role="dialog" aria-label="Mitspielen">
+  <div class="mt"><b id="mtitle"></b><button id="mclose" aria-label="Mitspielen beenden">✕ Schließen</button></div>
+  <div class="stage">
+    <div class="lines" id="mlines">
+      <div><p class="lbl" id="mlnum"></p><div id="mcur"></div></div>
+      <div><p class="lbl">Danach:</p><div id="mnext"></div></div>
+    </div>
+    <div class="side">
+      <div class="bigb" id="mbig"></div>
+      <div class="nm" id="mname"></div>
+      <div id="mvis"></div>
+      <div class="nx" id="mnx"></div>
+      <div id="mbeat" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="ctrl">
+    <button class="go" id="mgo">▶ Los</button>
+    <button id="mback" aria-label="Zurück" hidden>◀</button>
+    <button class="go" id="mstep" hidden>Weiter ▶</button>
+    <button id="mprevl">◀ Zeile</button>
+    <button id="mnextl">Zeile ▶</button>
+    <div class="seg" role="group" aria-label="Modus"><button data-mm="auto">Automatisch</button><button data-mm="step">Schritt für Schritt</button></div>
+    <label class="tempo" id="mtempow">Tempo <input type="range" id="mtempo" min="40" max="100" step="5" value="70"><span id="mtv">70 %</span></label>
+    <div class="seg" role="group" aria-label="Ton"><button data-ms="on">Ton an</button><button data-ms="low">leise</button><button data-ms="off">aus</button></div>
+    <div class="seg" role="group" aria-label="Metronom"><button data-mk="1">Klick an</button><button data-mk="0">aus</button></div>
+    <div class="seg" role="group" aria-label="Gitarre hören" id="mgseg"><button data-mg="1">Gitarre an</button><button data-mg="0">aus</button></div>
+  </div>
+  <div class="count" id="mcount" hidden></div>
+</div>
+
+<style>
+.tk{position:fixed;right:14px;bottom:14px;z-index:30;background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:12px 14px;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 28px)}
+.tk .big{width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 28px Fredoka,sans-serif;flex:none;border:2px solid rgba(0,0,0,.15)}
+.tk .tx{font-size:14px;max-width:180px;line-height:1.3}
+.tk .tx b{font:600 18px Fredoka,sans-serif;display:block}
+.tk .vis svg{display:block}
+.tk .x{position:absolute;top:-10px;right:-10px;min-height:34px;width:34px;padding:0;border-radius:50%;background:#1d1a18;color:#fff;font-size:16px}
+@media(max-width:600px){.tk{left:8px;right:8px;bottom:8px;flex-wrap:wrap;gap:8px}.tk .big{width:52px;height:52px;font-size:22px}.tk .vis{flex:1 1 200px}.tk .vis svg{width:100%;height:auto;max-height:120px}.tk .tx{max-width:none;flex:1 1 100%}}
+</style>
+<aside class="tk" id="tk" hidden aria-live="polite">
+  <button class="x" id="tkx" aria-label="Ton-Karte schließen">✕</button>
+  <div class="big" id="tkb"></div>
+  <div class="vis" id="tkv"></div>
+  <div class="tx" id="tkt"></div>
+</aside>
+
+<script>
+const SONGS=[
+ {id:'jingle',chords:['0:G', '', '0:C 4:G', '0:A7 4:D7', '0:G', '', '0:C 4:G', '0:D7 4:G'],title:'Jingle Bells',key:'G-Dur',time:'4/4',bar:8,pickup:0,bpm:200,level:1,
+  credit:'Text und Melodie: James Lord Pierpont (1857) · Refrain im englischen Original',
+  hint:'Der bekannte Refrain im englischen Original. Fast immer H – das leichteste Lied zum Anfangen.',
+  lines:[
+   'h1:2:Jin h1:2:gle h1:4:bells, | h1:2:jin h1:2:gle h1:4:bells,',
+   'h1:2:Jin d2:2:gle g1:3:all a1:1:the | h1:6:way! _:2',
+   'c2:2:Oh c2:2:what c2:3:fun c2:1:it | c2:2:is h1:2:to h1:2:ride h1:1:in h1:1:a',
+   'h1:2:one a1:2:horse a1:2:o h1:2:pen | a1:4:sleigh, d2:4:hey!',
+   'h1:2:Jin h1:2:gle h1:4:bells, | h1:2:jin h1:2:gle h1:4:bells,',
+   'h1:2:Jin d2:2:gle g1:3:all a1:1:the | h1:6:way! _:2',
+   'c2:2:Oh c2:2:what c2:3:fun c2:1:it | c2:2:is h1:2:to h1:2:ride h1:1:in h1:1:a',
+   'd2:2:one d2:2:horse c2:2:o a1:2:pen | g1:8:sleigh!'
+  ]},
+ {id:'jinglefull',title:'Jingle Bells (mit Strophe)',key:'G-Dur',time:'2/2',bar:8,pickup:0,bpm:260,level:3,
+  credit:'James Lord Pierpont (1857) · wie im Liederbuch von Franz Moser',
+  hint:'Erst die Strophe „Dashing through the snow“, dann der bekannte Refrain. Für den Anfang gibt es Jingle Bells auch nur mit Refrain (Lied 1).',
+  lines:[
+   "d1:2:Dash:G h1:2:ing a1:2:thro’ g1:2:the | d1:6:snow, d1:1:in d1:1:a | d1:2:one h1:2:horse a1:2:o g1:2:pen | e1:6:sleigh.:C _:2",
+   "e1:2:O’er:C c2:2:the h1:2:fields a1:2:we | fis1:6:go,:D7 _:2 | d2:2:laugh d2:2:ing c2:2:all a1:2:the | h1:6:way.:G _:2",
+   "d1:2:Bells:G h1:2:on a1:2:bob g1:2:tail | d1:6:ring, d1:2:they’re | d1:2:mak h1:2:ing a1:2:spi g1:2:rits | e1:6:bright,:C e1:2:what",
+   "e1:2:fun:C c2:2:it h1:2:is a1:2:to | d2:2:ride:D7 d2:2:and d2:2:sing d2:2:a | e2:2:sleigh d2:2:ing c2:2:song a1:2:to | g1:6:night!:G _:2",
+   "h1:2:Jin:G h1:2:gle h1:4:bells, | h1:2:jin h1:2:gle h1:4:bells, | h1:2:Jin d2:2:gle g1:3:all a1:1:the | h1:6:way! _:2",
+   "c2:2:Oh:C c2:2:what c2:3:fun c2:1:it | c2:2:is:G h1:2:to h1:2:ride h1:1:in h1:1:a | h1:2:one:A7 a1:2:horse a1:2:o h1:2:pen | a1:4:sleigh,:D7 d2:4:hey!",
+   "h1:2:Jin:G h1:2:gle h1:4:bells, | h1:2:jin h1:2:gle h1:4:bells, | h1:2:Jin d2:2:gle g1:3:all a1:1:the | h1:6:way! _:2",
+   "c2:2:Oh:C c2:2:what c2:3:fun c2:1:it | c2:2:is:G h1:2:to h1:2:ride h1:1:in h1:1:a | d2:2:one:D7 d2:2:horse c2:2:o a1:2:pen | g1:8:sleigh!:G"
+  ]},
+ {id:'wewish',title:'We Wish You a Merry Christmas',key:'G-Dur',time:'3/4',bar:6,pickup:2,bpm:200,level:2,
+  credit:'England · wie im Liederbuch von Franz Moser',
+  hint:'Mit dem zweiten Teil „Good tidings“. Fast so leicht wie Jingle Bells – auch auf Englisch. Neu ist nur das fis (↑) und das tiefe d und e.',
+  lines:[
+   'd1:2:We | g1:2:wish:G g1:1:you a1:1:a g1:1:mer fis1:1:ry | e1:2:Christ:C e1:2:mas, e1:2:we',
+   'a1:2:wish:A a1:1:you h1:1:a a1:1:mer g1:1:ry | fis1:2:Christ:D d1:2:mas, d1:2:we',
+   'h1:2:wish:G h1:1:you c2:1:a h1:1:mer a1:1:ry | g1:2:Christ:Em e1:2:mas d1:1:and d1:1:a',
+   'e1:2:hap:C a1:2:py fis1:2:New:D | g1:4:Year!:G d1:2:Good',
+   'g1:2:tid:G g1:2:ings g1:2:we | fis1:4:bring:D fis1:2:to | g1:2:you:Em fis1:2:and e1:2:your | d1:4:kin.:D a1:2:We',
+   'h1:2:wish:G a1:1:you a1:1:a g1:1:mer g1:1:ry | d2:2:Christ d1:2:mas d1:1:and d1:1:a | e1:2:hap:C a1:2:py fis1:2:New:D | g1:4:Year!:G _:2'
+  ]},
+ {id:'schneefloeckchen',title:'Schneeflöckchen, Weißröckchen',key:'C-Dur',time:'3/4',bar:6,pickup:2,bpm:190,level:2,
+  credit:'Text: Hedwig Haberkern (1869) · Melodie: Volksweise',
+  hint:'Geht wie eine Treppe auf und ab, von c bis C. Zwei Zeilen mit genau gleichem Rhythmus.',
+  lines:[
+   'e1:1:Schnee f1:1:~ | g1:2:flöck:C g1:2:chen, a1:2:Weiß | d1:2:röck:G d1:2:chen, d1:1:wann e1:1:~ | f1:2:kommst:G7 f1:2:du g1:2:ge | e1:4:schneit?:C e1:1:Du f1:1:~',
+   'g1:2:wohnst:C g1:2:in c2:2:den | h1:2:Wol:F a1:2:ken, g1:1:dein f1:1:~ | e1:2:Weg:G7 f1:2:ist d1:2:so | c1:4:weit.:C _:2'
+  ]},
+ {id:'firstnoel',title:'The First Noel',key:'C-Dur',time:'3/4',bar:6,pickup:2,bpm:170,level:2,
+  credit:'England · wie im Liederbuch von Franz Moser',
+  hint:'Ruhig und getragen, auf Englisch. Ein Bogen unter dem Text heißt: die Silbe weiter singen. Nur ein Gabelgriff: f.',
+  lines:[
+   'e1:1:The d1:1:~ | c1:3:first:C d1:1:~ e1:1:No f1:1:~ | g1:4:el:G a1:1:the h1:1:~ | c2:2:an:Am h1:2:gel a1:2:did | g1:4:say,:Em a1:1:was h1:1:to',
+   'c2:2:cer:F h1:2:tain a1:2:poor | g1:2:shep:G a1:2:herds h1:2:in | c2:2:field:C g1:2:as f1:2:they:G | e1:4:lay,:C e1:1:in d1:1:~',
+   'c1:3:field:C d1:1:~ e1:1:as f1:1:~ | g1:4:they:G a1:1:lay h1:1:~ | c2:2:keep:Am h1:2:ing a1:2:their | g1:4:sheep:Em a1:1:on h1:1:a',
+   'c2:2:cold:F h1:2:win a1:2:ters | g1:2:night:G a1:2:~ h1:2:that | c2:2:was:C g1:2:~ f1:2:so:G | e1:4:deep.:C e1:1:No d1:1:~',
+   'c1:3:el,:C d1:1:~ e1:1:No f1:1:~ | g1:4:el,:G c2:1:No h1:1:~ | a1:4:el,:Am a1:2:No | g1:6:el,:Em',
+   'c2:2:born:F h1:2:is a1:2:the | g1:2:King:G a1:2:~ h1:2:of | c2:2:Is:C g1:2:~ f1:2:ra:G | e1:4:el!:C _:2'
+  ]},
+ {id:'esist',title:'Es ist für uns eine Zeit angekommen',key:'F-Dur',time:'4/4',bar:8,pickup:3,bpm:190,level:3,
+  credit:'Volkslied aus der Schweiz · wie im Liederbuch von Franz Moser',
+  hint:'Mit dem B (blau ↑). Am Schluss kommt dreimal „der für uns“.',
+  lines:[
+   'f1:1:Es f1:1:ist g1:1:für | a1:2:uns:F a1:1:ei g1:1:ne a1:2:Zeit a1:1:an g1:1:ge | a1:2:kom a1:1:men, g1:1:es a1:2:ist b1:2:für',
+   'c2:2:uns d2:1:ei c2:1:ne c2:3:gro:C7 b1:1:ße | a1:4:Gnad:F c2:3:Un c2:1:ser',
+   'd2:3:Hei:B c2:1:land, b1:1:Je:C7 a1:1:~ b1:1:sus d2:1:~ | c2:4:Christ,:F a1:3:der c2:1:für',
+   'g1:4:uns,:C7 a1:3:der:F c2:1:für | g1:4:uns,:C7 a1:3:der:F b1:1:für | c2:2:uns d2:1:Mensch c2:1:ge c2:2:wor b1:2:den:C7 | a1:4:ist.:F _:1'
+  ]},
+ {id:'maria',title:'Maria durch ein Dornwald ging',key:'g-Moll',time:'4/4',bar:8,pickup:2,bpm:150,level:3,
+  credit:'Volkslied aus dem Eichsfeld (17. Jahrhundert) · wie im Liederbuch von Franz Moser',
+  hint:'Ruhig und getragen, in Moll. Neu: fis↑, B↑ und das hohe Es↑. Gitarre: mit Kapodaster im 3. Bund wie im Buch.',
+  lines:[
+   'd1:2:Ma | g1:3:ri:Gm a1:1:a b1:2:durch d2:2:ein | b1:2:Dorn a1:1:wald g1:1:~ fis1:4:ging.:D',
+   'b1:2:Ky:Gm b1:1:rie b1:1:e c2:4:lei:F | d2:4:son,:B _:2 b1:1:Ma c2:1:~ | d2:3:ri:B c2:1:a d2:2:durch es2:1:ein d2:1:~',
+   'c2:3:Dorn:F b1:1:wald c2:2:ging, d2:1:der c2:1:~ | b1:3:hat:Gm a1:1:in b1:2:sieben c2:1:Jahr b1:1:kein | a1:3:Laub:D g1:1:ge a1:2:tra a1:2:gen.',
+   'g1:3:Ky:Gm a1:1:ri b1:2:e d2:2:e | b1:1:lei:D a1:1:i g1:4:son.:Gm'
+  ]},
+ {id:'weihnachtsmann',chords:['0:C 4:F 6:C 7:G7 9:C', '0:G7 1:C 2:C 4:G7 6:C 8:G7', '0:C 2:G7 4:C 6:G7 7:C', '0:F 2:C 3:G7 5:C 7:G7 8:C'],title:'Morgen kommt der Weihnachtsmann',key:'C-Dur',time:'4/4',bar:8,pickup:0,bpm:180,level:2,
+  credit:'Text: Hoffmann von Fallersleben · Melodie: Volkslied',
+  hint:'Geht in Stufen auf und ab. Auf der Flöte sind das tiefe c und f etwas schwerer.',
+  lines:[
+   'c1:2:Mor c1:2:gen g1:2:kommt g1:2:der | a1:2:Weih a1:2:nachts g1:4:mann, | f1:2:kommt f1:2:mit e1:2:sei e1:2:nen',
+   'd1:4:Ga c1:4:ben. | g1:2:Bun g1:2:te f1:2:Lich f1:2:ter | e1:2:Sil e1:2:ber d1:4:zier,',
+   'g1:2:Kind g1:2:mit f1:2:Krip f1:2:pe, | e1:2:Schaf e1:2:und d1:4:Stier, | c1:2:Zot c1:2:tel g1:2:bär g1:2:und',
+   'a1:2:Pan a1:2:ter g1:4:tier | f1:2:möcht f1:2:ich e1:2:ger e1:2:ne | d1:4:ha c1:4:ben.'
+  ]},
+ {id:'lasstuns',chords:['0:C 9:G7', '3:C 4:G 5:C', '0:C 6:C 7:G7 8:C 15:C 16:G7 17:C'],title:'Lasst uns froh und munter sein',key:'C-Dur',time:'4/4',bar:8,pickup:0,bpm:200,level:2,
+  credit:'Volkslied · Volksweise',
+  hint:'Viele Töne nebeneinander, gut zum Üben von c bis A.',
+  lines:[
+   'g1:2:Lasst g1:2:uns g1:1:froh a1:1:~ g1:1:und f1:1:~ | e1:2:mun e1:2:ter e1:2:sein _:2 | f1:2:und f1:2:uns f1:1:recht g1:1:~ f1:1:von e1:1:~',
+   'd1:2:Her d1:2:zen d1:2:freun! _:2 | c1:2:Lus d1:2:tig, e1:2:lus f1:2:tig, | g1:1:tra a1:1:la g1:1:la a1:1:la g1:2:la! _:2',
+   'c2:2:Bald g1:2:ist g1:1:Ni a1:1:ko g1:1:laus f1:1:~ | e1:2:a d1:2:bend g1:2:da, _:2 | c2:2:bald g1:2:ist g1:1:Ni a1:1:ko g1:1:laus f1:1:~ | e1:2:a d1:2:bend c1:2:da. _:2'
+  ]},
+ {id:'odu',chords:['0:C 1:F 2:C 6:C 7:F 8:C', '0:C 1:G 2:D 3:G 4:Am 5:G 6:D 7:G', '0:G 7:C', '0:C 2:F 3:C 4:F 6:G 8:C 9:G 10:C'],title:'O du fröhliche',key:'C-Dur',time:'2/2',bar:8,pickup:0,bpm:180,level:2,
+  credit:'Text: Johannes Daniel Falk / Heinrich Holzschuher · Melodie: Volkslied',
+  hint:'Ruhig und mit vielen langen Tönen. Bogen (‿) heißt: zwei Töne auf eine Silbe.',
+  lines:[
+   'g1:4:O a1:4:du | g1:3:fröh f1:1:li e1:2:che, f1:2:~ | g1:4:o a1:4:du | g1:3:se f1:1:li e1:2:ge, f1:2:~',
+   'g1:4:gna g1:4:den | a1:4:brin h1:2:gen c2:2:de | h1:4:Weih a1:4:nachts | g1:8:zeit!',
+   'd1:3:Welt e1:1:~ d1:2:ging e1:2:ver | f1:3:lo g1:1:~ f1:4:ren, | e1:3:Christ f1:1:~ e1:2:ward f1:2:ge | g1:3:bo a1:1:~ g1:4:ren.',
+   'c2:2:Freu h1:2:~ a1:2:e, g1:2:~ | c2:2:freu a1:2:e g1:2:dich, f1:2:o | e1:4:Chri d1:4:sten | c1:8:heit.'
+  ]},
+ {id:'allejahre',chords:['0:D 3:A7 4:D 5:A7 6:D 9:A7 10:D', '0:A 1:D 3:G 4:D 5:G', '0:D 3:A 5:D'],title:'Alle Jahre wieder',key:'D-Dur',time:'4/4',bar:8,pickup:0,bpm:150,level:2,
+  credit:'Text: Wilhelm Hey · Melodie: Friedrich Silcher',
+  hint:'Kurz und ruhig. Braucht die tiefen Töne d, e und fis.',
+  lines:[
+   'a1:3:Al h1:1:le a1:2:Jah g1:2:re | fis1:4:wie e1:4:der | d1:2:kommt e1:1:das fis1:1:~ g1:2:Chris fis1:2:tus',
+   'e1:8:kind | fis1:2:auf a1:2:die h1:2:Er a1:2:de | d2:4:nie cis2:2:der, h1:2:~',
+   'a1:2:wo g1:1:wir fis1:1:~ g1:2:Men a1:2:schen | fis1:6:sind. _:2'
+  ]},
+ {id:'tannenbaum',title:'O Tannenbaum',key:'D-Dur',time:'3/4',bar:6,pickup:2,bpm:150,level:3,
+  credit:'Text: Ernst Anschütz · Melodie: Volkslied',
+  hint:'Geht hoch hinauf bis zum hohen H. Auf der Flöte braucht man vier neue hohe Töne (Daumen halb offen).',
+  lines:[
+   'a1:2:O:A | d2:1.5:Tan:D d2:0.5:nen d2:3:baum, e2:1:o:A | fis2:1.5:Tan:D fis2:0.5:nen fis2:3:baum, fis2:1:wie',
+   'e2:1:grün:A7 fis2:1:sind g2:2:dei cis2:2:ne | e2:2:Blät:A7 d2:2:ter!:D _:1 a2:1:Du | a2:1:grünst:D fis2:1:nicht h2:3:nur:G a2:1:zur',
+   'a2:1:Som:A7 g2:1:mer g2:3:zeit, g2:1:nein, | g2:1:auch:A7 e2:1:im a2:3:Win g2:1:ter,',
+   'g2:1:wenn:D fis2:1:es fis2:2:schneit. _:1 a1:1:O:A | d2:1.5:Tan:D d2:0.5:nen d2:3:baum, e2:1:o:A',
+   'fis2:1.5:Tan:D fis2:0.5:nen fis2:3:baum, fis2:1:wie | e2:1:grün:A7 fis2:1:sind g2:2:dei cis2:2:ne | e2:2:Blät:A7 d2:2:ter!:D _:2'
+  ]},
+ {id:'kinderlein',chords:['0:D 7:A7', '0:D 2:D 8:A7', '0:D 2:A 5:A7 8:D', '0:G 2:D 8:A 11:D'],title:'Ihr Kinderlein kommet',key:'D-Dur',time:'2/4',bar:4,pickup:1,bpm:200,level:2,
+  credit:'Text: Christoph von Schmid · Melodie: Johann Abraham Peter Schulz',
+  hint:'Am Anfang fast nur A und fis. Die tiefen Töne kommen später.',
+  lines:[
+   'a1:1:Ihr | a1:2:Kin fis1:1:der a1:1:lein, | a1:2:kom fis1:1:met, a1:1:o | g1:2:kom e1:1:met g1:1:doch',
+   'fis1:2:all. _:1 a1:1:Zur | a1:2:Krip fis1:1:pe a1:1:her | a1:2:kom fis1:1:met a1:1:in | g1:2:Beth e1:1:le g1:1:hems',
+   'fis1:2:Stall. _:1 fis1:1:Und | e1:2:seht, e1:1:was e1:1:in | g1:2:die g1:1:ser g1:1:hoch | fis1:2:hei fis1:1:li fis1:1:gen',
+   'h1:3:Nacht h1:1:der | a1:2:Va a1:1:ter a1:1:im | d2:2:Him a1:1:mel fis1:1:für | a1:2:Freu g1:1:de e1:1:uns | d1:2:macht. _:2'
+  ]},
+ {id:'dumpa',chords:['1:D 3:A7 4:D 8:D 10:A7 11:D', '0:D 2:A7 3:D 7:D 9:A7 10:D', '0:D 3:A7 7:D 10:A', '0:D 2:A7 3:D 7:D 9:A7 10:D 11:A7', '0:D 1:A7 3:D 9:A7 11:D'],title:'Es wird scho glei dumpa',key:'D-Dur',time:'3/4',bar:6,pickup:2,bpm:150,level:2,
+  credit:'Volkslied · Volksweise',
+  hint:'Das ganz tiefe a (grau) gibt es nur auf dem Keyboard. Auf der Flöte wird es zum normalen A.',
+  lines:[
+   'a0:2:Es | d1:2:werd d1:2:scho e1:2:glei | fis1:1:dum a1:1:~ a1:3:pa, g1:1:es | fis1:2:werd fis1:2:scho e1:2:glei | d1:4:Nacht, a0:2:drum',
+   'd1:2:kimm d1:2:i e1:2:zu | fis1:1:dir a1:1:~ a1:3:her, g1:1:mei | fis1:2:Hei fis1:2:land e1:2:auf | d1:4:d’Wacht. _:1 a1:1:Will',
+   'a1:2:sin fis1:2:ga _:1 a1:1:a | a1:1:Lia g1:1:~ e1:3:dl, g1:1:dem | fis1:2:Liab d1:2:ling fis1:2:dem | e1:4:kloan, a0:2:du',
+   'd1:2:mogst d1:2:ja e1:2:ned | fis1:1:schla a1:1:~ a1:3:fa, g1:1:i | fis1:2:hör fis1:2:die e1:2:nua | d1:4:woan. e1:1:Hei a0:1:~',
+   'd1:4:hei, e1:1:hei a0:1:~ | d1:4:hei, d1:1:schlaf fis1:1:~ | a1:2:siaß, fis1:1:herz d1:1:~ e1:1:liabs a0:1:~ | d1:6:Kind.'
+  ]},
+ {id:'morgenkinder',chords:['0:G 2:C 3:G 4:C 6:D7 8:G', '0:C 1:G 2:D7 3:G 5:C 6:G 7:C 9:D7 11:G', '5:C 6:G 7:D7 8:C', '0:D7 2:G 3:C 7:D7 11:G'],title:'Morgen, Kinder, wird’s was geben',key:'G-Dur',time:'4/4',bar:8,pickup:0,bpm:190,level:2,
+  credit:'Text: M. F. P. Bartsch, A. H. Hoffmann von Fallersleben · Melodie: Karl Gottlieb Hering',
+  hint:'Bogen (‿) heißt: zwei Töne auf eine Silbe, z. B. bei „wird’s“ und „was“.',
+  lines:[
+   'g1:2:Mor d1:2:gen, e1:2:Kin d1:2:der, | e1:1:wird’s g1:1:~ fis1:1:was a1:1:~ g1:2:ge d1:2:ben, | h1:2:mor h1:1:gen c2:1:~ d2:2:wer h1:2:den',
+   'c2:2:wir h1:2:und a1:4:freu’n! | g1:2:Welch d1:2:ein e1:2:Ju d1:2:bel, | e1:1:welch g1:1:~ fis1:1:ein a1:1:~ g1:2:Le d1:2:ben',
+   'h1:2:wird h1:1:in c2:1:~ d2:2:un h1:2:ser’m | c2:2:Hau h1:2:se a1:4:sein! | c2:2:Ein c2:2:mal e2:2:wer e2:2:den',
+   'a1:2:wir a1:2:noch d2:4:wach, | g1:2:hei g1:2:ßa, c2:2:dann c2:2:ist | h1:1:Weih a1:1:~ g1:1:nachts fis1:1:~ g1:4:tag!'
+  ]},
+ {id:'leise',chords:['0:F 2:C 5:F 6:B 11:F', '0:C 3:C7 6:Dm 7:Gm 10:C 13:F'],title:'Leise rieselt der Schnee',key:'F-Dur',time:'6/8',bar:6,pickup:0,bpm:160,level:3,
+  credit:'Text und Melodie: Eduard Ebel',
+  hint:'Im Wiegetakt. Neu: fis und B (bei „glän“). Auf der Flöte sind f, B und das tiefe c schwerer.',
+  lines:[
+   'a1:2:Lei a1:1:se g1:1:rie a1:1:selt g1:1:der | f1:6:Schnee, | f1:2:still d1:1:und f1:1:starr e1:1:liegt d1:1:der | c1:6:See,',
+   'g1:1:weih fis1:1:nacht g1:1:lich b1:1:glän a1:1:zet g1:1:der | f1:6:Wald | g1:1.5:Freu d1:0.5:e d1:1:dich, e1:1:Christ d1:1:kind e1:1:kommt | f1:6:bald.'
+  ]},
+ {id:'froehliche',chords:['0:F 6:B 8:F', '0:C7 2:F 3:C 6:F', '0:C 2:F 4:Gm 7:C 8:F', '0:B 2:F 9:C7 11:F', '0:C 4:F 7:D 11:Gm', '0:C 4:F 7:F 10:C7 11:F'],title:'Fröhliche Weihnacht überall',key:'F-Dur',time:'2/2',bar:8,pickup:0,bpm:200,level:3,
+  credit:'Volkslied · Volksweise',
+  hint:'Neu: das B (blaue Taste mit ↑). Auf der Flöte ist B ein Gabelgriff.',
+  lines:[
+   'c2:1:Fröh b1:1:~ a1:1:li b1:1:che c2:2:Weih a1:2:nacht | f1:2:ü g1:2:ber a1:2:all! _:2 | a1:1:Tö g1:1:net f1:1:durch g1:1:die a1:2:Lüf f1:2:te',
+   'c1:2:fro e1:2:her f1:2:Schall. _:2 | g1:2:Weih c2:2:nachts c2:4:ton, | a1:2:Weih c2:2:nachts c2:4:baum,',
+   'g1:2:Weih d2:2:nachts c2:2:duft a1:2:in | c2:2:je b1:1:dem a1:1:~ g1:4:Raum. | c2:1:Fröh b1:1:~ a1:1:li b1:1:che c2:2:Weih a1:2:nacht',
+   'f1:2:ü g1:2:ber a1:2:all! _:2 | a1:1:Tö g1:1:net f1:1:durch g1:1:die a1:2:Lüf f1:2:te | c1:2:fro e1:2:her f1:2:Schall. _:2',
+   'g1:3:Dar a1:1:um b1:2:al g1:2:le | a1:2:stim b1:2:~ c2:4:met | d2:2:in c2:2:den b1:2:Ju a1:2:bel | b1:6:ton, _:2',
+   'g1:3:denn a1:1:es b1:2:kommt g1:2:das | a1:2:Licht b1:2:der c2:4:Welt | c1:2:von a1:2:des a1:2:Va g1:2:ters | f1:6:Thron. _:2'
+  ]},
+ {id:'kling',chords:['0:F', '0:C 3:F 4:C 6:F 9:C', '0:C 4:F 6:G 8:G7 10:C', '0:F 2:G 4:C 6:F', '5:Gm 6:C 8:F'],title:'Kling, Glöckchen, klingelingeling',key:'F-Dur',time:'2/4',bar:4,pickup:0,bpm:180,level:3,
+  credit:'Text: Karl Enslin · Weihnachtslied',
+  hint:'„klin-ge-lin-ge“ ist schnell. Neu: B (blau ↑) und H (hellgrün) kommen beide vor.',
+  lines:[
+   'c2:2:Kling, a1:1:Glöck b1:1:chen, | c2:0.5:klin d2:0.5:ge c2:0.5:lin d2:0.5:ge c2:2:ling,',
+   'b1:2:kling, g1:1:Glöck c2:1:chen | a1:4:kling. | g1:1:Laßt g1:1:mich a1:1:ein, f1:1:ihr | a1:2:Kin g1:2:der,',
+   'b1:1:ist b1:1:so c2:1:kalt g1:1:der | b1:2:Win a1:2:ter, | g1:1:öff g1:1:net a1:1:mir h1:1:die | c2:2:Tü g1:2:ren,',
+   'a1:1:laßt d2:1:mich c2:1:nicht h1:1:er | d2:2:frie c2:2:ren. | c2:2:Kling, a1:1:Glöck b1:1:chen,',
+   'c2:0.5:klin d2:0.5:ge c2:0.5:lin d2:0.5:ge c2:2:ling, | b1:2:kling g1:1:Glöck c2:1:chen | a1:4:kling.'
+  ]},
+ {id:'stille',chords:['0:C 8:G7 11:C', '0:F 5:C 9:F 14:C', '0:G7 5:C 10:G7 13:C'],title:'Stille Nacht, heilige Nacht',key:'C-Dur',time:'6/8',bar:6,pickup:0,bpm:130,level:3,
+  credit:'Text: Joseph Mohr · Melodie: Franz Xaver Gruber',
+  hint:'Ganz ruhig spielen. Hoch oben kommen E und F (gold und braun).',
+  lines:[
+   'g1:1.5:Stil a1:0.5:~ g1:1:le e1:3:Nacht, | g1:1.5:hei a1:0.5:li g1:1:ge e1:3:Nacht! | d2:2:Al d2:1:les h1:3:schläft, | c2:2:ein c2:1:sam g1:3:wacht',
+   'a1:2:nur a1:1:das c2:1.5:trau h1:0.5:te, a1:1:hoch | g1:1.5:hei a1:0.5:li g1:1:ge e1:3:Paar. | a1:2:Hol a1:1:der c2:1.5:Kna h1:0.5:be a1:1:im | g1:1.5:lo a1:0.5:cki g1:1:gen e1:3:Haar,',
+   'd2:2:schlaf d2:1:in f2:1.5:himm d2:0.5:li h1:1:scher | c2:3:Ruh, e2:3:~ | c2:1.5:schlaf g1:0.5:~ e1:1:in g1:1.5:himm f1:0.5:li d1:1:scher | c1:6:Ruh.'
+  ]},
+ {id:'suesser',chords:['0:Es 6:B 14:Es', '0:Es 6:As 8:Es 11:B 14:Es', '0:B 3:Es 6:B 9:Es 10:B 13:Es 16:B 19:Es', '0:Es 6:As 8:Es 11:B 14:Es'],title:'Süßer die Glocken nie klingen',key:'Es-Dur',time:'6/8',bar:6,pickup:0,bpm:150,level:3,
+  credit:'Text: Friedrich Wilhelm Kritzinger · Melodie: Volkslied',
+  hint:'Mit drei schwarzen Tasten: es, As und B (Farbe mit ↑). Auf der Flöte ein schweres Lied.',
+  lines:[
+   'g1:1.5:Sü g1:0.5:ßer g1:1:die g1:1:Glo f1:1:cken g1:1:nie | b1:3:klin f1:3:gen | f1:1.5:als f1:0.5:zu f1:1:der f1:1:Weih es1:1:~ f1:1:nachts | g1:6:zeit;',
+   'b1:1.5:ist b1:0.5:als b1:1:ob b1:1:En g1:1:ge es1:1:lein | es2:3:sin c2:3:gen | b1:1.5:wie c2:0.5:der b1:1:von b1:1:Frie as1:1:den f1:1:und | es1:6:Freud.',
+   'f1:1.5:Wie f1:0.5:sie f1:1:ge g1:1:sun g1:1:gen g1:1:in | b1:1.5:se as1:0.5:li f1:1:ger g1:3:Nacht, | f1:1.5:wie f1:0.5:sie f1:1:ge g1:1:sun g1:1:gen g1:1:in | b1:1.5:se as1:0.5:li f1:1:ger g1:3:Nacht.',
+   'b1:1.5:Glo as1:0.5:cken g1:1:mit g1:1:hei f1:1:li es1:1:gem | es2:3:Klang, c2:3:~ | b1:1.5:klin c2:0.5:get b1:1:die b1:1:Er as1:1:de f1:1:ent | es1:6:lang.'
+  ]},
+ {id:'katze',chords:['0:D 1:G 2:D 4:A7 8:D', '0:G 4:A 8:G 12:A', '0:G 4:D 8:A7 12:D'],title:'A B C, die Katze lief im Schnee',key:'D-Dur',time:'2/4',bar:4,pickup:0,bpm:180,level:3,
+  credit:'Volkslied · Volksweise',
+  hint:'Eher fürs Keyboard. Das ganz tiefe a (grau) wird auf der Flöte zum normalen A.',
+  lines:[
+   'd1:2:A fis1:2:B | a1:2:C, _:1 d2:1:die | a1:1:Kat g1:1:ze fis1:1:lief e1:1:im | d1:2:Schnee, _:1 a1:1:und',
+   'g1:1:als _:0.5 fis1:0.5:sie e1:0.5:dann _:0.5 d1:1:nach | cis1:1:Hau d1:1:se e1:1:kam, a1:1:da | g1:1:hatt’ _:0.5 fis1:0.5:sie e1:0.5:wei _:0.5 d1:1:ße | cis1:1:Stie d1:1:fel e1:1:an, a0:1:o',
+   'g1:1:je _:0.5 g1:0.5:mi fis1:0.5:ne, _:0.5 d1:1:o | h1:1:je _:0.5 h1:0.5:mi a1:0.5:ne, _:0.5 d2:1:die | a1:1:Kat g1:1:ze fis1:1:lief e1:1:im | d1:2:Schnee. _:2'
+  ]},
+ {id:'entchen',cat:'k',title:'Alle meine Entchen',key:'C-Dur',time:'2/4',bar:4,pickup:0,bpm:200,level:2,
+  credit:'Volkslied',
+  hint:'Die Töne gehen Schritt für Schritt nach oben: c, d, e, f, G, A.',
+  lines:[
+   'c1:1:Al:C d1:1:le e1:1:mei f1:1:ne | g1:2:Ent g1:2:chen | a1:1:schwim:F a1:1:men a1:1:auf a1:1:dem | g1:2:See,:C _:2 | a1:1:schwim:F a1:1:men a1:1:auf a1:1:dem',
+   'g1:2:See,:C _:2 | f1:1:Köpf:G f1:1:chen f1:1:in f1:1:das | e1:2:Was:C e1:2:ser, | g1:1:Schwänz:G7 g1:1:chen g1:1:in g1:1:die | c1:2:Höh’.:C _:2'
+  ]},
+ {id:'haenschen',cat:'k',title:'Hänschen klein',key:'F-Dur',time:'4/4',bar:8,pickup:0,bpm:200,level:3,
+  credit:'Text: Franz Wiedemann · Melodie: Volkslied',
+  hint:'Mit dem B (blau ↑). Auf der Flöte ist B ein Gabelgriff.',
+  lines:[
+   'c2:2:Häns:F a1:2:chen a1:4:klein | b1:2:ging:C7 g1:2:al g1:4:lein | f1:2:in:F g1:2:die a1:2:wei b1:2:te | c2:2:Welt c2:2:hin c2:4:ein,',
+   'c2:2:Stock:F a1:2:und a1:4:Hut | b1:2:steht:C7 g1:2:ihm g1:4:gut, | f1:2:ist:F a1:2:gar c2:2:wohl c2:2:ge | f1:8:mut.',
+   'g1:2:A:C g1:2:ber g1:2:Ma g1:2:ma | g1:2:weint a1:2:so b1:4:sehr, | a1:2:hat:F a1:2:ja a1:2:nun a1:2:kein | a1:2:Häns b1:2:chen c2:4:mehr.',
+   'c2:2:Wünsch:F a1:2:dir a1:4:Glück, | b1:2:sagt:C7 g1:2:ihr g1:4:Blick. | f1:2:kehr:F a1:2:nur c2:2:bald c2:2:zu | f1:8:rück.'
+  ]},
+ {id:'haeschen',cat:'k',title:'Häschen in der Grube',key:'C-Dur',time:'4/4',bar:8,pickup:0,bpm:190,level:2,
+  credit:'Text: Friedrich Fröbel · Melodie: Karl Enslin',
+  hint:'Fängt an wie „Alle meine Entchen“: c, d, e, f, G.',
+  lines:[
+   'c1:2:Häs:C d1:2:chen e1:2:in f1:2:der | g1:4:Gru g1:4:be, | a1:4:saß:F c2:2:und a1:2:~ | g1:4:schlief,:C _:4',
+   'a1:4:saß:F c2:2:und a1:2:~ | g1:4:schlief.:C _:4 | g1:2:Ar:G f1:2:mes f1:2:Häs f1:2:chen',
+   'f1:2:bist:C e1:2:du e1:4:krank, | e1:2:dass:G d1:2:du e1:2:nicht d1:2:mehr | c1:2:hüp:C e1:2:fen g1:4:kannst?',
+   'c1:2:Häs:C e1:2:chen g1:4:hüpf, | c1:2:Häs e1:2:chen g1:4:hüpf, | g1:4:Häs:G7 g1:4:chen | c1:4:hüpf.:C _:4'
+  ]},
+ {id:'chinesen',cat:'k',title:'Drei Chinesen mit dem Kontrabass',key:'C-Dur',time:'4/4',bar:8,pickup:0,bpm:200,level:2,
+  credit:'Volkslied · Volksweise',
+  hint:'Fast nur tiefe Töne. Das tiefe h bei „mit“ ist die mintgrüne Taste; auf der Flöte spielst du dort H.',
+  lines:[
+   'c1:3:Drei:C c1:1:Chi c1:1:ne c1:1:sen h0:1:mit c1:1:dem | d1:2:Kon:G d1:2:tra d1:4:bass',
+   'd1:1:sa:G d1:1:ßen d1:1:auf d1:1:der d1:1:Stra d1:1:ße c1:1:und d1:1:er | e1:2:zähl:C e1:1:ten e1:1:sich e1:3:was. c1:1:Da',
+   'g1:1:kam:C g1:1:die g1:1:Po g1:1:li g1:1:zei g1:1:und e1:1:fragt c1:1:Was | a1:2:ist:F a1:2:denn a1:4:das?',
+   'g1:3:Drei:G a1:1:Chi g1:1:ne f1:1:sen e1:1:mit d1:1:dem | c1:2:Kon:C c1:2:tra c1:4:bass!'
+  ]},
+ {id:'gruen',cat:'k',title:'Grün, grün, grün sind alle meine Kleider',key:'G-Dur',time:'2/4',bar:4,pickup:0,bpm:180,level:2,
+  credit:'Volkslied · Volksweise',
+  hint:'Viel G und A, dazu fis (↑).',
+  lines:[
+   'g1:2:Grün,:G g1:2:grün, | a1:2:grün:Am a1:2:sind | fis1:1:al:D fis1:1:le e1:1:mei fis1:1:ne | g1:2:Klei:G d1:2:der;',
+   'g1:2:grün,:G g1:2:grün, | a1:2:grün:Am a1:2:ist | fis1:1:al:D7 fis1:1:les e1:1:was fis1:1:ich | g1:2:hab.:G _:2',
+   'h1:2:Dar:G h1:1:um d2:1:~ | c2:2:lieb:C c2:2:ich | a1:1:al:D7 a1:1:les, a1:1:was c2:1:so | h1:2:grün:G h1:2:ist,',
+   'g1:2:weil:Em g1:2:mein | a1:2:Schatz:Am a1:2:ein | fis1:1:Jä:D7 fis1:1:~ e1:1:ger fis1:1:~ | g1:2:ist.:G _:2'
+  ]},
+ {id:'haensel',cat:'k',title:'Hänsel und Gretel',key:'D-Dur',time:'2/4',bar:4,pickup:0,bpm:180,level:2,
+  credit:'Volkslied · Volksweise',
+  hint:'Jede Zeile fängt gleich an: A, fis, G.',
+  lines:[
+   'a1:2:Hän:D fis1:1:sel g1:1:und | a1:2:Gre fis1:1:tel d1:1:ver | e1:1:irr:A e1:1:ten e1:1:sich fis1:1:im | d1:2:Wald.:D _:2',
+   'a1:2:Es:D fis1:1:war g1:1:so | a1:2:fins fis1:1:ter d1:1:und | e1:1:auch:A e1:1:so e1:1:bit:A7 fis1:1:ter | d1:2:kalt.:D _:1 d1:1:Sie',
+   'e1:1:ka:A7 e1:1:men e1:1:an fis1:1:ein | g1:2:Häus e1:1:chen e1:1:aus | fis1:1:Pfef:D e1:1:fer fis1:1:ku g1:1:chen | a1:2:fein. _:2',
+   'a1:2:Wer:D fis1:1:mag g1:1:der | a1:2:Herr fis1:1:wohl d1:1:von | e1:1:die:A7 e1:1:sem e1:1:Häus fis1:1:chen | d1:2:sein?:D _:2'
+  ]},
+ {id:'fuchs',cat:'k',title:'Fuchs, du hast die Gans gestohlen',key:'D-Dur',time:'2/4',bar:4,pickup:0,bpm:200,level:2,
+  credit:'Text: Ernst Anschütz · Melodie: Volkslied',
+  hint:'Am Anfang wie eine Tonleiter: d, e, fis, G, A.',
+  lines:[
+   'd1:1:Fuchs,:D e1:1:du fis1:1:hast g1:1:die | a1:1:Gans a1:1:ge a1:1:stoh a1:1:len,',
+   'h1:1:gib:G g1:1:sie d2:1:wie h1:1:der | a1:3:her,:D _:1 | h1:1:gib:G g1:1:sie d2:1:wie h1:1:der',
+   'a1:3:her,:D _:1 | a1:1:sonst:A7 g1:1:wird g1:1:dich g1:1:der | g1:1:Jä:D fis1:1:ger fis1:1:ho fis1:1:len',
+   'fis1:1:mit:A7 e1:1:dem fis1:1:Schieß e1:1:ge | d1:1:wehr,:D fis1:1:~ a1:1:~ _:1',
+   'a1:1:sonst:A7 g1:1:wird g1:1:dich g1:1:der | g1:1:Jä:D fis1:1:ger fis1:1:ho fis1:1:len',
+   'fis1:1:mit:A7 e1:1:dem fis1:1:Schieß e1:1:ge | d1:3:wehr.:D _:1'
+  ]},
+ {id:'hoppe',cat:'k',title:'Hoppe, hoppe Reiter',key:'D-Dur',time:'4/4',bar:8,pickup:0,bpm:200,level:2,
+  credit:'Volkslied · Volksweise',
+  hint:'Fast nur A, H und fis – gut für den Anfang.',
+  lines:[
+   'a1:2:Hop:D a1:2:pe, h1:2:hop:G h1:2:pe | a1:4:Rei:D fis1:4:ter, | a1:2:wenn:D a1:2:er h1:2:fällt,:G h1:2:dann | a1:4:schreit:D fis1:4:er,',
+   'a1:2:fällt:D a1:2:er h1:2:in:G h1:2:den | a1:4:Gra:D fis1:4:ben, | a1:2:fres:D a1:2:sen h1:2:ihn:G h1:2:die | a1:4:Ra:D fis1:4:ben,',
+   'd1:2:fällt:D e1:2:er fis1:2:in g1:2:den | a1:2:Sumpf,:A _:2 _:4 | a1:2:macht:A g1:2:der fis1:2:Rei e1:2:ter | d1:4:plumps.:D _:4'
+  ]},
+ {id:'laterne',cat:'k',title:'Laterne, Laterne',key:'D-Dur',time:'2/4',bar:4,pickup:2,bpm:160,level:2,
+  credit:'Volkslied · Volksweise',
+  hint:'Nur vier Töne: d, fis, A und H.',
+  lines:[
+   '_:1 h1:1:La:G | a1:2:ter:D fis1:1:ne, h1:1:La:G | a1:2:ter:D fis1:2:ne,',
+   'a1:1:Son a1:1:ne, h1:1:Mond:G h1:1:und | a1:2:Ster:D fis1:1:ne. d1:0.5:Bren fis1:0.5:ne',
+   'a1:1:auf a1:1:mein fis1:1:Licht, d1:0.5:bren fis1:0.5:ne | a1:1:auf a1:1:mein fis1:1:Licht, d1:0.5:a fis1:0.5:ber',
+   'a1:1:du, a1:0.5:mei a1:0.5:ne h1:0.5:lie:G h1:0.5:be h1:1:La | a1:1:ter:D a1:1:ne, fis1:1:nicht. _:1'
+  ]},
+ {id:'martin',cat:'k',title:'Sankt Martin ritt durch Schnee und Wind',key:'F-Dur',time:'4/4',bar:8,pickup:2,bpm:180,level:3,
+  credit:'Volkslied · Volksweise',
+  hint:'Mit dem B (blau ↑ – auf eurem Blatt als grüner Pfeil gemalt, es ist dieselbe Taste).',
+  lines:[
+   'c1:2:Sankt | f1:4:Mar:F c1:2:tin, f1:1:Sankt g1:1:~ | a1:4:Mar:F f1:2:tin, a1:1:Sankt b1:1:~',
+   'c2:2:Mar:F a1:2:tin b1:2:ritt:B d2:2:durch | c2:2:Schnee:F c2:1:und b1:1:~ a1:2:Wind, c2:2:sein | b1:2:Roß,:C7 b1:2:das g1:2:trug c2:2:ihn',
+   'a1:2:fort:F a1:1:ge g1:1:~ f1:2:schwind. c1:2:Sankt | f1:2:Mar a1:2:tin a1:2:ritt g1:1:mit f1:1:~',
+   'g1:2:leich:C7 b1:2:tem b1:2:Mut, a1:1:sein g1:1:~ | a1:2:Man:F c2:2:tel a1:2:deckt f1:2:ihn | a1:1:warm:C7 g1:1:~ f1:1:und e1:1:~ f1:4:gut.:F'
+  ]},
+ {id:'hopp',cat:'k',title:'Hopp, hopp, hopp, Pferdchen lauf Galopp',key:'F-Dur',time:'2/4',bar:4,pickup:0,bpm:200,level:3,
+  credit:'Text: Carl Hahn · Melodie: Carl Gottlieb Hering',
+  chordNote:'Auf dem Blatt stehen keine Akkorde – F und C7 habe ich passend ergänzt.',
+  hint:'Mit dem B (blau ↑) und dem tiefen c.',
+  lines:[
+   'f1:2:Hopp,:F a1:2:hopp, | c2:2:hopp, _:2 | c2:1:Pferd:C7 b1:1:chen a1:1:lauf g1:1:Ga | f1:2:lopp.:F _:2',
+   'g1:1:Ü:C7 g1:1:ber e1:1:Stock c1:1:und | c2:1:ü:F c2:1:ber a1:1:Stei f1:1:ne,',
+   'g1:1:a:C7 g1:1:ber e1:1:brich c1:1:dir | c2:1:nicht:F c2:1:die a1:1:Bei f1:1:ne!',
+   'f1:1:Hopp,:F g1:1:hopp, a1:1:hopp, b1:1:hopp, | c2:2:hopp, _:2 | c2:1:Pferd:C7 b1:1:chen a1:1:lauf g1:1:Ga | f1:2:lopp!:F _:2'
+  ]},
+ {id:'backe',cat:'k',title:'Backe, backe Kuchen',key:'E-Dur',time:'2/4',bar:4,pickup:0,bpm:180,level:3,
+  credit:'Volkslied · Volksweise',
+  hint:'In E-Dur: viele schwarze Tasten (Gis und Cis mit ↑). Hauptsächlich H, Gis und Cis.',
+  lines:[
+   'e1:1:Ba:E h1:1:cke, cis2:1:Ba:A cis2:1:cke | h1:2:Ku:E gis1:1:chen, gis1:1:der | h1:1:Bä h1:1:cker cis2:1:hat:A cis2:1:ge | h1:2:ru:E gis1:1:fen. _:1',
+   'h1:1:Wer:E h1:1:will cis2:1:gu:A cis2:1:ten | h1:1:Ku:E h1:1:chen gis1:1:ba gis1:1:cken, | h1:1:der h1:1:muss cis2:1:ha:A cis2:1:ben | h1:1:sie:E h1:1:ben gis1:1:Sa gis1:1:chen',
+   'h1:0.5:Ei:H7 h1:0.5:er h1:1:und gis1:2:Schmalz,:E | h1:0.5:But:H7 h1:0.5:ter h1:1:und gis1:2:Salz,:E | h1:1:Milch:H7 h1:1:und gis1:2:Mehl,:E | h1:1:Saf h1:1:ran cis2:1:macht:A cis2:1:den',
+   'h1:1:Ku:E h1:1:chen gis1:2:gehl. | e2:2:Schieb, h1:1:schieb gis1:1:in’n | fis1:1:O:H fis1:1:fen e1:2:rein.:E'
+  ]},
+ {id:'aram',cat:'k',title:'Aramsamsam',key:'E-Dur',time:'4/4',bar:8,pickup:0,bpm:220,level:3,
+  credit:'Kinderlied',
+  hint:'Jede Zeile wird zweimal gespielt (Wiederholung). Das tiefe h ist die mintgrüne Taste; auf der Flöte spielst du dort H.',
+  lines:[
+   'h0:2:A:E e1:2:ram e1:2:sam e1:2:sam | h0:2:A e1:2:ram e1:2:sam e1:2:sam | h0:1:gu:H h0:1:li fis1:1:gu fis1:1:li fis1:1:gu fis1:1:li fis1:1:gu fis1:1:li | gis1:1:gu:E fis1:1:li e1:2:ram e1:2:sam e1:2:sam',
+   'h0:2:A:E e1:2:ram e1:2:sam e1:2:sam | h0:2:A e1:2:ram e1:2:sam e1:2:sam | h0:1:gu:H h0:1:li fis1:1:gu fis1:1:li fis1:1:gu fis1:1:li fis1:1:gu fis1:1:li | gis1:1:gu:E fis1:1:li e1:2:ram e1:2:sam e1:2:sam',
+   'cis2:2:A:E h1:4:ra gis1:2:fi, | cis2:2:A h1:4:ra gis1:2:fi, | gis1:1:gu:H gis1:1:li a1:1:gu a1:1:li a1:1:gu a1:1:li a1:1:gu a1:1:li | gis1:1:gu:E a1:1:li h1:2:ram gis1:2:sam gis1:2:sam',
+   'cis2:2:A:E h1:4:ra gis1:2:fi, | cis2:2:A h1:4:ra gis1:2:fi, | gis1:1:gu:H gis1:1:li a1:1:gu a1:1:li a1:1:gu a1:1:li a1:1:gu a1:1:li | gis1:1:gu:E a1:1:li h1:2:ram gis1:2:sam gis1:2:sam'
+  ]},
+ {id:'amazing',cat:'c',title:'Amazing Grace',key:'G-Dur',time:'3/4',bar:6,pickup:2,bpm:160,level:1,
+  credit:'Text: John Newton (1779) · Melodie: amerikanische Volksweise',
+  hint:'Ganz ruhig und weit gesungen. Auf der Flöte ohne einen einzigen schweren Griff.',
+  lines:[
+   'd1:2:A | g1:4:ma:G h1:1:zing g1:1:~ | h1:4:grace,:G7 a1:2:how | g1:4:sweet:C e1:2:the | d1:4:sound:G d1:2:that',
+   'g1:4:saved:G h1:1:a g1:1:~ | h1:4:wretch:Em a1:2:like | d2:6:me!:D | d2:4:~:D h1:2:I',
+   'd2:4:once:G h1:1:was g1:1:~ | h1:4:lost,:G7 a1:2:but | g1:4:now:C e1:2:am | d1:4:found,:G d1:2:was',
+   'g1:4:blind,:G h1:1:but g1:1:~ | h1:4:now:D a1:2:I | g1:6:see.:G'
+  ]},
+ {id:'ode',cat:'c',title:'Ode an die Freude',key:'G-Dur',time:'4/4',bar:8,pickup:0,bpm:200,level:1,
+  credit:'Text: Friedrich Schiller · Melodie: Ludwig van Beethoven (9. Sinfonie) – die Europahymne',
+  hint:'Fast nur Schritte nebeneinander. Auf der Flöte nur Töne der linken Hand – plus einmal das tiefe d.',
+  lines:[
+   'h1:2:Freu:G h1:2:de, c2:2:schö d2:2:ner | d2:2:Göt:D c2:2:ter h1:2:fun a1:2:ken, | g1:2:Toch:G g1:2:ter a1:2:aus h1:2:E | h1:3:ly:D a1:1:si a1:4:um,',
+   'h1:2:wir:G h1:2:be c2:2:tre d2:2:ten | d2:2:feu:D c2:2:er h1:2:trun a1:2:ken, | g1:2:Himm:G g1:2:li a1:2:sche, h1:2:dein | a1:3:Hei:D g1:1:lig g1:4:tum!:G',
+   'a1:2:Dei:D a1:2:ne h1:2:Zau:G g1:2:ber | a1:2:bin:D h1:1:den c2:1:~ h1:2:wie:G g1:2:der, | a1:2:was:D h1:1:die c2:1:~ h1:2:Mo:G a1:2:de | g1:2:streng:Em a1:2:ge:A7 d1:4:teilt;:D',
+   'h1:2:al:G h1:2:le c2:2:Men d2:2:schen | d2:2:wer:D c2:2:den h1:2:Brü a1:2:der, | g1:2:wo:G g1:2:dein a1:2:sanf h1:2:ter | a1:3:Flü:D g1:1:gel g1:4:weilt.:G'
+  ]},
+ {id:'carol',cat:'c',title:'Carol of the Bells (Kevin – Allein zu Haus)',key:'e-Moll',time:'3/4',bar:6,pickup:0,bpm:240,level:2,instr:1,
+  credit:'Melodie: Mykola Leontowytsch (1914), nach dem ukrainischen Lied „Schtschedryk“ – bekannt aus „Kevin – Allein zu Haus“',
+  hint:'Das Glocken-Motiv G – fis – G – e kommt immer wieder. Erst das Motiv üben, dann den Rest. Ohne Text (der englische Text ist noch geschützt).',
+  lines:[
+   'g1:2::Em fis1:1: g1:1: e1:2: | g1:2::D fis1:1: g1:1: e1:2: | g1:2::C fis1:1: g1:1: e1:2: | g1:2::H7 fis1:1: g1:1: e1:2:',
+   'h1:2::Em a1:1: h1:1: g1:2: | h1:2::D a1:1: h1:1: g1:2: | h1:2::C a1:1: h1:1: g1:2: | h1:2::H7 a1:1: h1:1: g1:2:',
+   'e2:2::C e2:1: e2:1: d2:1: c2:1: | h1:2::G h1:1: h1:1: a1:1: g1:1: | a1:2::Am a1:1: a1:1: h1:1: a1:1: | e1:2::Em e1:1: e1:1: e1:2:',
+   'g1:2::Em fis1:1: g1:1: e1:2: | g1:2::D fis1:1: g1:1: e1:2: | g1:2::C fis1:1: g1:1: e1:2: | e1:6::Em'
+  ]},
+ {id:'nachtmusik',cat:'c',title:'Eine kleine Nachtmusik (Anfang)',key:'G-Dur',time:'4/4',bar:8,pickup:0,bpm:240,level:2,instr:1,
+  credit:'Wolfgang Amadeus Mozart (1787)',
+  hint:'Die berühmten ersten 18 Töne – kurz und frech spielen (staccato). Zweimal hintereinander.',
+  lines:[
+   'g1:2::G _:1 d1:1: g1:2: _:1 d1:1: | g1:1::G d1:1: g1:1: h1:1: d2:2: _:2 | c2:2::D7 _:1 a1:1: c2:2: _:1 a1:1: | c2:1::D7 a1:1: fis1:1: a1:1: d1:2: _:2',
+   'g1:2::G _:1 d1:1: g1:2: _:1 d1:1: | g1:1::G d1:1: g1:1: h1:1: d2:2: _:2 | c2:2::D7 _:1 a1:1: c2:2: _:1 a1:1: | c2:1::D7 a1:1: fis1:1: a1:1: g1:4::G'
+  ]},
+ {id:'tetris',cat:'c',title:'Tetris-Melodie (Korobeiniki)',key:'e-Moll',time:'4/4',bar:8,pickup:0,bpm:260,level:2,instr:1,
+  credit:'Russisches Volkslied „Korobeiniki“ – bekannt als Musik aus dem Spiel Tetris',
+  hint:'Aufbau wie im Spiel: Teil A zweimal, dann der langsame Teil B mit langen Tönen, dann wieder A. Zuerst langsam! Wenn es sitzt, mit dem Tempo-Regler immer schneller werden – wie im Spiel.',
+  lines:[
+   'h1:2::H7 fis1:1: g1:1: a1:2: g1:1: fis1:1: | e1:2::Em e1:1: g1:1: h1:2: a1:1: g1:1: | fis1:3::H7 g1:1: a1:2: h1:2: | g1:2::Em e1:2: e1:4:',
+   '_:1 a1:2::Am c2:1: e2:2: d2:1: c2:1: | h1:3::Em g1:1: h1:2: a1:1: g1:1: | fis1:2::H7 fis1:1: g1:1: a1:2: h1:2: | g1:2::Em e1:2: e1:4:',
+   'h1:2::H7 fis1:1: g1:1: a1:2: g1:1: fis1:1: | e1:2::Em e1:1: g1:1: h1:2: a1:1: g1:1: | fis1:3::H7 g1:1: a1:2: h1:2: | g1:2::Em e1:2: e1:4:',
+   '_:1 a1:2::Am c2:1: e2:2: d2:1: c2:1: | h1:3::Em g1:1: h1:2: a1:1: g1:1: | fis1:2::H7 fis1:1: g1:1: a1:2: h1:2: | g1:2::Em e1:2: e1:4:',
+   'h1:4::Em g1:4: | a1:4::H7 fis1:4: | g1:4::Em e1:4: | dis1:4::H7 fis1:4:',
+   'h1:4::Em g1:4: | a1:4::H7 fis1:4: | g1:2::Em h1:2: e2:4: | dis2:8::H7',
+   'h1:2::H7 fis1:1: g1:1: a1:2: g1:1: fis1:1: | e1:2::Em e1:1: g1:1: h1:2: a1:1: g1:1: | fis1:3::H7 g1:1: a1:2: h1:2: | g1:2::Em e1:2: e1:4:',
+   '_:1 a1:2::Am c2:1: e2:2: d2:1: c2:1: | h1:3::Em g1:1: h1:2: a1:1: g1:1: | fis1:2::H7 fis1:1: g1:1: a1:2: h1:2: | g1:2::Em e1:2: e1:4:'
+  ]},
+ {id:'kanon',cat:'c',title:'Kanon in D (Johann Pachelbel)',key:'C-Dur',time:'4/4',bar:8,pickup:0,bpm:140,level:3,instr:1,bass:1,
+  credit:'Johann Pachelbel (um 1680) – hier in C-Dur, damit es auf der Flöte und am Keyboard gut liegt',
+  hint:'Drei Teile wie im Original: 1. lange Töne von oben nach unten, 2. dasselbe eine Stufe tiefer, 3. die bekannte „Spring-Melodie“ in Vierteln. Beim Anhören und Mitspielen spielt die berühmte Bass-Linie mit (C – G – A – E – F – C – F – G), daran erkennt man den Kanon sofort. Neu für die Flöte: hohes F und G (Daumen halb offen).',
+  lines:[
+   'e2:4::C d2:4::G | c2:4::Am h1:4::Em | a1:4::F g1:4::C | a1:4::F h1:4::G',
+   'c2:4::C h1:4::G | a1:4::Am g1:4::Em | f1:4::F e1:4::C | f1:4::F d1:4::G',
+   'c2:2::C e2:2: g2:2::G f2:2: | e2:2::Am c2:2: e2:2::Em d2:2: | c2:2::F a1:2: c2:2::C g1:2: | f1:2::F a1:2: g1:2::G f1:2:',
+   'e2:4::C d2:4::G | c2:4::Am h1:4::Em | a1:4::F g1:4::C | a1:4::F h1:4::G',
+   'c2:2::C e2:2: g2:2::G f2:2: | e2:2::Am c2:2: e2:2::Em d2:2: | c2:2::F a1:2: c2:2::C g1:2: | f1:2::F a1:2: g1:2::G h1:2: | c2:8::C'
+  ]},
+ {id:'cancan',cat:'c',title:'Can-Can',key:'C-Dur',time:'2/2',bar:8,pickup:0,bpm:260,level:2,instr:1,
+  credit:'Jacques Offenbach (1858), aus „Orpheus in der Unterwelt“',
+  hint:'Schnell und lustig! Zuerst langsam üben – die tiefen Töne c, d, e, f brauchen die rechte Hand.',
+  lines:[
+   'c1:4::C d1:1::G7 f1:1: e1:1: d1:1: | g1:2::C g1:2: g1:1: a1:1: e1:1: f1:1: | d1:2::G7 d1:2: d1:1: f1:1: e1:1: d1:1: | c1:1::C c2:1: h1:1: a1:1: g1:1::G f1:1: e1:1: d1:1:',
+   'c1:4::C d1:1::G7 f1:1: e1:1: d1:1: | g1:2::C g1:2: g1:1: a1:1: e1:1: f1:1: | d1:2::G7 d1:2: d1:1: f1:1: e1:1: d1:1: | c1:1::C g1:1: d1:1::G e1:1: c1:2::C _:2',
+   'c1:4::C d1:1::G7 f1:1: e1:1: d1:1: | g1:2::C g1:2: g1:1: a1:1: e1:1: f1:1: | d1:2::G7 d1:2: d1:1: f1:1: e1:1: d1:1: | c1:1::C c2:1: h1:1: a1:1: g1:1::G f1:1: e1:1: d1:1:',
+   'c1:4::C d1:1::G7 f1:1: e1:1: d1:1: | g1:2::C g1:2: g1:1: a1:1: e1:1: f1:1: | d1:2::G7 d1:2: d1:1: f1:1: e1:1: d1:1: | c1:1::C g1:1: d1:1::G e1:1: c1:2::C _:2'
+  ]},
+ {id:'bergkoenig',cat:'c',title:'In der Halle des Bergkönigs',key:'e-Moll',time:'4/4',bar:8,pickup:0,bpm:180,level:3,instr:1,
+  credit:'Edvard Grieg (1875), aus „Peer Gynt“',
+  hint:'Leise und geheimnisvoll anfangen, beim zweiten Mal lauter und mit dem Tempo-Regler schneller. Neu: Ais (blau ↑, gleicher Griff wie B).',
+  lines:[
+   'e1:1::Em fis1:1: g1:1: a1:1: h1:1: g1:1: h1:2: | ais1:1: fis1:1: ais1:2: a1:1: f1:1: a1:2:',
+   'e1:1::Em fis1:1: g1:1: a1:1: h1:1: g1:1: h1:1: e2:1: | d2:1::G h1:1: g1:1: h1:1: d2:4:',
+   'e1:1::Em fis1:1: g1:1: a1:1: h1:1: g1:1: h1:2: | ais1:1: fis1:1: ais1:2: a1:1: f1:1: a1:2:',
+   'e1:1::Em fis1:1: g1:1: a1:1: h1:1: g1:1: h1:1: e2:1: | d2:1::G h1:1: g1:1: h1:1: d2:4:'
+  ]},
+ {id:'greensleeves',cat:'c',title:'Greensleeves',key:'e-Moll',time:'3/4',bar:6,pickup:2,bpm:180,level:3,instr:1,
+  credit:'Englisches Volkslied (16. Jahrhundert)',
+  hint:'Ruhig und weich. Neu: dis und cis (unten halb zudecken). Das ganz tiefe h ist die mintgrüne Taste; auf der Flöte spielst du dort H.',
+  lines:[
+   'e1:2: | g1:4::Em a1:2: | h1:3::G c2:1: h1:2: | a1:4::D fis1:2: | d1:3::D e1:1: fis1:2:',
+   'g1:4::Em e1:2: | e1:3::H7 dis1:1: e1:2: | fis1:4::H7 dis1:2: | h0:4::Em e1:2:',
+   'g1:4::Em a1:2: | h1:3::G c2:1: h1:2: | a1:4::D fis1:2: | d1:3::D e1:1: fis1:2:',
+   'g1:3::Em fis1:1: e1:2: | dis1:3::H7 cis1:1: dis1:2: | e1:6::Em',
+   'd2:6::G | d2:3::G cis2:1: h1:2: | a1:4::D fis1:2: | d1:3::D e1:1: fis1:2:',
+   'g1:4::Em e1:2: | e1:3::H7 dis1:1: e1:2: | fis1:4::H7 dis1:2: | h0:6::H7',
+   'd2:6::G | d2:3::G cis2:1: h1:2: | a1:4::D fis1:2: | d1:3::D e1:1: fis1:2:',
+   'g1:3::Em fis1:1: e1:2: | dis1:3::H7 cis1:1: dis1:2: | e1:6::Em'
+  ]},
+ {id:'elise',cat:'c',title:'Für Elise',key:'a-Moll',time:'3/8',bar:3,pickup:1,bpm:150,level:3,instr:1,
+  credit:'Ludwig van Beethoven (1810) – der berühmte Anfangsteil',
+  hint:'Am Keyboard der Klassiker schlechthin: rechte Hand allein. Das „wackelnde“ E – Dis – E ganz leicht spielen. Zweimal hintereinander.',
+  lines:[
+   'e2:0.5: dis2:0.5: | e2:0.5: dis2:0.5: e2:0.5: h1:0.5: d2:0.5: c2:0.5: | a1:1::Am _:0.5 c1:0.5: e1:0.5: a1:0.5: | h1:1::E _:0.5 e1:0.5: gis1:0.5: h1:0.5:',
+   'c2:1::Am _:0.5 e1:0.5: e2:0.5: dis2:0.5: | e2:0.5: dis2:0.5: e2:0.5: h1:0.5: d2:0.5: c2:0.5: | a1:1::Am _:0.5 c1:0.5: e1:0.5: a1:0.5: | h1:1::E _:0.5 e1:0.5: c2:0.5: h1:0.5:',
+   'a1:1::Am _:1 e2:0.5: dis2:0.5: | e2:0.5: dis2:0.5: e2:0.5: h1:0.5: d2:0.5: c2:0.5: | a1:1::Am _:0.5 c1:0.5: e1:0.5: a1:0.5: | h1:1::E _:0.5 e1:0.5: gis1:0.5: h1:0.5:',
+   'c2:1::Am _:0.5 e1:0.5: e2:0.5: dis2:0.5: | e2:0.5: dis2:0.5: e2:0.5: h1:0.5: d2:0.5: c2:0.5: | a1:1::Am _:0.5 c1:0.5: e1:0.5: a1:0.5: | h1:1::E _:0.5 e1:0.5: c2:0.5: h1:0.5: | a1:3::Am'
+  ]}
+];
+if(typeof module!=='undefined')module.exports=SONGS;
+
+</script>
+<script>
+{
+/* ---------- Töne ---------- */
+// h: Daumen, Loch 1..7 (1 zu, 0 offen, .5 halb) – barocke Griffweise
+const N={
+ h0:{n:'h',full:'ganz tiefes h',c:'#5cc08f',tc:'#1d1a18',s:-3,acc:'',f:246.94,kb:'B3',h:null,alt:'h1'},
+ a0:{n:'a',full:'ganz tiefes a',c:'#d0d0d0',tc:'#1d1a18',s:-4,acc:'',f:220,kb:'A3',h:null,alt:'a1'},
+ c1:{n:'c',full:'tiefes c',c:'#f4d000',tc:'#1d1a18',s:-2,acc:'',f:261.63,kb:'C4',h:[1,1,1,1,1,1,1,1]},
+ cis1:{n:'cis',full:'tiefes cis',c:'#f4d000',tc:'#1d1a18',s:-2,acc:'♯',up:1,f:277.18,kb:'C#4',h:[1,1,1,1,1,1,1,.5]},
+ d1:{n:'d',full:'tiefes d',c:'#f07f2a',tc:'#1d1a18',s:-1,acc:'',f:293.66,kb:'D4',h:[1,1,1,1,1,1,1,0]},
+ es1:{n:'es',full:'tiefes es',c:'#f07f2a',tc:'#1d1a18',s:0,acc:'♭',up:1,f:311.13,kb:'D#4',h:[1,1,1,1,1,1,.5,0]},
+ e1:{n:'e',full:'tiefes e',c:'#e0201b',tc:'#fff',s:0,acc:'',f:329.63,kb:'E4',h:[1,1,1,1,1,1,0,0]},
+ f1:{n:'f',full:'tiefes f',c:'#b9a3dc',tc:'#1d1a18',s:1,acc:'',f:349.23,kb:'F4',h:[1,1,1,1,1,0,1,1]},
+ fis1:{n:'fis',full:'fis',c:'#b9a3dc',tc:'#1d1a18',s:1,acc:'♯',up:1,f:369.99,kb:'F#4',h:[1,1,1,1,0,1,1,0]},
+ g1:{n:'G',full:'G',c:'#3b2fa8',tc:'#fff',s:2,acc:'',f:392,kb:'G4',h:[1,1,1,1,0,0,0,0]},
+ gis1:{n:'Gis',full:'Gis',c:'#3b2fa8',tc:'#fff',s:2,acc:'♯',up:1,f:415.3,kb:'G#4',h:[1,1,1,0,1,1,1,0]},
+ as1:{n:'As',full:'As',c:'#3b2fa8',tc:'#fff',s:3,acc:'♭',up:1,f:415.3,kb:'G#4',h:[1,1,1,0,1,1,1,0]},
+ a1:{n:'A',full:'A',c:'#3f7fd6',tc:'#fff',s:3,acc:'',f:440,kb:'A4',h:[1,1,1,0,0,0,0,0]},
+ b1:{n:'B',full:'B',c:'#3f7fd6',tc:'#fff',s:4,acc:'♭',up:1,f:466.16,kb:'A#4',h:[1,1,0,1,1,0,1,0]},
+ h1:{n:'H',full:'H',c:'#8cbf2a',tc:'#1d1a18',s:4,acc:'',f:493.88,kb:'B4',h:[1,1,0,0,0,0,0,0]},
+ c2:{n:'C',full:'hohes C',c:'#1d6b4f',tc:'#fff',s:5,acc:'',f:523.25,kb:'C5',h:[1,0,1,0,0,0,0,0]},
+ cis2:{n:'Cis',full:'hohes Cis',c:'#1d6b4f',tc:'#fff',s:5,acc:'♯',up:1,f:554.37,kb:'C#5',h:[0,1,1,0,0,0,0,0]},
+ d2:{n:'D',full:'hohes D',c:'#f5b5c8',tc:'#1d1a18',s:6,acc:'',f:587.33,kb:'D5',h:[0,0,1,0,0,0,0,0]},
+ es2:{n:'Es',full:'hohes Es',c:'#f5b5c8',tc:'#1d1a18',s:7,acc:'♭',up:1,f:622.25,kb:'D#5',h:[0,1,1,1,1,1,1,1]},
+ e2:{n:'E',full:'hohes E',c:'#c99a2e',tc:'#1d1a18',s:7,acc:'',f:659.25,kb:'E5',h:[.5,1,1,1,1,1,1,0],neu:1},
+ f2:{n:'F',full:'hohes F',c:'#8b5a2b',tc:'#fff',s:8,acc:'',f:698.46,kb:'F5',h:[.5,1,1,1,1,0,1,0],neu:1},
+ fis2:{n:'Fis',full:'hohes Fis',c:'#8b5a2b',tc:'#fff',s:8,acc:'♯',up:1,f:739.99,kb:'F#5',h:[.5,1,1,1,0,1,0,0],neu:1},
+ g2:{n:'G',full:'hohes G',c:'#0e7490',tc:'#fff',s:9,acc:'',f:783.99,kb:'G5',h:[.5,1,1,1,0,0,0,0],neu:1},
+ a2:{n:'A',full:'hohes A',c:'#be185d',tc:'#fff',s:10,acc:'',f:880,kb:'A5',h:[.5,1,1,0,0,0,0,0],neu:1},
+ h2:{n:'H',full:'hohes H',c:'#57534e',tc:'#fff',s:11,acc:'',f:987.77,kb:'B5',h:[.5,1,1,0,1,1,0,0],neu:1}
+};
+N.dis1={...N.es1,n:'dis',full:'tiefes dis',s:-1,acc:'♯'};
+N.ais1={...N.b1,n:'Ais',full:'Ais',s:3,acc:'♯'};
+N.dis2={...N.es2,n:'Dis',full:'hohes Dis',s:6,acc:'♯'};
+const ORDER=['a0','h0','c1','cis1','d1','dis1','es1','e1','f1','fis1','g1','gis1','as1','a1','ais1','b1','h1','c2','cis2','d2','dis2','es2','e2','f2','fis2','g2','a2','h2'];
+const LV=['','leicht','mittel','schwer'];
+const dots=l=>'●'.repeat(l)+'○'.repeat(3-l);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let mode='flute';
+try{const m=localStorage.getItem('bf-mode');if(m==='kb'||m==='flute'||m==='guitar')mode=m}catch(e){}
+
+/* Lieder einlesen */
+const CATO={w:0,k:1,c:2};SONGS.sort((a,b)=>(CATO[a.cat||'w']-CATO[b.cat||'w'])||(a.level-b.level));
+function prep(s){
+  let last=null;const cl=[];
+  const lines=s.lines.map((l,li)=>{
+    const items=[],cm={};let nn=0;
+    ((s.chords&&s.chords[li])||'').split(/\s+/).filter(Boolean).forEach(c=>{const [i,ch]=c.split(':');cm[+i]=ch});
+    l.split(/\s+/).forEach(t=>{
+      if(t==='|'){items.push({bar:1});return}
+      const [k,d,syl,chx]=t.split(':');
+      if(k==='_'){items.push({rest:1,d:+d});return}
+      if(chx)cm[nn]=chx;
+      const it={k,d:+d,syl:syl==='~'?'':syl,tie:syl==='~'};
+      if(cm[nn]!=null){it.ch=cm[nn];last=it.ch;if(!cl.includes(it.ch))cl.push(it.ch)}
+      it.ech=last;nn++;items.push(it);
+    });
+    return items;
+  });
+  const used=ORDER.filter(k=>lines.some(l=>l.some(i=>i.k===k)));
+  return {...s,lines,used,chordList:cl};
+}
+const songs=SONGS.map(prep);
+const keyFor=k=>(mode==='flute'&&N[k].alt)?N[k].alt:k;
+const chip=(k,extra)=>{const d=N[k];return '<span class="chip" '+(extra||'')+' style="background:'+d.c+';color:'+d.tc+'">'+d.n+(d.up?'↑':'')+'</span>'};
+
+/* Griffbild */
+function grip(h,sz){
+  const W=sz||62;
+  if(!h)return '<svg width="'+W+'" viewBox="0 0 80 200" aria-hidden="true"><text x="40" y="100" text-anchor="middle" font-size="12" fill="#1d1a18">nicht auf</text><text x="40" y="116" text-anchor="middle" font-size="12" fill="#1d1a18">der Flöte</text></svg>';
+  const ys=[32,54,76,108,130,152,174];
+  const f=v=>v===1?'#3a3530':'#fff';
+  let s='<svg width="'+W+'" viewBox="0 0 80 200" aria-hidden="true"><rect x="28" y="4" width="24" height="192" rx="12" fill="#fff" stroke="#3a3530" stroke-width="2"/>';
+  s+='<circle cx="12" cy="32" r="7.5" fill="'+f(h[0])+'" stroke="#3a3530" stroke-width="2"/>';
+  if(h[0]===.5)s+='<path d="M12 24.5 a7.5 7.5 0 0 0 0 15 z" fill="#3a3530"/>';
+  s+='<text x="12" y="52" font-size="10" text-anchor="middle" fill="#3a3530">D</text>';
+  ys.forEach((y,i)=>{s+='<circle cx="40" cy="'+y+'" r="7.5" fill="'+f(h[i+1])+'" stroke="#3a3530" stroke-width="2"/>';if(h[i+1]===.5)s+='<path d="M40 '+(y-7.5)+' a7.5 7.5 0 0 0 0 15 z" fill="#3a3530"/>'});
+  s+='<path d="M18 92 h44" stroke="#3a3530" stroke-dasharray="3 3"/>';
+  return s+'</svg>';
+}
+function gripText(h){
+  if(!h)return 'Gibt es auf der Flöte nicht – spiel dafür das normale A.';
+  const th=h[0]===1?'Daumen zu':h[0]===.5?'Daumen halb offen (kleiner Spalt)':'Daumen offen';
+  const cl=[1,2,3,4,5,6,7].filter(i=>h[i]===1),hf=[1,2,3,4,5,6,7].filter(i=>h[i]===.5);
+  return th+(cl.length?', Löcher '+cl.join(' ')+' zu':', alle Löcher vorne offen')+(hf.length?', Loch '+hf.join(' ')+' halb':'');
+}
+
+/* Mini-Keyboard: A3 bis F5 */
+const WHITE=['A3','B3','C4','D4','E4','F4','G4','A4','B4','C5','D5','E5','F5','G5','A5','B5'];
+const WCOL={A3:'#ffffff',B3:'#5cc08f',C4:'#f4d000',D4:'#f07f2a',E4:'#e0201b',F4:'#b9a3dc',G4:'#3b2fa8',A4:'#3f7fd6',B4:'#8cbf2a',C5:'#1d6b4f',D5:'#f5b5c8',E5:'#c99a2e',F5:'#8b5a2b',G5:'#0e7490',A5:'#be185d',B5:'#57534e'};
+const BLACK={'A#3':0,'C#4':2,'D#4':3,'F#4':5,'G#4':6,'A#4':7,'C#5':9,'D#5':10,'F#5':12,'G#5':13,'A#5':14};
+function keyboard(hl,w,labels){
+  const kw=40,kh=150,W=WHITE.length*kw;
+  let s='<svg viewBox="0 0 '+W+' '+(kh+(labels?26:6))+'" width="'+(w||W)+'" aria-hidden="true">';
+  WHITE.forEach((k,i)=>{
+    const on=hl===k;
+    s+='<rect x="'+(i*kw+1)+'" y="1" width="'+(kw-2)+'" height="'+kh+'" rx="5" fill="#fff" stroke="'+(on?'#c8102e':'#3a3530')+'" stroke-width="'+(on?5:1.5)+'"/>';
+    if(WCOL[k]!=='#ffffff')s+='<rect x="'+(i*kw+9)+'" y="'+(kh-36)+'" width="'+(kw-18)+'" height="22" rx="4" fill="'+WCOL[k]+'"/>';
+    if(k==='C4'||k==='C5')s+='<text x="'+(i*kw+kw/2)+'" y="'+(kh-46)+'" text-anchor="middle" font-size="16">★</text>';
+    if(on)s+='<circle cx="'+(i*kw+kw/2)+'" cy="'+(kh-70)+'" r="9" fill="#c8102e"/>';
+    if(labels){const nm=k.replace(/\d/,'').replace('B','H');s+='<text x="'+(i*kw+kw/2)+'" y="'+(kh+18)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#1d1a18">'+nm+'</text>'}
+  });
+  Object.entries(BLACK).forEach(([k,i])=>{
+    const on=hl===k,x=(i+1)*kw-13;
+    s+='<rect x="'+x+'" y="1" width="26" height="92" rx="4" fill="#1d1a18" stroke="'+(on?'#c8102e':'#1d1a18')+'" stroke-width="'+(on?5:1)+'"/>';
+    if(on)s+='<circle cx="'+(x+13)+'" cy="70" r="8" fill="#fff"/><circle cx="'+(x+13)+'" cy="70" r="5" fill="#c8102e"/>';
+  });
+  return s+'</svg>';
+}
+
+/* ---------- Gitarre ---------- */
+const PCN={C:0,Cis:1,D:2,Es:3,E:4,F:5,Fis:6,G:7,As:8,A:9,B:10,H:11};
+const PNAME=['C','Cis','D','Es','E','F','Fis','G','As','A','B','H'];
+function chParse(c){const m=/^(Cis|Fis|Es|As|[A-H])(m?)(7?)$/.exec(c);return m?{r:PCN[m[1]],q:m[2]+m[3]}:null}
+function chTrans(c,st){const p=chParse(c);if(!p)return c;return PNAME[((p.r+st)%12+12)%12]+p.q}
+// Saiten tief E bis hoch e; -1 = nicht anschlagen; g = Finger
+const SH={
+ C:{f:[-1,3,2,0,1,0],g:[0,3,2,0,1,0],lv:0},
+ C7:{f:[-1,3,2,3,1,0],g:[0,3,2,4,1,0],lv:1},
+ D:{f:[-1,-1,0,2,3,2],g:[0,0,0,1,3,2],lv:0},
+ D7:{f:[-1,-1,0,2,1,2],g:[0,0,0,2,1,3],lv:0},
+ Dm:{f:[-1,-1,0,2,3,1],g:[0,0,0,2,3,1],lv:0},
+ E:{f:[0,2,2,1,0,0],g:[0,2,3,1,0,0],lv:0},
+ E7:{f:[0,2,0,1,0,0],g:[0,2,0,1,0,0],lv:0},
+ Em:{f:[0,2,2,0,0,0],g:[0,2,3,0,0,0],lv:0},
+ G:{f:[3,2,0,0,0,3],g:[2,1,0,0,0,3],lv:0},
+ G7:{f:[3,2,0,0,0,1],g:[3,2,0,0,0,1],lv:0},
+ A:{f:[-1,0,2,2,2,0],g:[0,0,1,2,3,0],lv:0},
+ A7:{f:[-1,0,2,0,2,0],g:[0,0,2,0,3,0],lv:0},
+ Am:{f:[-1,0,2,2,1,0],g:[0,0,2,3,1,0],lv:0},
+ H7:{f:[-1,2,1,2,0,2],g:[0,2,1,3,0,4],lv:1},
+ F:{f:[-1,-1,3,2,1,0],g:[0,0,3,2,1,0],lv:1,easy:1},
+ Gm:{f:[3,1,0,0,3,3],g:[2,1,0,0,3,4],lv:1,easy:1},
+ B:{f:[-1,-1,3,3,3,1],g:[0,0,2,3,4,1],lv:2,easy:1},
+ H:{f:[-1,2,1,2,0,2],g:[0,2,1,3,0,4],lv:1,easy:1}
+};
+function barreShape(c){
+  const p=chParse(c);if(!p)return {f:[-1,-1,-1,-1,-1,-1],g:[0,0,0,0,0,0],lv:3};
+  const e=((p.r-4)%12+12)%12||12,a=((p.r-9)%12+12)%12||12;
+  if(e<=a){const n=e;return {lv:3,barre:n,f:p.q==='m'?[n,n+2,n+2,n,n,n]:p.q==='7'?[n,n+2,n,n+1,n,n]:[n,n+2,n+2,n+1,n,n],g:p.q==='m'?[1,3,4,1,1,1]:p.q==='7'?[1,3,1,2,1,1]:[1,3,4,2,1,1]}}
+  const n=a;return {lv:3,barre:n,f:p.q==='m'?[-1,n,n+2,n+2,n+1,n]:p.q==='7'?[-1,n,n+2,n,n+2,n]:[-1,n,n+2,n+2,n+2,n],g:p.q==='m'?[0,1,3,4,2,1]:p.q==='7'?[0,1,3,1,4,1]:[0,1,2,3,4,1]};
+}
+const shape=c=>SH[c]||barreShape(c);
+const GLV=['leicht','mittel','schwer','Barré (schwer)'];
+const GT={capo:'mit',strum:'1'};
+try{Object.assign(GT,JSON.parse(localStorage.getItem('bf-git')||'{}'))}catch(e){}
+const saveGT=()=>{try{localStorage.setItem('bf-git',JSON.stringify(GT))}catch(e){}};
+function capoCalc(s){
+  let best=0,bc=1e9;
+  for(let c=0;c<=7;c++){const cost=s.chordList.reduce((a,ch)=>{const l=shape(chTrans(ch,-c)).lv;return a+[0,1,6,20][l]},0)+c*.5;if(cost<bc){bc=cost;best=c}}
+  s.capo=best;
+}
+songs.forEach(capoCalc);
+const capoOf=s=>GT.capo==='mit'?s.capo:0;
+const gName=(s,ch)=>chTrans(ch,-capoOf(s));
+const gLabel=(s,ch)=>{const n=gName(s,ch);return n+(SH[n]&&SH[n].easy?' (leicht)':'')};
+const gLevel=s=>{const m=Math.max(0,...s.chordList.map(ch=>shape(gName(s,ch)).lv));return m===0?1:m===1?2:3};
+function chordSvg(name,w){
+  const sh=shape(name),W=w||110;
+  const fr=sh.f.filter(v=>v>0),maxF=fr.length?Math.max(...fr):1,minF=fr.length?Math.min(...fr):1;
+  const base=maxF<=4?1:minF,rows=4,x0=22,dx=16,y0=32,dy=24;
+  let s='<svg width="'+W+'" viewBox="0 0 124 156" aria-hidden="true">';
+  if(base===1)s+='<rect x="'+(x0-1)+'" y="'+(y0-5)+'" width="'+(dx*5+2)+'" height="6" fill="#1d1a18"/>';
+  else s+='<text x="'+(x0+dx*5+8)+'" y="'+(y0+dy/2+5)+'" font-size="13" font-weight="700" fill="#1d1a18">'+base+'.</text>';
+  for(let i=0;i<=rows;i++)s+='<line x1="'+x0+'" x2="'+(x0+dx*5)+'" y1="'+(y0+i*dy)+'" y2="'+(y0+i*dy)+'" stroke="#3a3530" stroke-width="1.5"/>';
+  for(let j=0;j<6;j++)s+='<line x1="'+(x0+j*dx)+'" x2="'+(x0+j*dx)+'" y1="'+y0+'" y2="'+(y0+rows*dy)+'" stroke="#3a3530" stroke-width="'+(j<3?1.9:1.3)+'"/>';
+  if(sh.barre){const n=sh.barre,str=sh.f.map((v,j)=>v===n&&sh.g[j]===1?j:-1).filter(j=>j>=0),a=Math.min(...str),b=Math.max(...str),y=y0+(n-base+.5)*dy;s+='<rect x="'+(x0+a*dx-8)+'" y="'+(y-8)+'" width="'+((b-a)*dx+16)+'" height="16" rx="8" fill="#c8102e"/><text x="'+(x0+a*dx)+'" y="'+(y+4.5)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>'}
+  sh.f.forEach((v,j)=>{const x=x0+j*dx;
+    if(v<0)s+='<text x="'+x+'" y="'+(y0-11)+'" text-anchor="middle" font-size="14" fill="#1d1a18">×</text>';
+    else if(v===0)s+='<circle cx="'+x+'" cy="'+(y0-15)+'" r="5" fill="none" stroke="#1d1a18" stroke-width="1.7"/>';
+    else if(!(sh.barre&&v===sh.barre&&sh.g[j]===1)){const y=y0+(v-base+.5)*dy;s+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="#c8102e"/>';if(sh.g[j])s+='<text x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">'+sh.g[j]+'</text>'}
+  });
+  ['E','A','D','G','H','e'].forEach((n,j)=>{s+='<text x="'+(x0+j*dx)+'" y="'+(y0+rows*dy+16)+'" text-anchor="middle" font-size="11" fill="#555">'+n+'</text>'});
+  return s+'</svg>';
+}
+const OPEN=[40,45,50,55,59,64];
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function pluck(m,t,v){const a=ctx();if(!a)return;const st=a.currentTime+t;const o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),g2=a.createGain(),lp=a.createBiquadFilter();
+  o.type='sawtooth';o2.type='triangle';o.frequency.value=mf(m);o2.frequency.value=mf(m);g2.gain.value=.3;lp.type='lowpass';lp.frequency.setValueAtTime(3200,st);lp.frequency.exponentialRampToValueAtTime(600,st+.5);
+  o.connect(g2);g2.connect(lp);o2.connect(lp);lp.connect(g);g.connect(a.destination);
+  g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(.085*v,st+.006);g.gain.exponentialRampToValueAtTime(.001,st+1.5);
+  o.start(st);o2.start(st);o.stop(st+1.55);o2.stop(st+1.55);nodes.push(o,o2)}
+function strum(name,capo,t,v){shape(name).f.forEach((f,j)=>{if(f<0)return;pluck(OPEN[j]+f+capo,t+j*.02,v==null?1:v)})}
+const PATTERN={'4/4':'↓ ↓ ↓ ↓','3/4':'↓ ↓ ↓','2/4':'↓ ↓','2/2':'↓ ↓','6/8':'↓ ↓'};
+function showChord(s,ch){
+  const n=gName(s,ch),sh=shape(n);
+  const b=document.getElementById('tkb');b.style.background='#1d1a18';b.style.color='#fff';b.textContent=n;
+  document.getElementById('tkv').innerHTML=chordSvg(n,110);
+  document.getElementById('tkt').innerHTML='<b>'+esc(gLabel(s,ch))+'</b>'+(capoOf(s)?'mit Kapo im '+capoOf(s)+'. Bund (klingt wie '+esc(ch)+')<br>':'')+GLV[sh.lv]+'. Zahlen = Finger (1 Zeigefinger … 4 kleiner Finger), × = Saite nicht spielen, ○ = leer spielen.';
+  tk.hidden=false;
+}
+
+/* Ton-Karte */
+const tk=document.getElementById('tk');
+function showTone(k){
+  const d=N[k];
+  document.getElementById('tkb').style.background=d.c;
+  document.getElementById('tkb').style.color=d.tc;
+  document.getElementById('tkb').textContent=d.n+(d.up?'↑':'');
+  if(mode==='flute'){
+    document.getElementById('tkv').innerHTML=grip(d.h,54);
+    document.getElementById('tkt').innerHTML='<b>'+esc(d.full)+'</b>'+esc(gripText(d.h))+(d.de?'<br><i>'+esc(d.de)+'</i>':'');
+  }else{
+    document.getElementById('tkv').innerHTML=keyboard(d.kb,230,false);
+    document.getElementById('tkt').innerHTML='<b>'+esc(d.full)+'</b>'+(d.up?'Schwarze Taste rechts neben der Farbe.':'Weiße Taste mit dieser Farbe.')+(d.neu?' (Farbe neu – Taste so anmalen)':'')+(k==='a0'?' Taste ohne Farbe links neben der mintgrünen.':'')+(k==='h0'?' Die mintgrüne Taste ganz links.':'');
+  }
+  tk.hidden=false;
+}
+document.getElementById('tkx').onclick=()=>{tk.hidden=true};
+
+/* Liste */
+function renderList(){
+  const G=mode==='guitar';
+  const LVL=s=>G?gLevel(s):mode==='kb'?1:s.level;
+  const cats=[['w','🎄 Weihnachten & Winter'],['k','🐣 Kinderlieder'],['c','🎬 Coole Klassiker']];
+  const card=s=>{
+      const i=songs.indexOf(s),l=LVL(s);
+      return '<button class="card" data-go="'+s.id+'" style="--lc:'+['','#1f9d55','#d97700','#c8102e'][l]+'"><b>'+(i+1)+'. '+esc(s.title)+'</b><small>'+(s.key?esc(s.key)+' · ':'')+s.time+(G&&capoOf(s)?' · Kapo '+capoOf(s)+'. Bund':'')+(mode==='kb'?'':' · <span class="lv">'+dots(l)+'</span> '+LV[l])+'</small><span class="chips">'+(G?s.chordList.map(ch=>'<span class="chip" style="background:#1d1a18;color:#fff">'+esc(gName(s,ch))+'</span>').join(''):s.used.map(k=>keyFor(k)).filter((k,j,a)=>a.indexOf(k)===j).map(k=>chip(k)).join(''))+'</span></button>'};
+  document.getElementById('groups').innerHTML=cats.map(([c,name])=>{
+    const ss=songs.filter(s=>(s.cat||'w')===c);if(!ss.length)return '';
+    return '<h2>'+name+'</h2><div class="cards">'+ss.map(card).join('')+'</div>';
+  }).join('')+ownListHtml(card)+'<p class="intro" style="margin-top:14px;font-size:15px">'+(G?'Die Stufen gelten für die Gitarren-Griffe'+(GT.capo==='mit'?' mit Kapodaster':' ohne Kapodaster')+'. Den Kapo schaltest du in jedem Lied um.':mode==='kb'?'Auf dem Keyboard sind alle Lieder gut spielbar.':'Die Stufen (grün leicht, orange mittel, rot schwerer) gelten für die Blockflöte.')+'</p>';
+}
+
+/* Notenzeile */
+function stemSvg(x,y,so,d,bm){
+  let o='';const ink='#1d1a18';
+  const dotted=d===3||d===6||d===1.5||d===12;
+  if(dotted){const dy=so%2===0?-4:0;o+='<circle cx="'+(x+13)+'" cy="'+(y+dy)+'" r="2.4" fill="'+ink+'"/>'}
+  if(d>=8&&!dotted)return o;
+  const up=bm?bm.up:so<4,sx=up?x+6.6:x-6.6,y1=up?y-1:y+1,y2=bm?bm.y:(up?y-35:y+35);
+  o+='<line x1="'+sx+'" x2="'+sx+'" y1="'+y1+'" y2="'+y2+'" stroke="'+ink+'" stroke-width="1.7" stroke-linecap="round"/>';
+  const flags=bm?0:d<1?2:d<2?1:0;
+  for(let f=0;f<flags;f++){const fy=up?y2+f*8:y2-f*8;
+    o+=up?'<path d="M'+sx+' '+fy+' c1 7 10 8 9 19" fill="none" stroke="'+ink+'" stroke-width="2.1" stroke-linecap="round"/>'
+         :'<path d="M'+sx+' '+fy+' c1 -7 10 -8 9 -19" fill="none" stroke="'+ink+'" stroke-width="2.1" stroke-linecap="round"/>'}
+  return o;
+}
+function restSvg(x,d){
+  const c='#3a3530';let o='<g opacity=".7">';
+  if(d>=8)o+='<rect x="'+(x-8)+'" y="60" width="16" height="6" fill="'+c+'"/>';
+  else if(d>=4)o+='<rect x="'+(x-8)+'" y="66" width="16" height="6" fill="'+c+'"/>';
+  else if(d>=2)o+='<path d="M'+(x-3)+' 56 L'+(x+4)+' 65 L'+(x-2)+' 72 L'+(x+4)+' 80 Q'+(x-6)+' 76 '+(x-1)+' 89" fill="none" stroke="'+c+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  else if(d>=1)o+='<circle cx="'+(x-3)+'" cy="68" r="3" fill="'+c+'"/><path d="M'+(x-5)+' 69 Q'+x+' 72 '+(x+4)+' 65 L'+(x-1)+' 87" fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round"/>';
+  else o+='<circle cx="'+(x-2)+'" cy="66" r="3" fill="'+c+'"/><circle cx="'+(x-5)+'" cy="76" r="3" fill="'+c+'"/><path d="M'+(x-4)+' 67 Q'+(x+1)+' 70 '+(x+5)+' 63 L'+(x-2)+' 92 M'+(x-7)+' 77 Q'+(x-2)+' 80 '+(x+2)+' 74" fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round"/>';
+  if(d===3||d===1.5||d===6)o+='<circle cx="'+(x+10)+'" cy="66" r="2.4" fill="'+c+'"/>';
+  return o+'</g>';
+}
+function lineSvg(song,line,si,li){
+  const BW=36,X0=20,R=17;
+  let w=0;const pos=[];
+  const VW=it=>it.rest?Math.max(.6,it.d)*BW:Math.max(Math.max(1,it.d)*BW,(it.syl||'').length*8.6+8);
+  line.forEach(it=>{if(it.bar){pos.push(w);w+=10;return}pos.push(w);w+=VW(it)});
+  const W=X0*2+w;
+  const BL=song.time==='6/8'||song.time==='3/8'?3:song.time==='2/2'?4:2;
+  const BM={},groups=[];{let t=0,seg=0,cg=null,first=true;
+    const off=()=>(li===0&&seg===0&&song.pickup)?(song.bar-song.pickup):0;
+    line.forEach((it,ni)=>{
+      if(it.bar){t=0;seg++;cg=null;return}
+      const key=Math.floor((t+off())/BL+1e-6);
+      if(!it.rest&&it.d<2){if(cg&&cg.key===key&&cg.seg===seg&&cg.end===ni-1){cg.idx.push(ni);cg.end=ni}else{cg={key,seg,idx:[ni],end:ni};groups.push(cg)}}else cg=null;
+      t+=it.d;});
+    groups.filter(g=>g.idx.length>1).forEach(g=>{
+      const ys=g.idx.map(i=>96-N[line[i].k].s*6),avg=g.idx.reduce((a,i)=>a+N[line[i].k].s,0)/g.idx.length,up=avg<4;
+      const by=up?Math.min(...ys)-35:Math.max(...ys)+35;
+      g.up=up;g.y=by;g.idx.forEach(i=>BM[i]={up,y:by});g.ok=true;});
+  }
+  let s='<svg data-w="'+W+'" viewBox="0 0 '+W+' 210" role="img" aria-label="Zeile '+(li+1)+'">';
+  for(let i=0;i<5;i++){const y=96-i*12;s+='<line class="stf" x1="4" x2="'+(W-4)+'" y1="'+y+'" y2="'+y+'"/>'}
+  line.forEach((it,ni)=>{
+    const x0=X0+pos[ni];
+    if(it.bar){s+='<line x1="'+(x0+5)+'" x2="'+(x0+5)+'" y1="48" y2="96" stroke="#3a3530" stroke-width="1.6" opacity=".6"/>';return}
+    if(it.rest){const vw=VW(it);s+='<g class="rst" data-i="'+ni+'"><rect class="rh" x="'+(x0+1)+'" y="22" width="'+(vw-2)+'" height="186" rx="12" fill="#3a3530" fill-opacity="0"/>'+restSvg(x0+Math.min(vw,BW)/2,it.d)+'</g>';return}
+    const k=keyFor(it.k),d=N[k],vw=VW(it),x=x0+BW/2,y=96-N[it.k].s*6;
+    if(it.ch)s+=mode==='guitar'?'<text x="'+(x-R)+'" y="17" font-size="19" font-weight="800" font-family="Fredoka,sans-serif" fill="#c8102e">'+esc(gLabel(song,it.ch))+'</text>':'<text x="'+(x-R)+'" y="15" font-size="13" font-weight="700" fill="#8a8178">'+esc(it.ch)+'</text>';
+    s+='<g class="note" data-s="'+si+'" data-l="'+li+'" data-i="'+ni+'" data-n="'+k+'"'+(it.ech?' data-ech="'+esc(it.ech)+'"':'')+'>';
+    s+='<rect class="hl" x="'+(x0+1)+'" y="22" width="'+(vw-2)+'" height="186" rx="12" fill="'+d.c+'" fill-opacity=".18"/>';
+    const so=N[it.k].s;
+    if(so<=-2)s+='<line x1="'+(x-11)+'" x2="'+(x+11)+'" y1="108" y2="108" stroke="#3a3530" stroke-width="1.3" opacity=".7"/>';
+    if(so<=-4)s+='<line x1="'+(x-11)+'" x2="'+(x+11)+'" y1="120" y2="120" stroke="#3a3530" stroke-width="1.3" opacity=".7"/>';
+    if(so>=10)s+='<line x1="'+(x-11)+'" x2="'+(x+11)+'" y1="36" y2="36" stroke="#3a3530" stroke-width="1.3" opacity=".7"/>';
+    if(N[it.k].acc)s+='<text x="'+(x-14)+'" y="'+(y+5)+'" font-size="15" fill="#1d1a18" text-anchor="middle">'+N[it.k].acc+'</text>';
+    const hollow=it.d>=4;
+    s+=stemSvg(x,y,N[it.k].s,it.d,BM[ni]);
+    s+='<ellipse cx="'+x+'" cy="'+y+'" rx="7.5" ry="5.8" transform="rotate(-18 '+x+' '+y+')" fill="'+(hollow?'#fff':N[it.k].c)+'" stroke="'+(N[it.k].c==='#d0d0d0'?'#777':N[it.k].c)+'" stroke-width="2.4"/>';
+    if(it.d>1)s+='<rect x="'+(x+R+3)+'" y="147" width="'+Math.max(0,vw-BW/2-R-6)+'" height="9" rx="4.5" fill="'+d.c+'" opacity=".5"/>';
+    s+='<g class="bub" style="transform-origin:'+x+'px 152px"><circle cx="'+x+'" cy="152" r="'+R+'" fill="'+d.c+'" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/><text class="lt" x="'+x+'" y="158" text-anchor="middle" style="fill:'+d.tc+';font-size:'+(d.n.length>1?13:17)+'px">'+d.n+'</text></g>';
+    if(d.up)s+='<path d="M'+x+' '+(152-R-15)+' l-6.5 7 h4 v6.5 h5 v-6.5 h4 z" fill="'+d.c+'" stroke="#1d1a18" stroke-width="1.3" stroke-linejoin="round"/>';
+    if(N[it.k].alt&&mode==='flute')s+='<text x="'+x+'" y="'+(152+R+4)+'" text-anchor="middle" font-size="10" fill="#555">(tief '+N[it.k].n+')</text>';
+    s+=it.tie?'<path d="M'+(x-28)+' 183 q'+(BW/2-4)+' 10 '+(BW-8)+' 0" fill="none" stroke="#1d1a18" stroke-width="1.6"/>':'<text class="syl" x="'+(x-R)+'" y="196" text-anchor="start">'+esc(it.syl)+'</text>';
+    s+='</g>';
+  });
+  groups.filter(g=>g.ok).forEach(g=>{
+    const sx=i=>X0+pos[i]+BW/2+(g.up?6.6:-6.6),dir=g.up?1:-1,ink='#1d1a18';
+    const a=sx(g.idx[0]),b=sx(g.idx[g.idx.length-1]);
+    s+='<rect x="'+(a-0.8)+'" y="'+(g.up?g.y:g.y-5)+'" width="'+(b-a+1.6)+'" height="5" fill="'+ink+'"/>';
+    const y2=g.up?g.y+8:g.y-13;
+    g.idx.forEach((i,j)=>{if(line[i].d>=1)return;
+      const pi=g.idx[j-1],ni=g.idx[j+1];
+      if(ni!==undefined&&line[ni].d<1){s+='<rect x="'+(sx(i)-0.8)+'" y="'+y2+'" width="'+(sx(ni)-sx(i)+1.6)+'" height="5" fill="'+ink+'"/>'}
+      else if(!(pi!==undefined&&line[pi].d<1)){const L=Math.min(12,(ni!==undefined?sx(ni):sx(i)+24)-sx(i)-2);const toRight=ni!==undefined||pi===undefined;
+        s+='<rect x="'+(toRight?sx(i)-0.8:sx(i)-L)+'" y="'+y2+'" width="'+(L+0.8)+'" height="5" fill="'+ink+'"/>'}
+    });
+  });
+  return s+'</svg>';
+}
+
+let cur=0;
+function renderSong(si){
+  const s=songs[si];cur=si;
+  const sec=document.getElementById('lied');sec.style.setProperty('--sc',N[s.used.includes('g1')?'g1':s.used[0]].c);
+  document.getElementById('stitle').textContent=(si+1)+'. '+s.title;
+  const used=[...new Set(s.used.map(keyFor))].sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));
+  let h='<div class="info"><span class="tag">'+(s.key?esc(s.key)+' · ':'')+s.time+'</span><span class="tag">Blockflöte: <span class="lv">'+dots(s.level)+'</span> '+LV[s.level]+'</span></div>';
+  h+='<p class="hint">'+esc(s.hint)+'</p>';
+  if(mode==='guitar'){
+    const cap=capoOf(s);
+    h+='<div class="gopt"><span class="seg2" role="group" aria-label="Kapodaster"><button data-cap="ohne" aria-pressed="'+(GT.capo==='ohne')+'">Ohne Kapo</button><button data-cap="mit" aria-pressed="'+(GT.capo==='mit')+'">Mit Kapo</button></span><span class="capinfo">'+(s.capo===0?'Kein Kapodaster nötig – die Griffe sind schon leicht.':cap?'<b>Kapodaster in den '+cap+'. Bund klemmen.</b> Dann klingt alles wie auf dem Blatt und passt zu Flöte und Keyboard.':'Griffe wie auf dem Blatt (ohne Kapo). Mit Kapo im '+s.capo+'. Bund wären sie leichter.')+'</span></div>';
+    if(s.chordNote)h+='<p class="hint"><i>'+esc(s.chordNote)+'</i></p>';
+    h+='<p class="hint"><b>Schlagmuster ('+s.time+'):</b> <span class="pat">'+PATTERN[s.time]+'</span> pro Takt, alle Saiten nach unten. Für den Anfang reicht <b>ein Schlag, wenn ein neuer Akkord kommt</b>. Die roten Akkorde stehen über der Note, bei der gewechselt wird.</p>';
+    h+='<div class="chords">'+s.chordList.map(ch=>{const n=gName(s,ch),sh=shape(n);return '<div class="chd" data-ch="'+esc(ch)+'" role="button" tabindex="0" aria-label="Akkord '+esc(gLabel(s,ch))+'"><b>'+esc(gLabel(s,ch))+'</b>'+(capoOf(s)?'<small>klingt wie '+esc(ch)+'</small>':'')+chordSvg(n,104)+'<small class="lvl l'+sh.lv+'">'+GLV[sh.lv]+'</small></div>'}).join('')+'</div>';
+  }else
+  h+='<div class="uses">Töne (antippen): '+used.map(k=>chip(k,'data-n="'+k+'" role="button" tabindex="0" aria-label="'+esc(N[k].full)+'"')).join('')+'</div>';
+  h+=s.lines.map((l,li)=>'<div class="line">'+lineSvg(s,l,si,li)+'</div>').join('');
+  h+='<p class="credit">'+esc(s.credit)+'</p>'+ownSongHtml(s);
+  document.getElementById('songbody').innerHTML=h;
+  fit();
+}
+function fit(){
+  const body=document.getElementById('songbody');if(!body||document.getElementById('lied').hidden)return;
+  const cw=body.clientWidth-32;
+  const svgs=[...body.querySelectorAll('.line svg')];if(!svgs.length)return;
+  const mx=Math.max(...svgs.map(v=>+v.dataset.w));
+  const k=Math.max(.62,Math.min(1.3,cw/mx));
+  svgs.forEach(v=>{v.style.width=(+v.dataset.w*k)+'px'});
+}
+addEventListener('resize',fit);
+
+/* Griffe & Tasten */
+function renderGrips(){
+  const ENH={dis1:'es1',ais1:'b1',dis2:'es2',as1:'gis1'},NM={es1:'es / dis',b1:'B / Ais',es2:'hohes Es / Dis',gis1:'Gis / As'};
+  const usesK=(s,k)=>s.used.includes(k)||Object.keys(ENH).some(a=>ENH[a]===k&&s.used.includes(a));
+  const usedAll=ORDER.filter(k=>!ENH[k]).filter(k=>songs.some(s=>usesK(s,k))).filter(k=>!(mode==='flute'&&N[k].alt));
+  const fullOf=k=>{const al=Object.keys(ENH).find(a=>ENH[a]===k&&songs.some(s=>s.used.includes(a)));return al?NM[k]:N[k].full};
+  let h='';
+  if(mode==='guitar'){
+    h+='<h2>Gitarren-Akkorde</h2><p>So liest du ein Griffbild: Die senkrechten Linien sind die Saiten – links die dicke tiefe E-Saite, rechts die dünne hohe e-Saite. Die waagrechten Linien sind die Bünde. Rote Punkte = hier drücken, die Zahl ist der Finger (1 Zeigefinger, 2 Mittelfinger, 3 Ringfinger, 4 kleiner Finger). ○ = Saite leer mitspielen, × = Saite nicht anschlagen. Tippe auf einen Akkord, um ihn zu hören.</p>';
+    h+='<div class="gopt"><span class="seg2" role="group" aria-label="Kapodaster"><button data-cap="ohne" aria-pressed="'+(GT.capo==='ohne')+'">Ohne Kapo</button><button data-cap="mit" aria-pressed="'+(GT.capo==='mit')+'">Mit Kapo</button></span><span class="capinfo">Der Kapodaster wird quer über alle Saiten geklemmt, direkt hinter dem Bundstäbchen. Dann greifst du leichte Akkorde und es klingt trotzdem passend zu Flöte und Keyboard.</span></div>';
+    const all={};songs.forEach((s,i)=>s.chordList.forEach(ch=>{const n=gName(s,ch);(all[n]=all[n]||[]).push(i+1)}));
+    const names=Object.keys(all).sort((a,b)=>shape(a).lv-shape(b).lv||a.localeCompare(b));
+    h+='<div class="chords">'+names.map(n=>'<div class="chd" data-chn="'+esc(n)+'" role="button" tabindex="0"><b>'+esc(n+(SH[n]&&SH[n].easy?' (leicht)':''))+'</b>'+chordSvg(n,104)+'<small class="lvl l'+shape(n).lv+'">'+GLV[shape(n).lv]+'</small><small>Lied '+[...new Set(all[n])].join(', ')+'</small></div>').join('')+'</div>';
+    h+='<h2 style="margin-top:18px">Kapodaster pro Lied</h2><p>'+songs.map((s,i)=>(i+1)+'. '+esc(s.title)+': '+(s.capo?s.capo+'. Bund':'kein Kapo')).join('<br>')+'</p>';
+  }else if(mode==='flute'){
+    h+='<h2>Alle Griffe (Sopranblockflöte)</h2><p>Für eure Flöte mit barocker Griffweise (das 5. Loch ist größer als das 4.). Daumen hinten links, Loch 1 bis 3 linke Hand, 4 bis 7 rechte Hand. Tippe auf einen Ton, um ihn zu hören.</p>';
+    h+='<div class="legend"><span><em style="background:#3a3530"></em>Loch zu</span><span><em></em>Loch offen</span><span><em style="background:linear-gradient(90deg,#3a3530 50%,#fff 50%)"></em>halb zu</span></div>';
+    h+='<div class="glist">'+usedAll.map(k=>{const d=N[k];const ins=songs.filter(s=>usesK(s,k)).map(s=>songs.indexOf(s)+1);return '<div class="g" data-n="'+k+'" role="button" tabindex="0">'+chip(k)+'<b style="font:600 16px Fredoka,sans-serif">'+esc(fullOf(k))+'</b>'+grip(d.h,62)+'<small>'+esc(gripText(d.h))+(d.de?'<br><i>'+esc(d.de)+'</i>':'')+'</small><i>Lied '+ins.join(', ')+'</i></div>'}).join('')+'</div>';
+  }else{
+    h+='<h2>Die Farben am Keyboard</h2><p>So sind die Tasten markiert. ★ = die Tasten mit Stern (C). Ein ↑ an der Note heißt: die schwarze Taste rechts daneben.</p>';
+    h+='<div class="kbbig">'+keyboard(null,null,true)+'</div>';
+    h+='<p><b>Neue Farben</b> für Töne, die eure Tastatur noch nicht markiert hat: hohes E = <span class="chip" style="background:#c99a2e">E</span> gold, hohes F = <span class="chip" style="background:#8b5a2b;color:#fff">F</span> braun, hohes G = <span class="chip" style="background:#0e7490;color:#fff">G</span> petrol, hohes A = <span class="chip" style="background:#be185d;color:#fff">A</span> beere, hohes H = <span class="chip" style="background:#57534e;color:#fff">H</span> grau (nur für O Tannenbaum). Das ganz tiefe a hat keine Farbe.</p>';
+    h+='<div class="glist">'+usedAll.map(k=>{const d=N[k];return '<div class="g" data-n="'+k+'" role="button" tabindex="0">'+chip(k)+'<b style="font:600 16px Fredoka,sans-serif">'+esc(fullOf(k))+'</b>'+keyboard(d.kb,140,false)+'<small>'+(d.up?'schwarze Taste rechts neben der Farbe':'weiße Taste')+'</small></div>'}).join('')+'</div>';
+  }
+  document.getElementById('grbody').innerHTML=h;
+}
+
+/* Klang */
+let ac=null,timers=[],nodes=[];
+function ctx(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
+function tone(k,t0,dur,vol){
+  const a=ctx();if(!a)return;
+  const st=a.currentTime+t0,end=st+dur*.93;
+  const out=a.createGain();out.gain.value=vol==null?1:vol;out.connect(a.destination);
+  const g=a.createGain();g.connect(out);
+  if(mode==='flute'){
+    const f=N[k].f*2;
+    const o=a.createOscillator(),o2=a.createOscillator(),g2=a.createGain(),lp=a.createBiquadFilter();
+    o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2;g2.gain.value=.08;lp.type='lowpass';lp.frequency.value=3200;
+    o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);
+    g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(.22,st+.04);g.gain.setValueAtTime(.2,Math.max(st+.05,end-.05));g.gain.linearRampToValueAtTime(0,end);
+    o.start(st);o2.start(st);o.stop(end+.02);o2.stop(end+.02);nodes.push(o,o2);
+  }else{
+    const f=N[k].f;
+    [[1,'triangle',.28],[2,'sine',.09],[3,'sine',.04]].forEach(([m,tp,v])=>{
+      const o=a.createOscillator(),gg=a.createGain();o.type=tp;o.frequency.value=f*m;gg.gain.value=v;o.connect(gg);gg.connect(g);
+      o.start(st);o.stop(end+.25);nodes.push(o);
+    });
+    g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(1,st+.01);g.gain.exponentialRampToValueAtTime(.35,st+.35);g.gain.setValueAtTime(.35,Math.max(st+.36,end-.04));g.gain.exponentialRampToValueAtTime(.001,end+.2);
+  }
+}
+const ROOT={C:0,Cis:1,D:2,Es:3,E:4,F:5,Fis:6,G:7,As:8,A:9,B:10,H:11};
+function bassTone(ch,t0,dur,vol){const a=ctx();if(!a||!ch)return;const m=ch.match(/^(Cis|Fis|Es|As|[A-H])/);if(!m)return;
+  const f=82.41*Math.pow(2,((ROOT[m[1]]-4+12)%12)/12),st=a.currentTime+t0,end=st+dur*.96;
+  const o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),g2=a.createGain();o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2;g2.gain.value=.25;
+  o.connect(g);o2.connect(g2);g2.connect(g);g.connect(a.destination);
+  const v=(vol==null?1:vol)*.32;g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(v,st+.03);g.gain.exponentialRampToValueAtTime(v*.45,st+Math.min(dur,.9));g.gain.linearRampToValueAtTime(0,end);
+  o.start(st);o2.start(st);o.stop(end+.02);o2.stop(end+.02);nodes.push(o,o2)}
+function bassEvents(s){const ev=[];let t=0;s.lines.forEach(l=>l.forEach(it=>{if(it.bar)return;if(!it.rest&&it.ch){ev.push({t,ch:it.ch})}t+=it.d}));ev.forEach((e,i)=>e.d=(i+1<ev.length?ev[i+1].t:t)-e.t);return ev}
+function clearOn(){document.querySelectorAll('.note.on').forEach(e=>e.classList.remove('on'))}
+function stop(){timers.forEach(clearTimeout);timers=[];nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];clearOn()}
+function play(speed){
+  stop();if(!ctx())return;
+  const s=songs[cur],beat=60/(s.bpm*speed);let t=.2;
+  s.lines.forEach((l,li)=>{
+    l.forEach((it,ni)=>{
+      if(it.bar)return;
+      const dur=it.d*beat;
+      if(it.rest){t+=dur;return}
+      const k=keyFor(it.k);tone(k,t,dur,mode==='guitar'?.6:1);
+      if(mode==='guitar'&&it.ch){strum(gName(s,it.ch),capoOf(s),t,.9);const ch=it.ch;timers.push(setTimeout(()=>showChord(s,ch),t*1000))}
+      const el=document.querySelector('#songbody .note[data-l="'+li+'"][data-i="'+ni+'"]');
+      timers.push(setTimeout(()=>{clearOn();if(!el)return;el.classList.add('on');if(mode!=='guitar')showTone(k);
+        const ln=el.closest('.line'),r=ln.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-130)ln.scrollIntoView({block:'center'})},t*1000));
+      t+=dur;
+    });
+  });
+  if(s.bass&&mode!=='guitar')bassEvents(s).forEach(e=>bassTone(e.ch,.2+e.t*beat,e.d*beat,1));
+  timers.push(setTimeout(clearOn,t*1000+200));
+}
+
+
+/* ---------- Mitspielen ---------- */
+const mit=document.getElementById('mit');
+const MS={tempo:70,sound:'on',click:'1',mode:'auto'};
+try{Object.assign(MS,JSON.parse(localStorage.getItem('bf-mit')||'{}'))}catch(e){}
+const saveMS=()=>{try{localStorage.setItem('bf-mit',JSON.stringify(MS))}catch(e){}};
+let M={ev:[],li:0,pos:-1,timers:[],playing:false};
+function click(t,acc){const a=ctx();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=acc?1500:1000;g.gain.setValueAtTime(acc?.12:.07,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.05);o.connect(g);g.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.06);nodes.push(o)}
+function mitEvents(){const s=songs[cur],ev=[];let t=0;s.lines.forEach((l,li)=>l.forEach((it,ni)=>{if(it.bar)return;if(it.rest){t+=it.d;return}ev.push({li,ni,k:it.k,t,d:it.d,ch:it.ch,ech:it.ech});t+=it.d}));M.ev=ev;M.total=t}
+function chordAt(t){let c=null;for(const e of M.ev){if(e.t>t+1e-6)break;if(e.ech)c=e.ech}return c||songs[cur].chordList[0]}
+function beatHtml(n,on){let h='';for(let i=0;i<n;i++)h+='<span style="display:inline-block;width:34px;text-align:center;font:700 26px Fredoka,sans-serif;color:'+(i===on?'#c8102e':'#c9bfb3')+'">↓</span>';return h}
+function fitTo(el,f,hmax){const svg=el.querySelector('svg');if(!svg)return;const cw=el.parentElement.clientWidth,W=+svg.dataset.w;const k=Math.max(.3,Math.min(cw/W,f,hmax/210));svg.style.width=(W*k)+'px'}
+function mitLines(){
+  const s=songs[cur],n=s.lines.length;
+  document.getElementById('mlnum').textContent='Zeile '+(M.li+1)+' von '+n;
+  const c=document.getElementById('mcur'),x=document.getElementById('mnext');
+  c.innerHTML=lineSvg(s,s.lines[M.li],cur,M.li);
+  x.innerHTML=M.li+1<n?lineSvg(s,s.lines[M.li+1],cur,M.li+1):'<p style="font:600 22px Fredoka,sans-serif;margin:10px 0">Ende – super gemacht! 🎉</p>';
+  const H=document.getElementById('mlines').clientHeight-44;
+  fitTo(c,1.9,H*.62);fitTo(x,1.2,H*.36);
+}
+function mitPanel(i){
+  const e=M.ev[i];if(!e)return;
+  const vis=document.getElementById('mvis'),nxEl=document.getElementById('mnx');
+  if(mode==='guitar'){
+    const s=songs[cur],ch=e.ech||songs[cur].chordList[0];
+    let nx=null;for(let j=i+1;j<M.ev.length;j++){if(M.ev[j].ech&&M.ev[j].ech!==ch){nx=M.ev[j].ech;break}}
+    if(M.pch!==ch||M.pnx!==nx){M.pch=ch;M.pnx=nx;const b=document.getElementById('mbig');b.style.background='#1d1a18';b.style.color='#fff';b.textContent=gName(s,ch);
+      document.getElementById('mname').textContent=gLabel(s,ch)+(capoOf(s)?' · Kapo '+capoOf(s):'');
+      vis.innerHTML='<div class="vrow"><div>'+chordSvg(gName(s,ch),122)+'</div>'+(nx?'<div class="vnext"><div class="vlab">Danach <span class="chip" style="background:#1d1a18;color:#fff">'+esc(gName(s,nx))+'</span></div>'+chordSvg(gName(s,nx),78)+'</div>':'')+'</div>';
+      nxEl.innerHTML=nx?'':'Letzter Akkord';}
+    return;
+  }
+  const k=keyFor(e.k),d=N[k];
+  const b=document.getElementById('mbig');b.style.background=d.c;b.style.color=d.tc;b.textContent=d.n+(d.up?'↑':'');
+  document.getElementById('mname').textContent=d.full;
+  const nx=M.ev[i+1],nk=nx?keyFor(nx.k):null;
+  const lab=nk?'<div class="vlab">'+(nk===k?'Gleicher Ton':'Als Nächstes')+' '+chip(nk)+'</div>':'';
+  if(mode==='flute')vis.innerHTML='<div class="vrow"><div>'+grip(d.h,92)+'</div>'+(nk?'<div class="vnext">'+lab+grip(N[nk].h,58)+'</div>':'')+'</div>';
+  else vis.innerHTML='<div class="vcol">'+keyboard(d.kb,260,false)+(nk?'<div class="vnext">'+lab+keyboard(N[nk].kb,190,false)+'</div>':'')+'</div>';
+  nxEl.innerHTML=nk?'':'Letzter Ton';
+}
+function mitShow(i){
+  M.pos=i;const e=M.ev[i];if(!e)return;
+  if(e.li!==M.li){M.li=e.li;mitLines()}
+  document.querySelectorAll('#mcur .note.on').forEach(n=>n.classList.remove('on'));
+  const el=document.querySelector('#mcur .note[data-i="'+e.ni+'"]');if(el)el.classList.add('on');
+  mitPanel(i);
+}
+const vol=()=>MS.sound==='on'?1:MS.sound==='low'?.3:0;
+function mitStop(){M.timers.forEach(clearTimeout);M.timers=[];nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];M.playing=false;document.getElementById('mgo').textContent='▶ Los';document.getElementById('mcount').hidden=true}
+function mitPlay(){
+  mitStop();const a=ctx();if(!a)return;
+  const s=songs[cur],e8=60/(s.bpm*MS.tempo/100);
+  const startIdx=M.ev.findIndex(e=>e.li===M.li);const t0=M.ev[startIdx].t;
+  const bl=s.time==='6/8'?3:s.time==='2/2'?4:2,beats=s.bar/bl;
+  const lead=beats*bl*e8,base=.15;
+  const cnt=document.getElementById('mcount');
+  for(let i=0;i<beats;i++){click(base+i*bl*e8,i===0);M.timers.push(setTimeout(()=>{cnt.hidden=false;cnt.textContent=i+1},(base+i*bl*e8)*1000))}
+  const T=base+lead;
+  M.timers.push(setTimeout(()=>{cnt.hidden=true},T*1000));
+  const v=vol();
+  M.ev.forEach((e,i)=>{if(i<startIdx)return;const tt=T+(e.t-t0)*e8;if(v>0)tone(keyFor(e.k),tt,e.d*e8,v);M.timers.push(setTimeout(()=>mitShow(i),tt*1000))});
+  {const p=s.pickup,G=mode==='guitar',nb=s.bar/bl,mb=document.getElementById('mbeat');
+   for(let t=Math.ceil((t0-p)/bl)*bl+p;t<M.total;t+=bl){if(t<t0)continue;const tt=T+(t-t0)*e8,bi=Math.round((((t-p)%s.bar)+s.bar)%s.bar/bl);
+     if(MS.click==='1')click(tt,bi===0);
+     if(G){if(GT.strum==='1')strum(gName(s,chordAt(t)),capoOf(s),tt,bi===0?.9:.6);M.timers.push(setTimeout(()=>{mb.innerHTML=beatHtml(nb,bi)},tt*1000))}}}
+  if(s.bass&&mode!=='guitar'&&v>0)bassEvents(s).forEach(e=>{if(e.t+e.d<=t0)return;const st=Math.max(e.t,t0);bassTone(e.ch,T+(st-t0)*e8,(e.t+e.d-st)*e8,v)});
+  M.timers.push(setTimeout(()=>{mitStop();M.li=0;},(T+(M.total-t0)*e8)*1000+400));
+  M.playing=true;document.getElementById('mgo').textContent='⏸ Pause';
+  mitShow(startIdx);document.querySelectorAll('#mcur .note.on').forEach(n=>n.classList.remove('on'));
+}
+function mitStep(dir){
+  mitStop();
+  let i=M.pos+dir;if(i<0)i=0;if(i>=M.ev.length){i=M.ev.length-1}
+  mitShow(i);const e=M.ev[i];const v=vol();
+  const s=songs[cur];
+  if(v>0)tone(keyFor(e.k),0,Math.min(1.2,e.d*60/(s.bpm*MS.tempo/100)),mode==='guitar'?v*.6:v);
+  if(mode==='guitar'&&GT.strum==='1'&&e.ch)strum(gName(s,e.ch),capoOf(s),0,.9);
+}
+function mitSync(){
+  document.querySelectorAll('[data-mm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mm===MS.mode));
+  document.querySelectorAll('[data-ms]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ms===MS.sound));
+  document.querySelectorAll('[data-mk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mk===MS.click));
+  document.querySelectorAll('[data-mg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mg===GT.strum));
+  const st=MS.mode==='step';
+  document.getElementById('mgo').hidden=st;document.getElementById('mstep').hidden=!st;document.getElementById('mback').hidden=!st;
+  document.getElementById('mtempo').value=MS.tempo;document.getElementById('mtv').textContent=MS.tempo+' %';
+}
+function mitOpen(){
+  stop();tk.hidden=true;mitEvents();M.li=0;M.pos=-1;M.pch=null;M.pnx=undefined;
+  document.getElementById('mgseg').hidden=mode!=='guitar';document.getElementById('mbeat').innerHTML='';
+  document.getElementById('mtitle').textContent=songs[cur].title;
+  mit.hidden=false;document.body.style.overflow='hidden';
+  mitSync();mitLines();mitPanel(0);
+}
+function mitClose(){mitStop();mit.hidden=true;document.body.style.overflow=''}
+function mitLine(dir){
+  mitStop();const n=songs[cur].lines.length;M.li=Math.max(0,Math.min(n-1,M.li+dir));mitLines();
+  const i=M.ev.findIndex(e=>e.li===M.li);M.pos=i-1;mitPanel(i);
+}
+document.getElementById('mitopen').onclick=mitOpen;
+document.getElementById('mclose').onclick=mitClose;
+document.getElementById('mgo').onclick=()=>{M.playing?mitStop():mitPlay()};
+document.getElementById('mstep').onclick=()=>mitStep(1);
+document.getElementById('mback').onclick=()=>mitStep(-1);
+document.getElementById('mprevl').onclick=()=>mitLine(-1);
+document.getElementById('mnextl').onclick=()=>mitLine(1);
+document.getElementById('mlines').addEventListener('click',e=>{if(MS.mode==='step'){e.stopPropagation();mitStep(1)}},true);
+document.getElementById('mtempo').oninput=e=>{MS.tempo=+e.target.value;document.getElementById('mtv').textContent=MS.tempo+' %';saveMS()};
+document.getElementById('mtempo').onchange=()=>{if(M.playing)mitPlay()};
+mit.addEventListener('click',e=>{const b=e.target.closest('[data-mm],[data-ms],[data-mk],[data-mg]');if(!b)return;
+  if(b.dataset.mg){GT.strum=b.dataset.mg;saveGT()}
+  if(b.dataset.mm){MS.mode=b.dataset.mm;mitStop()}if(b.dataset.ms)MS.sound=b.dataset.ms;if(b.dataset.mk)MS.click=b.dataset.mk;saveMS();mitSync();if(M.playing&&!b.dataset.mm)mitPlay()});
+addEventListener('keydown',e=>{if(mit.hidden)return;
+  if(e.key==='Escape')mitClose();
+  else if(MS.mode==='step'&&(e.key==='ArrowRight'||e.key===' ')){e.preventDefault();mitStep(1)}
+  else if(MS.mode==='step'&&e.key==='ArrowLeft'){e.preventDefault();mitStep(-1)}
+  else if(MS.mode==='auto'&&e.key===' '){e.preventDefault();M.playing?mitStop():mitPlay()}});
+addEventListener('resize',()=>{if(!mit.hidden)mitLines()});
+/* ---------- Eigene Lieder (nur auf diesem Gerät) ---------- */
+const BARL={'4/4':8,'3/4':6,'2/4':4,'2/2':8,'6/8':6,'3/8':3};
+const DURS=[[.5,'Sechzehntel','16tel'],[1,'Achtel','Achtel'],[1.5,'Achtel mit Punkt','Achtel.'],[2,'Viertel','Viertel'],[3,'Viertel mit Punkt','Viertel.'],[4,'Halbe','Halbe'],[6,'Halbe mit Punkt','Halbe.'],[8,'Ganze','Ganze']];
+const DURN={};DURS.forEach(d=>DURN[d[0]]=d[1]);
+const OWNK='bf-eigene-lieder',DRAFTK='bf-eigene-entwurf';
+let storeOK=true;
+try{localStorage.setItem('bf-test','1');localStorage.removeItem('bf-test')}catch(e){storeOK=false}
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const newId=()=>'eigen-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const cleanSyl=t=>String(t==null?'':t).replace(/[:|~]/g,'').replace(/\s+/g,' ').trim().replace(/ /g,' ').slice(0,24);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const hasTone=m=>m.lines.some(l=>l.notes.some(n=>n.k!=='_'));
+
+function sanit(m){
+  if(!m||typeof m!=='object')return null;
+  const time=BARL[m.time]?m.time:'4/4',bar=BARL[time];
+  let pickup=+m.pickup||0;if(!(pickup>=0&&pickup<bar)||Math.round(pickup*2)!==pickup*2)pickup=0;
+  const bpm=Math.min(320,Math.max(80,Math.round(+m.bpm||190)));
+  const lines=(Array.isArray(m.lines)?m.lines:[]).slice(0,100).map(l=>{
+    const notes=(l&&Array.isArray(l.notes)?l.notes:[]).slice(0,300).map(n=>{
+      if(!n||!DURN[+n.d])return null;
+      const k=n.k==='_'?'_':(typeof n.k==='string'&&N[n.k]&&ORDER.includes(n.k)?n.k:null);if(!k)return null;
+      const o={k,d:+n.d};
+      if(k!=='_'){o.syl=cleanSyl(n.syl);o.tie=n.tie?1:0;o.ch=(typeof n.ch==='string'&&chParse(n.ch))?n.ch:''}
+      return o;
+    }).filter(Boolean);
+    return {text:l&&typeof l.text==='string'?l.text.slice(0,800):'',notes};
+  });
+  if(!lines.length)lines.push({text:'',notes:[]});
+  return {id:(typeof m.id==='string'&&/^eigen-[a-z0-9]{1,30}$/.test(m.id))?m.id:newId(),
+    sig:[-3,-2,-1,0,1,2,3,4].includes(+m.sig)?+m.sig:0,
+    title:String(m.title||'').replace(/\s+/g,' ').trim().slice(0,80),key:String(m.key||'').trim().slice(0,20),src:String(m.src||'').trim().slice(0,80),time,pickup,bpm,lines};
+}
+
+/* Modell -> Liedzeilen mit automatischen Taktstrichen */
+function toRaw(m){
+  const bar=BARL[m.time];let t=0,next=m.pickup||bar;
+  const out=[],warn=[],bars=[];
+  m.lines.forEach((l,li)=>{
+    if(!l.notes.length){out.push(null);bars.push(0);return}
+    const mid=t>1e-6&&Math.abs(t-(next-bar))>1e-6;
+    const tk=[];let nb=1;
+    l.notes.forEach((n,ni)=>{
+      tk.push(n.k==='_'?'_:'+n.d:n.k+':'+n.d+':'+(n.tie?'~':cleanSyl(n.syl))+(n.ch?':'+n.ch:''));
+      t+=n.d;
+      if(t>next+1e-6){warn.push({li,ni,cross:1});while(next<t-1e-6)next+=bar}
+      if(Math.abs(t-next)<1e-6){next+=bar;if(ni<l.notes.length-1){tk.push('|');nb++}}
+    });
+    if(mid)warn.push({li,mid:1});
+    out.push(tk.join(' '));bars.push(nb);
+  });
+  const done=t-(m.pickup||0);
+  return {lines:out,warn,bars,total:Math.max(0,Math.ceil(done/bar-1e-6))+(m.pickup?1:0)};
+}
+function ownSong(m){
+  const r=toRaw(m);
+  const keys=new Set();m.lines.forEach(l=>l.notes.forEach(n=>{if(n.k!=='_')keys.add(n.k)}));
+  const E1=['g1','a1','h1','c2','d2'],E2=E1.concat(['c1','d1','e1','f1','fis1','b1','e2']);
+  const ks=[...keys],level=ks.every(k=>E1.includes(k))?1:ks.every(k=>E2.includes(k))?2:3;
+  const anySyl=m.lines.some(l=>l.notes.some(n=>n.k!=='_'&&(n.syl||n.tie)));
+  return {id:m.id,cat:'m',own:1,title:m.title||'Ohne Titel',key:m.key,time:m.time,bar:BARL[m.time],pickup:m.pickup,bpm:m.bpm,level,instr:anySyl?0:1,
+    credit:'Selbst eingetragen'+(m.src?' · '+m.src:''),
+    hint:'Mein eigenes Lied – gespeichert nur auf diesem Gerät. Ändern kannst du es ganz unten mit „Bearbeiten“.',
+    lines:r.lines.filter(Boolean)};
+}
+
+let OWN=[];
+try{const a=JSON.parse(lsGet(OWNK)||'[]');if(Array.isArray(a)){const seen=new Set();a.map(sanit).forEach(m=>{if(m&&!seen.has(m.id)){seen.add(m.id);OWN.push(m)}})}}catch(e){}
+const saveOwn=()=>lsSet(OWNK,JSON.stringify(OWN));
+function syncOwn(){
+  for(let i=songs.length-1;i>=0;i--)if(songs[i].own)songs.splice(i,1);
+  OWN.forEach(m=>{if(!hasTone(m))return;const p=prep(ownSong(m));capoCalc(p);songs.push(p)});
+}
+syncOwn();
+
+function twoTap(btn,label,fn){
+  if(btn.dataset.arm){delete btn.dataset.arm;fn();return}
+  const old=btn.innerHTML;btn.dataset.arm='1';btn.innerHTML=label;btn.classList.add('warn');
+  setTimeout(()=>{if(btn.isConnected&&btn.dataset.arm){delete btn.dataset.arm;btn.innerHTML=old;btn.classList.remove('warn')}},4000);
+}
+function flash(html,cls){const b=document.getElementById('songbody');if(!b)return;const p=document.createElement('p');p.className='edmsg '+(cls||'ok');p.innerHTML=html;b.prepend(p)}
+
+/* Dialog */
+const dlgw=document.getElementById('dlgw'),dlg=document.getElementById('dlg');
+function openDlg(html){dlg.innerHTML=html;dlgw.hidden=false;const f=dlg.querySelector('textarea,button');if(f)try{f.focus({preventScroll:true})}catch(e){}}
+function closeDlg(){dlgw.hidden=true;dlg.innerHTML=''}
+dlgw.addEventListener('click',e=>{if(e.target===dlgw)closeDlg()});
+addEventListener('keydown',e=>{if(!dlgw.hidden&&e.key==='Escape')closeDlg()});
+
+/* ---------- Editor ---------- */
+let E=null;
+const blank=()=>({id:newId(),title:'',key:'',src:'',sig:0,time:'4/4',pickup:0,bpm:190,lines:[{text:'',notes:[]}]});
+function draftGet(){try{const d=JSON.parse(lsGet(DRAFTK)||'null');if(d&&d.m){const m=sanit(d.m);if(m)return {m,isNew:!!d.isNew}}}catch(e){}return null}
+function curDraft(){if(E&&E.dirty)return {m:E.m,isNew:E.isNew,mem:1};return draftGet()}
+function edStart(m,isNew,dirty,msg){
+  E={m,isNew,l:m.lines.length-1,sel:-1,len:2,rep:false,hist:[],dirty:!!dirty,msg:msg||null};
+  E.sel=m.lines[E.l].notes.length-1;
+}
+function edChanged(){if(!E)return;E.dirty=true;lsSet(DRAFTK,JSON.stringify({m:E.m,isNew:E.isNew}))}
+function snap(){E.hist.push({m:JSON.stringify(E.m),l:E.l,sel:E.sel});if(E.hist.length>80)E.hist.shift()}
+const edLine=()=>E.m.lines[E.l];
+const edNote=()=>E.sel>=0?edLine().notes[E.sel]:null;
+
+function noteIcon(d){
+  const dot=d===1.5||d===3||d===6,hollow=d>=4,stem=d<8,fl=d<1?2:d<2?1:0;
+  let s='<svg width="'+(dot?24:20)+'" height="34" viewBox="0 0 '+(dot?24:20)+' 34" aria-hidden="true">';
+  s+='<ellipse class="'+(hollow?'hh':'hd')+'" cx="9" cy="26" rx="6" ry="4.6" transform="rotate(-18 9 26)" fill="'+(hollow?'#fff':'#1d1a18')+'" stroke="#1d1a18" stroke-width="1.8"/>';
+  if(stem)s+='<line x1="14.4" y1="25" x2="14.4" y2="3" stroke="#1d1a18" stroke-width="1.8"/>';
+  for(let f=0;f<fl;f++)s+='<path d="M14.4 '+(3+f*6)+' c1 5 6 6 5 12" fill="none" stroke="#1d1a18" stroke-width="1.8"/>';
+  if(dot)s+='<circle class="hd" cx="21" cy="26" r="2" fill="#1d1a18" stroke="#1d1a18" stroke-width=".5"/>';
+  return s+'</svg>';
+}
+function edPickOptions(){
+  const bar=BARL[E.m.time],o=['<option value="0">kein Auftakt</option>'];
+  for(let p=1;p<bar;p++)o.push('<option value="'+p+'">'+(p%2===0?(p/2)+' Viertel ('+p+' Achtel)':p+' Achtel')+'</option>');
+  const sel=document.getElementById('edPick');sel.innerHTML=o.join('');sel.value=String(E.m.pickup);
+  if(sel.value!==String(E.m.pickup)){E.m.pickup=0;sel.value='0'}
+}
+function edFillSet(){
+  const m=E.m;
+  document.getElementById('edT').value=m.title;document.getElementById('edTime').value=m.time;
+  document.getElementById('edBpm').value=String(m.bpm);
+  if(document.getElementById('edBpm').value!==String(m.bpm)){const o=document.createElement('option');o.value=String(m.bpm);o.textContent='eigenes Tempo';document.getElementById('edBpm').appendChild(o);document.getElementById('edBpm').value=String(m.bpm)}
+  document.getElementById('edSig').value=String(m.sig||0);document.getElementById('edKey').value=m.key;document.getElementById('edSrc').value=m.src;
+  edPickOptions();
+  document.getElementById('edsetbox').open=!m.title||!hasTone(m);
+  document.getElementById('edhelpbox').open=!hasTone(m)&&!OWN.length;
+}
+function edSetMsg(){
+  const p=document.getElementById('edmsg');
+  if(!E.msg){p.hidden=true;return}
+  p.hidden=false;p.className='edmsg '+E.msg.cls;p.innerHTML=E.msg.html;
+}
+function edTitle(){document.getElementById('edtitle').textContent='✏️ '+(E.m.title||(E.isNew?'Neues Lied':'Eigenes Lied'))}
+
+function edRenderLines(){
+  const m=E.m,r=toRaw(m);
+  const full=prep(ownSong(m));capoCalc(full);
+  const first=r.lines.findIndex(Boolean);
+  E.map=[];
+  let h='';
+  m.lines.forEach((l,li)=>{
+    const act=li===E.l,ws=r.warn.filter(w=>w.li===li);
+    h+='<div class="edline'+(act?' act':'')+'" data-eli="'+li+'"><div class="edlh"><b>Zeile '+(li+1)+'</b><span class="cnt">'+(l.notes.length?l.notes.filter(n=>n.k!=='_').length+' Töne · '+r.bars[li]+(r.bars[li]===1?' Takt':' Takte'):'noch leer')+'</span>'
+      +(l.notes.some(n=>n.k!=='_')?'<button data-ea="text" data-li="'+li+'">✎ Text</button>':'')
+      +(m.lines.length>1?'<button data-ea="dell" data-li="'+li+'">🗑 Zeile</button>':'')+'</div>';
+    if(r.lines[li]){
+      const p=prep({...full,lines:[r.lines[li]],chords:null});p.capo=full.capo;
+      const mp=[];let c=0;r.lines[li].split(' ').forEach((t,ii)=>{if(t==='|')mp.push(-1);else mp.push(c++)});E.map[li]=mp;
+      h+='<div class="line">'+lineSvg(p,p.lines[0],'ed',li===first?0:li)+'</div>';
+    }else h+='<div class="edempty" data-ea="here" data-li="'+li+'">Leere Zeile – tippe unten auf die Tasten.</div>';
+    if(act&&E.sel<0&&l.notes.length)h+='<p class="edcaret">▸ Neue Töne kommen an den Anfang dieser Zeile.</p>';
+    ws.forEach(w=>{h+='<p class="edwarn">'+(w.cross?'⚠ Der '+(w.ni+1)+'. Ton geht über den Taktstrich – stimmen die Längen? (Takt '+m.time+(m.pickup?', Auftakt':'')+')':'Hinweis: Diese Zeile beginnt mitten im Takt. Im Buch beginnt eine Zeile meist nach einem Taktstrich.')+'</p>'});
+    h+='</div>';
+  });
+  const box=document.getElementById('edlines');box.innerHTML=h;
+  const cw=box.clientWidth-20;
+  const svgs=[...box.querySelectorAll('.line svg')];
+  if(svgs.length){const mx=Math.max(...svgs.map(v=>+v.dataset.w));const k=Math.max(.62,Math.min(1.1,cw/mx));svgs.forEach(v=>{v.style.width=(+v.dataset.w*k)+'px'})}
+  const n=edNote();
+  if(n){const ln=box.querySelector('[data-eli="'+E.l+'"]'),ii=(E.map[E.l]||[]).indexOf(E.sel);
+    const el=ln&&ln.querySelector('[data-i="'+ii+'"]');if(el){el.classList.add('on');E.selEl=el}else E.selEl=null}else E.selEl=null;
+  const nt=m.lines.reduce((a,l)=>a+l.notes.filter(n=>n.k!=='_').length,0);
+  document.getElementById('edtot').textContent=nt?'Insgesamt '+nt+' Töne in '+r.total+(r.total===1?' Takt':' Takten')+'. Taktstriche werden automatisch gesetzt.':'';
+}
+function edRenderPad(){
+  document.getElementById('edlen').innerHTML=DURS.map(([d,name,sh])=>'<button data-len="'+d+'" aria-pressed="'+(E.len===d)+'" aria-label="'+name+'" title="'+name+'">'+noteIcon(d)+'<small>'+sh+'</small></button>').join('');
+  const n=edNote(),row=document.getElementById('edsel');
+  if(!n){E.rep=false;row.hidden=true;row.innerHTML='';return}
+  row.hidden=false;
+  const d=n.k==='_'?null:N[n.k];
+  let h='<span class="lab">Markiert: '+(d?esc(d.n+(d.up?'↑':'')):'Pause')+' · '+DURN[n.d]+'</span>';
+  if(d){
+    h+='<input type="text" id="edsyl" maxlength="24" placeholder="Silbe" aria-label="Silbe unter diesem Ton" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" value="'+esc(n.syl.replace(/ /g,' '))+'">';
+    h+='<button data-es="tie" aria-pressed="'+!!n.tie+'" class="'+(n.tie?'on':'')+'" title="Silbe vom Ton davor wird gehalten (Bogen)">◠ halten</button>';
+    h+='<button data-es="chord">'+(n.ch?'Akkord: '+esc(n.ch):'＋ Akkord')+'</button>';
+  }
+  h+='<button data-es="rep" class="'+(E.rep?'on':'')+'" aria-pressed="'+E.rep+'">✎ Ändern'+(E.rep?' an':'')+'</button>';
+  row.innerHTML=h;
+}
+function edRender(scroll){
+  if(!E)return;
+  edTitle();edSetMsg();edRenderLines();edRenderPad();
+  document.getElementById('edundo').disabled=!E.hist.length;
+  if(scroll){
+    const ln=document.querySelector('#edlines [data-eli="'+E.l+'"]');
+    if(E.selEl){const sc=E.selEl.closest('.line');const r=E.selEl.getBoundingClientRect(),cr=sc.getBoundingClientRect();if(r.right>cr.right-20||r.left<cr.left)sc.scrollLeft+=r.left-cr.left-cr.width/2}
+    if(ln){const pad=document.getElementById('edpad').getBoundingClientRect().height,r=ln.getBoundingClientRect(),top=70;
+      if(r.bottom>innerHeight-pad-8||r.top<top)scrollBy({top:r.bottom>innerHeight-pad-8?r.bottom-(innerHeight-pad-12):r.top-top-8})}
+  }
+}
+function edOpen(){
+  if(!E){const d=curDraft();if(d)edStart(d.m,d.isNew,true,{cls:'info',html:'Dein angefangenes Lied ist wieder da. Es ist noch nicht gespeichert.'});else edStart(blank(),true)}
+  edFillSet();edPiano();edRender();
+}
+const SIGS={'0':{},'1':{f:'#'},'2':{f:'#',c:'#'},'3':{f:'#',c:'#',g:'#'},'4':{f:'#',c:'#',g:'#',d:'#'},'-1':{h:'b'},'-2':{h:'b',e:'b'},'-3':{h:'b',e:'b',a:'b'}};
+const SALT={c1:{'#':'cis1'},d1:{'#':'dis1'},e1:{b:'es1'},f1:{'#':'fis1'},g1:{'#':'gis1'},a1:{b:'as1'},h1:{b:'b1'},c2:{'#':'cis2'},d2:{'#':'dis2'},e2:{b:'es2'},f2:{'#':'fis2'}};
+let edPics=true;try{edPics=localStorage.getItem('bf-ed-pics')!=='0'}catch(e){}
+function sigKey(w){if(E.nat)return w;const a=(SIGS[String(E.m.sig||0)]||{})[w[0]];return (a&&SALT[w]&&SALT[w][a])||w}
+function miniStaff(k,showAcc){
+  const d=N[k],s=d.s,y=v=>50-v*4,x=33;
+  let o='<svg class="ms" viewBox="0 0 60 62" aria-hidden="true">';
+  [0,2,4,6,8].forEach(v=>{o+='<line x1="3" x2="57" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#3a3530" stroke-width="1.3"/>'});
+  if(s<=-2)o+='<line x1="23" x2="43" y1="'+y(-2)+'" y2="'+y(-2)+'" stroke="#3a3530" stroke-width="1.6"/>';
+  if(s>=10)o+='<line x1="23" x2="43" y1="'+y(10)+'" y2="'+y(10)+'" stroke="#3a3530" stroke-width="1.6"/>';
+  if(showAcc&&d.acc)o+='<text x="'+(x-13)+'" y="'+(y(s)+5.5)+'" font-size="16" font-weight="700" text-anchor="middle" fill="#1d1a18">'+d.acc+'</text>';
+  o+='<ellipse cx="'+x+'" cy="'+y(s)+'" rx="6.6" ry="4.9" transform="rotate(-18 '+x+' '+y(s)+')" fill="'+d.c+'" stroke="#1d1a18" stroke-width="1.5"/>';
+  return o+'</svg>';
+}
+function edPiano(){
+  const piano=document.getElementById('edpiano');
+  const WH=['c1','d1','e1','f1','g1','a1','h1','c2','d2','e2','f2','g2','a2','h2'],BK={0:'cis1',1:'es1',3:'fis1',4:'gis1',5:'b1',7:'cis2',8:'es2',10:'fis2'};
+  const btn=(k,st,cls,acc)=>{const d=N[k];const lab=d.n+(d.up?'↑':'');
+    return '<button data-ek="'+k+'" class="'+(cls||'')+'" style="'+st+';background:'+d.c+';color:'+d.tc+'" aria-label="'+esc(d.full)+'">'+(edPics?'<span>'+lab+'</span>'+miniStaff(k,acc):lab)+'</button>'};
+  piano.classList.toggle('pics',edPics);
+  piano.innerHTML=Object.keys(BK).map(i=>btn(BK[i],'grid-column:'+(2*i+2)+' / span 2;grid-row:1','bk',true)).join('')
+    +WH.map((w,i)=>{const k=sigKey(w);return btn(k,'grid-column:'+(2*i+1)+' / span 2;grid-row:2',k!==w?'sg':'',false)}).join('');
+  piano.insertAdjacentHTML('beforeend',(E.m.sig?'<button id="ednat" class="tool" style="grid-column:24 / span 2;grid-row:1" aria-pressed="'+!!E.nat+'" aria-label="Nächster Ton ohne Vorzeichen" title="Nächster Ton ohne Vorzeichen (♮ im Buch)">♮<small>einmal</small></button>':'')
+    +'<button id="edpics" class="tool" style="grid-column:26 / span 3;grid-row:1" aria-pressed="'+edPics+'" aria-label="Notenbilder auf den Tasten" title="Notenbilder auf den Tasten an oder aus">🎼<small>Noten '+(edPics?'an':'aus')+'</small></button>');
+}
+function edKey(k){
+  const L=edLine().notes,n=edNote();
+  snap();
+  if(E.rep&&n){
+    if(k==='_')L[E.sel]={k:'_',d:n.d};
+    else if(n.k==='_')L[E.sel]={k,d:n.d,syl:'',tie:0,ch:''};
+    else n.k=k;
+  }else{
+    L.splice(E.sel+1,0,k==='_'?{k:'_',d:E.len}:{k,d:E.len,syl:'',tie:0,ch:''});E.sel++;
+  }
+  if(k!=='_')tone(keyFor(k),0,Math.max(.25,Math.min(.9,(E.rep&&n?n.d:E.len)*60/E.m.bpm)),mode==='guitar'?.6:1);
+  if(E.msg&&E.msg.cls!=='bad')E.msg=null;
+  if(E.nat){E.nat=false;edPiano()}
+  edChanged();edRender(true);
+}
+function edMove(dir){
+  const ls=E.m.lines;let l=E.l,i=E.sel;
+  for(;;){i+=dir;
+    if(i>=ls[l].notes.length){if(l+1>=ls.length)return false;l++;i=-1;continue}
+    if(i<0){if(dir<0){if(l===0)return false;l--;i=ls[l].notes.length;continue}continue}
+    if(ls[l].notes[i].k!=='_'){E.l=l;E.sel=i;return true}
+  }
+}
+function edSyl(focusAfter){
+  edRender(true);
+  if(focusAfter){const f=document.getElementById('edsyl');if(f){try{f.focus({preventScroll:true});f.select()}catch(e){}}}
+}
+function sylParse(t){
+  const out=[];String(t).replace(/[–—]/g,'-').trim().split(/\s+/).filter(Boolean).forEach(w=>{
+    if(w==='_'){out.push({tie:1});return}
+    w.split('-').forEach(p=>{if(p==='_')out.push({tie:1});else if(p!=='')out.push({syl:p})});
+  });
+  return out;
+}
+function edTextDlg(li){
+  const L=E.m.lines[li],tones=L.notes.filter(n=>n.k!=='_');
+  const pre=L.text||tones.map(n=>n.tie?'_':n.syl.replace(/ /g,'')).filter((x,i,a)=>x!==''||false).join(' ');
+  openDlg('<h3>Text für Zeile '+(li+1)+'</h3><p>Schreib den Text so, wie er unter den Noten steht. Trenne die Silben mit Bindestrich, zum Beispiel <b>Ma-ri-a durch ein Dorn-wald ging</b>. Ein einzelnes <b>_</b> heißt: Die Silbe davor wird über den nächsten Ton gehalten.</p><textarea id="dtx" autocapitalize="off" spellcheck="false">'+esc(pre)+'</textarea><p class="cnt" id="dcnt"></p><div class="row"><button class="pri" id="dok">Übernehmen</button><button id="dx">Abbrechen</button></div>');
+  const tx=document.getElementById('dtx'),cnt=document.getElementById('dcnt');
+  const upd=()=>{const s=sylParse(tx.value).length,t=tones.length;
+    cnt.className='cnt '+(s===t?'ok':'bad');
+    cnt.textContent=s===t?s+' Silben für '+t+' Töne ✓':s<t?s+' Silben für '+t+' Töne – die letzten '+(t-s)+' Töne bekommen keinen Text.':s+' Silben für '+t+' Töne – die letzten '+(s-t)+' Silben haben keinen Ton.'};
+  tx.oninput=upd;upd();
+  document.getElementById('dx').onclick=closeDlg;
+  document.getElementById('dok').onclick=()=>{
+    snap();const s=sylParse(tx.value);let j=0;
+    L.notes.forEach(n=>{if(n.k==='_')return;const x=s[j++];n.tie=x&&x.tie?1:0;n.syl=x&&x.syl?cleanSyl(x.syl):''});
+    L.text=tx.value.trim().slice(0,800);closeDlg();edChanged();edRender();
+  };
+}
+function edChordDlg(){
+  const n=edNote();if(!n||n.k==='_')return;
+  const ROOTS=['C','Cis','D','Es','E','F','Fis','G','As','A','B','H'];
+  const last=n.ch||(E.m.lines.flatMap(l=>l.notes).filter(x=>x.ch).map(x=>x.ch).pop())||'G';
+  const p0=/^(Cis|Fis|Es|As|[A-H])(m?)(7?)$/.exec(last)||[0,'G','',''];
+  const st={r:p0[1],q:p0[2]||p0[3]};
+  const used=[...new Set(E.m.lines.flatMap(l=>l.notes).filter(x=>x.ch).map(x=>x.ch))];
+  const draw=()=>{
+    const name=st.r+st.q,sh=shape(name);
+    openDlg('<h3>Akkord über „'+esc(N[n.k].n+(N[n.k].up?'↑':''))+(n.syl?' ('+esc(n.syl)+')':'')+'“</h3><p>Wähle den Akkord, der im Buch über diesem Ton steht. (Im Buch steht B für das deutsche B, H für H.)</p>'
+      +(used.length?'<div class="row"><span style="font-weight:800;font-size:14px">Schon im Lied:</span>'+used.map(c=>'<button data-cu="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>':'')
+      +'<div class="roots">'+ROOTS.map(r=>'<button data-cr="'+r+'" aria-pressed="'+(st.r===r)+'">'+r+'</button>').join('')+'</div>'
+      +'<div class="row"><button data-cq="" aria-pressed="'+(st.q==='')+'">Dur</button><button data-cq="m" aria-pressed="'+(st.q==='m')+'">Moll (m)</button><button data-cq="7" aria-pressed="'+(st.q==='7')+'">mit 7</button></div>'
+      +'<div class="cprev"><b>'+esc(name)+'</b>'+chordSvg(name,104)+'<small class="lvl l'+sh.lv+'">'+GLV[sh.lv]+'</small></div>'
+      +'<div class="row"><button class="pri" id="cok">Übernehmen</button>'+(n.ch?'<button id="cdel">Akkord entfernen</button>':'')+'<button id="cx">Abbrechen</button></div>');
+    dlg.querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>{st.r=b.dataset.cr;draw()});
+    dlg.querySelectorAll('[data-cq]').forEach(b=>b.onclick=()=>{st.q=b.dataset.cq;draw()});
+    dlg.querySelectorAll('[data-cu]').forEach(b=>b.onclick=()=>{const p=/^(Cis|Fis|Es|As|[A-H])(m?)(7?)$/.exec(b.dataset.cu);if(p){st.r=p[1];st.q=p[2]||p[3];draw()}});
+    document.getElementById('cok').onclick=()=>{snap();n.ch=st.r+st.q;closeDlg();edChanged();edRender();try{strum(gName({capo:0},n.ch),0,0,.8)}catch(e){}};
+    const cd=document.getElementById('cdel');if(cd)cd.onclick=()=>{snap();n.ch='';closeDlg();edChanged();edRender()};
+    document.getElementById('cx').onclick=closeDlg;
+  };
+  draw();
+}
+function edSave(){
+  const m=E.m;m.title=m.title.replace(/\s+/g,' ').trim();
+  if(!m.title){E.msg={cls:'bad',html:'Bitte gib dem Lied oben einen Titel.'};document.getElementById('edsetbox').open=true;edRender();scrollTo(0,0);try{document.getElementById('edT').focus()}catch(e){}return}
+  if(!hasTone(m)){E.msg={cls:'bad',html:'Es sind noch keine Töne eingetragen. Tippe unten auf die Tasten.'};edRender();scrollTo(0,0);return}
+  const keep=clone({...m,lines:m.lines.filter(l=>l.notes.length)});
+  const i=OWN.findIndex(x=>x.id===m.id);if(i>=0)OWN[i]=keep;else OWN.push(keep);
+  const ok=saveOwn();syncOwn();lsDel(DRAFTK);E=null;stop();
+  show(keep.id);
+  flash(ok?'💾 Gespeichert! Dein Lied steht jetzt in der Liste unter „Meine eigenen Lieder“.':'⚠ Das Lied ist nur bis zum Schließen der Seite da – dieser Browser erlaubt kein dauerhaftes Speichern. Mach jetzt bitte eine <b>Sicherung</b> (Knopf ganz unten).',ok?'ok':'bad');
+}
+function edPlay(){
+  stop();if(!ctx()||!E)return;
+  const full=prep(ownSong(E.m));capoCalc(full);const beat=60/E.m.bpm;let t=.15;
+  full.lines.forEach(l=>l.forEach(it=>{if(it.bar)return;const dur=it.d*beat;
+    if(!it.rest){tone(keyFor(it.k),t,dur,mode==='guitar'?.6:1);if(mode==='guitar'&&it.ch)strum(gName(full,it.ch),capoOf(full),t,.9)}
+    t+=dur}));
+}
+
+/* Editor-Bedienung */
+document.getElementById('edback').onclick=()=>{stop();show('liste')};
+document.getElementById('edplay').onclick=edPlay;
+document.getElementById('edstop').onclick=stop;
+document.getElementById('edsave').onclick=edSave;
+document.getElementById('edT').oninput=e=>{E.m.title=e.target.value.slice(0,80);edTitle();edChanged()};
+document.getElementById('edKey').oninput=e=>{E.m.key=e.target.value.slice(0,20);edChanged()};
+document.getElementById('edSrc').oninput=e=>{E.m.src=e.target.value.slice(0,80);edChanged()};
+document.getElementById('edTime').onchange=e=>{snap();E.m.time=e.target.value;if(E.m.pickup>=BARL[E.m.time])E.m.pickup=0;edPickOptions();edChanged();edRender()};
+document.getElementById('edPick').onchange=e=>{snap();E.m.pickup=+e.target.value;edChanged();edRender()};
+document.getElementById('edSig').onchange=e=>{E.m.sig=+e.target.value;E.nat=false;edChanged();edPiano()};
+document.getElementById('edBpm').onchange=e=>{E.m.bpm=+e.target.value;edChanged()};
+document.getElementById('edpiano').addEventListener('click',e=>{if(!E)return;
+  if(e.target.closest('#ednat')){E.nat=!E.nat;edPiano();return}
+  if(e.target.closest('#edpics')){edPics=!edPics;try{localStorage.setItem('bf-ed-pics',edPics?'1':'0')}catch(x){}edPiano();return}
+  const b=e.target.closest('[data-ek]');if(b)edKey(b.dataset.ek)});
+document.getElementById('edrest').onclick=()=>{if(E)edKey('_')};
+document.getElementById('edlen').addEventListener('click',e=>{const b=e.target.closest('[data-len]');if(!b||!E)return;
+  E.len=+b.dataset.len;const n=edNote();
+  if(E.rep&&n){snap();n.d=E.len;edChanged()}
+  edRender()});
+document.getElementById('ednl').onclick=()=>{if(!E)return;snap();
+  const rest=edLine().notes.splice(E.sel+1);E.m.lines.splice(E.l+1,0,{text:'',notes:rest});E.l++;E.sel=-1;edChanged();edRender(true)};
+document.getElementById('edundo').onclick=()=>{if(!E||!E.hist.length)return;const h=E.hist.pop();E.m=sanit(JSON.parse(h.m))||E.m;E.l=Math.min(h.l,E.m.lines.length-1);E.sel=Math.min(h.sel,E.m.lines[E.l].notes.length-1);edChanged();edFillSet();edPiano();edRender(true)};
+document.getElementById('eddel').onclick=()=>{if(!E)return;const ls=E.m.lines,L=edLine();
+  if(E.sel>=0){snap();L.notes.splice(E.sel,1);E.sel--}
+  else if(E.l>0){snap();const prev=ls[E.l-1],pos=prev.notes.length-1;prev.notes.push(...L.notes);ls.splice(E.l,1);E.l--;E.sel=pos}
+  else return;
+  edChanged();edRender(true)};
+document.getElementById('edsel').addEventListener('click',e=>{const b=e.target.closest('[data-es]');if(!b||!E)return;const n=edNote();if(!n)return;
+  const a=b.dataset.es;
+  if(a==='tie'){snap();n.tie=n.tie?0:1;if(n.tie)n.syl='';edChanged();edRender()}
+  else if(a==='chord')edChordDlg();
+  else if(a==='rep'){E.rep=!E.rep;edRenderPad()}
+});
+document.getElementById('edsel').addEventListener('focusin',e=>{if(e.target.id==='edsyl'&&E&&!E.sylSnap){snap();E.sylSnap=1}});
+document.getElementById('edsel').addEventListener('focusout',e=>{if(e.target.id==='edsyl'&&E)E.sylSnap=0});
+document.getElementById('edsel').addEventListener('input',e=>{if(e.target.id!=='edsyl'||!E)return;const n=edNote();if(!n||n.k==='_')return;
+  n.syl=cleanSyl(e.target.value);if(n.syl)n.tie=0;edChanged();clearTimeout(E.st);E.st=setTimeout(()=>{if(E){edRenderLines()}},250)});
+document.getElementById('edsel').addEventListener('keydown',e=>{if(e.target.id!=='edsyl'||!E)return;
+  if(e.key==='Enter'||(e.key==='Tab'&&!e.shiftKey)){e.preventDefault();clearTimeout(E.st);E.sylSnap=0;if(edMove(1))edSyl(true);else{edRender();e.target.blur()}}
+  else if(e.key==='Tab'&&e.shiftKey){e.preventDefault();clearTimeout(E.st);E.sylSnap=0;if(edMove(-1))edSyl(true)}});
+document.getElementById('edlines').addEventListener('click',e=>{
+  e.stopPropagation();if(!E)return;
+  const a=e.target.closest('[data-ea]');
+  if(a){const li=+a.dataset.li;
+    if(a.dataset.ea==='text'){edTextDlg(li);return}
+    if(a.dataset.ea==='here'){E.l=li;E.sel=E.m.lines[li].notes.length-1;edRender();return}
+    if(a.dataset.ea==='dell'){const del=()=>{snap();E.m.lines.splice(li,1);if(!E.m.lines.length)E.m.lines.push({text:'',notes:[]});E.l=Math.min(E.l>li?E.l-1:E.l,E.m.lines.length-1);E.sel=E.m.lines[E.l].notes.length-1;edChanged();edRender()};
+      if(E.m.lines[li].notes.length)twoTap(a,'Wirklich löschen?',del);else del();return}
+  }
+  const ln=e.target.closest('[data-eli]');if(!ln)return;const li=+ln.dataset.eli;
+  const g=e.target.closest('[data-i]');
+  if(g&&ln.contains(g)&&E.map[li]){const ni=E.map[li][+g.dataset.i];if(ni>=0){E.l=li;E.sel=ni;const n=edNote();if(n&&n.k!=='_')tone(keyFor(n.k),0,.45,mode==='guitar'?.6:1);edRender();return}}
+  if(E.l!==li){E.l=li;E.sel=E.m.lines[li].notes.length-1;edRender()}
+});
+document.getElementById('edmsg').addEventListener('click',e=>{const b=e.target.closest('[data-ea="fresh"]');if(!b)return;
+  twoTap(b,'Nochmal tippen = Entwurf löschen',()=>{lsDel(DRAFTK);edStart(blank(),true);edFillSet();edPiano();edRender()})});
+
+/* Sicherung */
+let DL=null;
+try{if(window.claude&&typeof window.claude.use==='function')Promise.resolve(window.claude.use('downloads')).then(n=>{DL=n||null},()=>{})}catch(e){}
+function openBackup(){
+  const data=JSON.stringify({app:'meine-lieder',v:1,songs:OWN});
+  openDlg('<h3>Sicherung deiner eigenen Lieder</h3><p>Deine eigenen Lieder sind nur in diesem Browser gespeichert. Mit einer Sicherung kannst du sie aufheben, in eine neue Version dieser Datei holen oder auf ein anderes Gerät bringen.</p>'
+    +'<p><b>Jetzt gespeichert: '+OWN.length+(OWN.length===1?' Lied':' Lieder')+'</b></p>'
+    +'<div class="row"><button class="pri" id="bkdl"'+(OWN.length?'':' disabled')+'>⬇ Als Datei speichern</button><button id="bkcp"'+(OWN.length?'':' disabled')+'>📋 Als Text kopieren</button></div>'
+    +'<p style="margin-top:8px"><b>Sicherung laden</b> (gleiche Lieder werden ersetzt, andere bleiben):</p>'
+    +'<div class="row"><button id="bkfb">📂 Datei wählen</button><input type="file" id="bkf" accept=".json,.txt,application/json,text/plain" hidden></div>'
+    +'<textarea id="bktx" placeholder="… oder den Sicherungs-Text hier einfügen" spellcheck="false" autocapitalize="off"></textarea>'
+    +'<div class="row"><button id="bkld">Text laden</button><button id="bkx">Schließen</button></div><p id="bkmsg" class="cnt"></p>');
+  const msg=(t,ok)=>{const p=document.getElementById('bkmsg');p.textContent=t;p.className='cnt '+(ok?'ok':'bad')};
+  document.getElementById('bkx').onclick=closeDlg;
+  document.getElementById('bkdl').onclick=()=>{
+    const fn='Meine eigenen Lieder - Sicherung.json';
+    if(DL){msg('Einen Moment …',true);DL.save({filename:fn,data}).then(()=>msg('Die Sicherung „'+fn+'“ wurde gespeichert ✓',true),()=>msg('Die Datei wurde nicht gespeichert. Du kannst stattdessen „Als Text kopieren“ benutzen.',false));return}
+    try{const u=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='Meine eigenen Lieder - Sicherung.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('Die Datei „Meine eigenen Lieder - Sicherung.json“ wird gespeichert (meist im Download-Ordner). Falls nichts passiert: „Als Text kopieren“ benutzen.',true)}catch(e){msg('Speichern als Datei geht hier nicht – bitte „Als Text kopieren“ benutzen.',false)}};
+  document.getElementById('bkcp').onclick=()=>{const tx=document.getElementById('bktx');
+    const fb=()=>{tx.value=data;tx.focus();tx.select();msg('Der Text ist jetzt im Feld markiert – lange drücken und „Kopieren“ wählen. Dann z. B. in eine Notiz einfügen.',true)};
+    try{navigator.clipboard.writeText(data).then(()=>msg('Kopiert ✓ – füge den Text z. B. in eine Notiz oder eine Nachricht an dich selbst ein.',true),fb)}catch(e){fb()}};
+  const load=txt=>{let o;try{o=JSON.parse(txt)}catch(e){msg('Das ist keine gültige Sicherung.',false);return}
+    const arr=Array.isArray(o)?o:(o&&Array.isArray(o.songs)?o.songs:null);if(!arr){msg('In diesem Text sind keine Lieder.',false);return}
+    let n=0;arr.forEach(x=>{const m=sanit(x);if(!m||!hasTone(m))return;m.lines=m.lines.filter(l=>l.notes.length);const i=OWN.findIndex(y=>y.id===m.id);if(i>=0)OWN[i]=m;else OWN.push(m);n++});
+    if(!n){msg('In dieser Sicherung sind keine Lieder.',false);return}
+    const ok=saveOwn();syncOwn();if(!document.getElementById('liste').hidden)renderList();
+    msg(n+(n===1?' Lied':' Lieder')+' geladen ✓'+(ok?'':' (dieser Browser kann sie aber nicht dauerhaft speichern)'),ok)};
+  document.getElementById('bkld').onclick=()=>load(document.getElementById('bktx').value);
+  const f=document.getElementById('bkf');
+  document.getElementById('bkfb').onclick=()=>f.click();
+  f.onchange=()=>{const file=f.files&&f.files[0];if(!file)return;if(file.size>2e6){msg('Die Datei ist zu groß.',false);return}const rd=new FileReader();rd.onload=()=>load(String(rd.result));rd.onerror=()=>msg('Die Datei konnte nicht gelesen werden.',false);rd.readAsText(file)};
+}
+
+/* Liste und Liedansicht: eigene Lieder */
+function ownListHtml(card){
+  const own=songs.filter(s=>s.own);
+  let h='<div class="ownh" id="ownsec"><h2>⭐ Meine eigenen Lieder</h2></div>';
+  if(!storeOK)h+='<p class="ownnote">⚠ In diesem Browser kann die Seite nichts dauerhaft speichern (das passiert z. B., wenn die Datei direkt aus WhatsApp geöffnet wird). Öffne die Datei aus dem Download-Ordner – oder mach nach dem Eintragen gleich eine Sicherung.</p>';
+  const d=curDraft();
+  if(d)h+='<div class="ownnote">✏️ Du hast ein Lied angefangen: <b>'+esc(d.m.title||'noch ohne Titel')+'</b> – noch nicht gespeichert.<br><button data-oact="resume">Weiter bearbeiten</button><button data-oact="drop">Entwurf verwerfen</button></div>';
+  h+='<div class="cards">'+own.map(card).join('')+'<button class="card addcard" data-oact="new"><b>＋ Neues Lied eintragen</b><small>Aus deinem eigenen Liederbuch abtippen – mit Farben, Griffen und Mitspielen. Es bleibt nur auf diesem Gerät.</small></button></div>';
+  h+='<div class="owntools"><button data-oact="backup">💾 Sicherung speichern oder laden</button></div>';
+  return h;
+}
+function ownSongHtml(s){return s.own?'<div class="ownbar"><button data-oact="edit" data-id="'+esc(s.id)+'">✏️ Bearbeiten</button><button data-oact="del" data-id="'+esc(s.id)+'">🗑 Löschen</button><button data-oact="backup">💾 Sicherung</button></div>':''}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-oact]');if(!b)return;e.stopPropagation();
+  const a=b.dataset.oact,id=b.dataset.id,d=curDraft();
+  const go=()=>show('bearbeiten');
+  if(a==='backup'){openBackup();return}
+  if(a==='jump'){const el=document.getElementById('ownsec');if(el)el.scrollIntoView({block:'start'});return}
+  if(a==='resume'){if(!d){renderList();return}if(!(E&&d.mem))edStart(d.m,d.isNew,true,{cls:'info',html:'Hier geht’s weiter mit deinem angefangenen Lied.'});go();return}
+  if(a==='drop'){twoTap(b,'Nochmal tippen = verwerfen',()=>{lsDel(DRAFTK);E=null;renderList()});return}
+  if(a==='new'){
+    if(d&&d.isNew){if(!(E&&d.mem))edStart(d.m,true,true,{cls:'info',html:'Dein angefangenes Lied ist wieder da. <button data-ea="fresh">Lieber ganz neu anfangen</button>'});go();return}
+    const start=()=>{lsDel(DRAFTK);edStart(blank(),true);go()};
+    if(d)twoTap(b,'<b>Ungespeicherte Änderungen an „'+esc(d.m.title||'Lied')+'“ verwerfen?</b><small>Nochmal tippen = ja</small>',start);else start();return}
+  if(a==='edit'){
+    const m=OWN.find(x=>x.id===id);if(!m)return;
+    if(d&&d.m.id===id){if(!(E&&d.mem))edStart(d.m,false,true,{cls:'info',html:'Deine letzten, noch nicht gespeicherten Änderungen sind wieder da.'});go();return}
+    const start=()=>{lsDel(DRAFTK);edStart(clone(m),false);go()};
+    if(d)twoTap(b,'Anderen Entwurf verwerfen?',start);else start();return}
+  if(a==='del'){twoTap(b,'Wirklich löschen? Nochmal tippen',()=>{
+    OWN=OWN.filter(x=>x.id!==id);saveOwn();syncOwn();const dd=draftGet();if(dd&&dd.m.id===id)lsDel(DRAFTK);if(E&&E.m.id===id)E=null;show('liste')});return}
+},true);
+
+/* nur zum Testen */
+window.__ed={get E(){return E},get OWN(){return OWN},get M(){return M},toRaw,songs};
+
+/* Ansichten */
+function show(id){
+  stop();if(!mit.hidden)mitClose();
+  const si=songs.findIndex(s=>s.id===id);
+  if(!dlgw.hidden)closeDlg();
+  const ed=si<0&&id==='bearbeiten';
+  document.getElementById('liste').hidden=!(si<0&&id!=='griffe'&&!ed);
+  document.getElementById('lied').hidden=si<0;
+  document.getElementById('griffe').hidden=id!=='griffe';
+  document.getElementById('eigen').hidden=!ed;
+  if(si>=0)renderSong(si);
+  else if(id==='griffe')renderGrips();
+  else if(ed)edOpen();
+  else renderList();
+  const want=si>=0?id:(id==='griffe'?'griffe':ed?'bearbeiten':'liste');
+  if(location.hash.slice(1)!==want){try{history.replaceState(null,'','#'+want)}catch(e){}}
+  scrollTo(0,0);
+}
+function setMode(m){
+  mode=m;try{localStorage.setItem('bf-mode',m)}catch(e){}
+  document.getElementById('m-flute').setAttribute('aria-pressed',m==='flute');
+  document.getElementById('m-kb').setAttribute('aria-pressed',m==='kb');
+  document.getElementById('m-git').setAttribute('aria-pressed',m==='guitar');
+  tk.hidden=true;stop();
+  const id=location.hash.slice(1)||'liste';
+  const si=songs.findIndex(s=>s.id===id);
+  if(si>=0)renderSong(si);else if(id==='griffe')renderGrips();else if(id==='bearbeiten'&&E)edRender();else renderList();
+}
+document.getElementById('m-flute').onclick=()=>setMode('flute');
+document.getElementById('m-kb').onclick=()=>setMode('kb');
+document.getElementById('m-git').onclick=()=>setMode('guitar');
+document.getElementById('play').onclick=()=>play(1);
+document.getElementById('slow').onclick=()=>play(.6);
+document.getElementById('stop').onclick=stop;
+document.getElementById('prev').onclick=()=>show(songs[(cur-1+songs.length)%songs.length].id);
+document.getElementById('next').onclick=()=>show(songs[(cur+1)%songs.length].id);
+document.addEventListener('click',e=>{
+  const go=e.target.closest('[data-go]');if(go){show(go.dataset.go);return}
+  if(!mit.hidden)return;
+  const cp=e.target.closest('[data-cap]');if(cp){GT.capo=cp.dataset.cap;saveGT();const id=location.hash.slice(1);const si=songs.findIndex(s=>s.id===id);if(si>=0)renderSong(si);else renderGrips();return}
+  const cd=e.target.closest('[data-ch]');if(cd){stop();const s=songs[cur];strum(gName(s,cd.dataset.ch),capoOf(s),0,1);showChord(s,cd.dataset.ch);return}
+  const cn=e.target.closest('[data-chn]');if(cn){stop();strum(cn.dataset.chn,0,0,1);const fake={capo:0,chordList:[]};showChord({capo:0},cn.dataset.chn);return}
+  const n=e.target.closest('[data-n]');
+  if(n&&mode==='guitar'){stop();const s=songs[cur];tone(n.dataset.n,0,.7,.6);const ch=n.dataset.ech||s.chordList[0];strum(gName(s,ch),capoOf(s),0,.9);showChord(s,ch);return}
+  if(n){stop();tone(n.dataset.n,0,.7);showTone(n.dataset.n)}
+});
+document.addEventListener('keydown',e=>{
+  const n=e.target.closest&&e.target.closest('[data-n]');
+  if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();stop();tone(n.dataset.n,0,.7);showTone(n.dataset.n)}
+});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+setMode(mode);
+show(location.hash.slice(1)||'liste');
+}
+</script>
+<script>
+(function(){
+  if(!('serviceWorker' in navigator)||!window.isSecureContext)return;
+  addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})});
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+  var ev=null;
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;show()});
+  function show(){var x=document.querySelector('#liste .extra');if(!x||document.getElementById('instbtn'))return;
+    var b=document.createElement('button');b.id='instbtn';b.textContent='📲 Als App installieren';
+    b.onclick=function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;b.remove()})};x.appendChild(b)}
+  addEventListener('appinstalled',function(){var b=document.getElementById('instbtn');if(b)b.remove()});
+})();
+</script>
+</body>
+</html>

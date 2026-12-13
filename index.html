@@ -60,7 +60,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d1a18;outline-offset:2p
 .extra{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 </style>
 <main id="liste" class="list wrap" hidden>
-  <p class="intro">Tippe auf ein Lied. Oben wählst du, ob du <b>Blockflöte</b>, <b>Keyboard</b> oder <b>Gitarre</b> spielst – alle passen zusammen. Die Farben sind auf beiden gleich: Gleiche Farbe = gleicher Ton = gleiche Taste. Ein ↑ heißt: die schwarze Taste rechts daneben.</p>
+  <p class="intro">Tippe auf ein Lied. Oben wählst du, ob du <b>Blockflöte</b>, <b>Keyboard</b> oder <b>Gitarre</b> spielst – alle passen zusammen. Die Farben sind überall gleich: Gleiche Farbe = gleicher Ton = gleiche Taste. Ein ↑ heißt: die schwarze Taste rechts daneben.</p>
   <div class="extra" style="margin:10px 0 0"><button data-oact="jump">⭐ Meine eigenen Lieder</button><button data-oact="new">＋ Neues Lied eintragen</button></div>
   <div id="groups"></div>
   <div class="extra"><button data-go="griffe">Alle Griffe und Tasten ansehen</button></div>
@@ -308,10 +308,25 @@ button.warn{background:#c8102e!important;color:#fff!important}
 .mit .tempo{display:flex;align-items:center;gap:8px;font:600 15px Fredoka,sans-serif}
 .mit input[type=range]{width:160px;height:32px;accent-color:#c8102e}
 .mit .count{z-index:2;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 160px Fredoka,sans-serif;color:#c8102e;pointer-events:none;background:rgba(255,255,255,.45)}
-@media(max-width:820px){.mit .stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.mit .side{flex-direction:row;flex-wrap:wrap;padding:10px}.mit .bigb{width:70px;height:70px;font-size:28px}}
+.mit .mic{background:#fff;color:#c8102e;border-radius:999px;padding:4px 12px;font:700 15px Fredoka,sans-serif;display:inline-flex;align-items:center;gap:6px;animation:micp 1.6s ease-in-out infinite}
+@keyframes micp{50%{box-shadow:0 0 0 6px rgba(255,255,255,.35)}}
+.mit .listen{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:240px}
+.mit .lvl{width:100%;height:10px;border-radius:5px;background:#e7dfd4;overflow:hidden}
+.mit .lvl i{display:block;height:100%;width:0;background:#1f9d55;transition:width .08s linear}
+.mit .lst{margin:0;font-size:15px;line-height:1.35;min-height:2.7em}
+.mit .lst.on{color:#1f6b4a}.mit .lst.bad{color:#a10d26}
+.mit .lst button{min-height:38px;padding:4px 12px;font-size:15px;margin-top:6px}
+.mit #mhear{min-height:40px;font-size:15px;padding:6px 12px;background:#fff}
+.mit .bigb.good{box-shadow:0 0 0 8px #1f9d55;transition:box-shadow .1s}
+.mit .bigb.bad{box-shadow:0 0 0 8px #e0201b;animation:shk .4s}
+@keyframes shk{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+#mcur .note.bad .hl{opacity:1;fill:#e0201b;fill-opacity:.38}
+#mcur .note.good .hl{opacity:1;fill:#1f9d55;fill-opacity:.3}
+@media (prefers-reduced-motion:reduce){.mit .mic{animation:none}}
+@media(max-width:820px){.mit .listen{max-width:none;flex:1 1 220px}.mit .stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.mit .side{flex-direction:row;flex-wrap:wrap;padding:10px}.mit .bigb{width:70px;height:70px;font-size:28px}}
 </style>
 <div class="mit" id="mit" hidden role="dialog" aria-label="Mitspielen">
-  <div class="mt"><b id="mtitle"></b><button id="mclose" aria-label="Mitspielen beenden">✕ Schließen</button></div>
+  <div class="mt"><b id="mtitle"></b><span class="mic" id="mmic" hidden>🎤 hört zu</span><button id="mclose" aria-label="Mitspielen beenden">✕ Schließen</button></div>
   <div class="stage">
     <div class="lines" id="mlines">
       <div><p class="lbl" id="mlnum"></p><div id="mcur"></div></div>
@@ -323,6 +338,7 @@ button.warn{background:#c8102e!important;color:#fff!important}
       <div id="mvis"></div>
       <div class="nx" id="mnx"></div>
       <div id="mbeat" aria-hidden="true"></div>
+      <div class="listen" id="mlistenbox" hidden><div class="lvl" aria-hidden="true"><i id="mlvl"></i></div><p class="lst" id="mlst" aria-live="polite"></p><button id="mhear">🔈 Ton vorspielen</button></div>
     </div>
   </div>
   <div class="ctrl">
@@ -331,10 +347,10 @@ button.warn{background:#c8102e!important;color:#fff!important}
     <button class="go" id="mstep" hidden>Weiter ▶</button>
     <button id="mprevl">◀ Zeile</button>
     <button id="mnextl">Zeile ▶</button>
-    <div class="seg" role="group" aria-label="Modus"><button data-mm="auto">Automatisch</button><button data-mm="step">Schritt für Schritt</button></div>
+    <div class="seg" role="group" aria-label="Modus"><button data-mm="auto">Automatisch</button><button data-mm="step">Schritt für Schritt</button><button data-mm="listen" id="mmlisten">🎤 Zuhören</button></div>
     <label class="tempo" id="mtempow">Tempo <input type="range" id="mtempo" min="40" max="100" step="5" value="70"><span id="mtv">70 %</span></label>
     <div class="seg" role="group" aria-label="Ton"><button data-ms="on">Ton an</button><button data-ms="low">leise</button><button data-ms="off">aus</button></div>
-    <div class="seg" role="group" aria-label="Metronom"><button data-mk="1">Klick an</button><button data-mk="0">aus</button></div>
+    <div class="seg" role="group" aria-label="Metronom" id="mkseg"><button data-mk="1">Klick an</button><button data-mk="0">aus</button></div>
     <div class="seg" role="group" aria-label="Gitarre hören" id="mgseg"><button data-mg="1">Gitarre an</button><button data-mg="0">aus</button></div>
   </div>
   <div class="count" id="mcount" hidden></div>
@@ -1269,8 +1285,9 @@ function mitPlay(){
 function mitStep(dir){
   mitStop();
   let i=M.pos+dir;if(i<0)i=0;if(i>=M.ev.length){i=M.ev.length-1}
-  mitShow(i);const e=M.ev[i];const v=vol();
+  mitShow(i);const e=M.ev[i];const v=MS.mode==='listen'?0:vol();
   const s=songs[cur];
+  if(MS.mode==='listen'){lWantSet();if(L.on){L.tr.reset();lPrompt()}}
   if(v>0)tone(keyFor(e.k),0,Math.min(1.2,e.d*60/(s.bpm*MS.tempo/100)),mode==='guitar'?v*.6:v);
   if(mode==='guitar'&&GT.strum==='1'&&e.ch)strum(gName(s,e.ch),capoOf(s),0,.9);
 }
@@ -1279,25 +1296,29 @@ function mitSync(){
   document.querySelectorAll('[data-ms]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ms===MS.sound));
   document.querySelectorAll('[data-mk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mk===MS.click));
   document.querySelectorAll('[data-mg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mg===GT.strum));
-  const st=MS.mode==='step';
-  document.getElementById('mgo').hidden=st;document.getElementById('mstep').hidden=!st;document.getElementById('mback').hidden=!st;
+  const st=MS.mode==='step',li=MS.mode==='listen';
+  document.getElementById('mgo').hidden=st;document.getElementById('mstep').hidden=!(st||li);document.getElementById('mback').hidden=!(st||li);
+  document.getElementById('mtempow').hidden=li;document.getElementById('mkseg').hidden=li;document.getElementById('mlistenbox').hidden=!li;
+  document.getElementById('mmlisten').hidden=mode==='guitar';
+  if(li)lUi();else document.getElementById('mgo').textContent=M.playing?'⏸ Pause':'▶ Los';
   document.getElementById('mtempo').value=MS.tempo;document.getElementById('mtv').textContent=MS.tempo+' %';
 }
 function mitOpen(){
-  stop();tk.hidden=true;mitEvents();M.li=0;M.pos=-1;M.pch=null;M.pnx=undefined;
+  stop();tk.hidden=true;if(mode==='guitar'&&MS.mode==='listen')MS.mode='step';mitEvents();M.li=0;M.pos=-1;M.pch=null;M.pnx=undefined;
   document.getElementById('mgseg').hidden=mode!=='guitar';document.getElementById('mbeat').innerHTML='';
   document.getElementById('mtitle').textContent=songs[cur].title;
   mit.hidden=false;document.body.style.overflow='hidden';
   mitSync();mitLines();mitPanel(0);
 }
-function mitClose(){mitStop();mit.hidden=true;document.body.style.overflow=''}
+function mitClose(){mitStop();lStop();if(!dlgw.hidden)closeDlg();mit.hidden=true;document.body.style.overflow=''}
 function mitLine(dir){
   mitStop();const n=songs[cur].lines.length;M.li=Math.max(0,Math.min(n-1,M.li+dir));mitLines();
-  const i=M.ev.findIndex(e=>e.li===M.li);M.pos=i-1;mitPanel(i);
+  const i=M.ev.findIndex(e=>e.li===M.li);
+  if(MS.mode==='listen'){mitShow(i);lWantSet();if(L.on){L.tr.reset();lPrompt()}}else{M.pos=i-1;mitPanel(i)}
 }
 document.getElementById('mitopen').onclick=mitOpen;
 document.getElementById('mclose').onclick=mitClose;
-document.getElementById('mgo').onclick=()=>{M.playing?mitStop():mitPlay()};
+document.getElementById('mgo').onclick=()=>{if(MS.mode==='listen'){L.on?lStop('Mikrofon ist aus. Tippe auf „🎤 Start“ zum Weiterspielen.'):lStart();return}M.playing?mitStop():mitPlay()};
 document.getElementById('mstep').onclick=()=>mitStep(1);
 document.getElementById('mback').onclick=()=>mitStep(-1);
 document.getElementById('mprevl').onclick=()=>mitLine(-1);
@@ -1307,11 +1328,13 @@ document.getElementById('mtempo').oninput=e=>{MS.tempo=+e.target.value;document.
 document.getElementById('mtempo').onchange=()=>{if(M.playing)mitPlay()};
 mit.addEventListener('click',e=>{const b=e.target.closest('[data-mm],[data-ms],[data-mk],[data-mg]');if(!b)return;
   if(b.dataset.mg){GT.strum=b.dataset.mg;saveGT()}
-  if(b.dataset.mm){MS.mode=b.dataset.mm;mitStop()}if(b.dataset.ms)MS.sound=b.dataset.ms;if(b.dataset.mk)MS.click=b.dataset.mk;saveMS();mitSync();if(M.playing&&!b.dataset.mm)mitPlay()});
+  if(b.dataset.mm){const was=MS.mode;MS.mode=b.dataset.mm;mitStop();if(was==='listen'&&MS.mode!=='listen')lStop();
+    if(MS.mode==='listen'&&was!=='listen'){if(M.pos<0||M.pos>=M.ev.length)mitShow(Math.max(0,M.ev.findIndex(e=>e.li===M.li)));lWantSet();lStatus('Tippe auf „🎤 Start“ und spiel den Ton, der leuchtet – in deinem eigenen Tempo.')}}if(b.dataset.ms)MS.sound=b.dataset.ms;if(b.dataset.mk)MS.click=b.dataset.mk;saveMS();mitSync();if(M.playing&&!b.dataset.mm)mitPlay()});
 addEventListener('keydown',e=>{if(mit.hidden)return;
   if(e.key==='Escape')mitClose();
-  else if(MS.mode==='step'&&(e.key==='ArrowRight'||e.key===' ')){e.preventDefault();mitStep(1)}
-  else if(MS.mode==='step'&&e.key==='ArrowLeft'){e.preventDefault();mitStep(-1)}
+  else if(MS.mode!=='auto'&&e.key==='ArrowRight'){e.preventDefault();mitStep(1)}
+  else if(MS.mode==='step'&&e.key===' '){e.preventDefault();mitStep(1)}
+  else if(MS.mode!=='auto'&&e.key==='ArrowLeft'){e.preventDefault();mitStep(-1)}
   else if(MS.mode==='auto'&&e.key===' '){e.preventDefault();M.playing?mitStop():mitPlay()}});
 addEventListener('resize',()=>{if(!mit.hidden)mitLines()});
 /* ---------- Eigene Lieder (nur auf diesem Gerät) ---------- */
@@ -1755,6 +1778,167 @@ document.addEventListener('click',e=>{
 
 /* nur zum Testen */
 window.__ed={get E(){return E},get OWN(){return OWN},get M(){return M},toRaw,songs};
+
+/* ---------- Zuhören: Tonerkennung, nur am Gerät ---------- */
+/* Datenschutz: Es wird nichts aufgenommen, gespeichert oder verschickt. Ausgewertet wird immer nur
+   das gerade klingende Stück von ca. 40 ms; es wird sofort vom nächsten überschrieben. */
+/*CORE-START*/
+const LCORE=(()=>{
+  // YIN-Tonhöhenerkennung (de Cheveigné & Kawahara), mit parabolischer Feinbestimmung
+  function yin(buf,sr,fmin,fmax,thr){
+    const W=buf.length>>1,tmin=Math.max(2,Math.floor(sr/fmax)),tmax=Math.min(W-2,Math.ceil(sr/fmin));
+    const d=new Float32Array(tmax+2);
+    for(let t=1;t<=tmax+1;t++){let s=0;for(let i=0;i<W;i++){const x=buf[i]-buf[i+t];s+=x*x}d[t]=s}
+    let run=0;const c=new Float32Array(tmax+2);c[0]=1;
+    for(let t=1;t<=tmax+1;t++){run+=d[t];c[t]=run>0?d[t]*t/run:1}
+    let tau=-1;
+    for(let t=tmin;t<=tmax;t++){if(c[t]<thr){while(t+1<=tmax&&c[t+1]<c[t])t++;tau=t;break}}
+    if(tau<0)return null;
+    const a=c[tau-1],b=c[tau],g=c[tau+1],den=a-2*b+g;
+    const sh=den!==0?.5*(a-g)/den:0,tt=tau+(Math.abs(sh)<1?sh:0);
+    return {f:sr/tt,ap:b};
+  }
+  const rmsOf=buf=>{let s=0;for(let i=0;i<buf.length;i++)s+=buf[i]*buf[i];return Math.sqrt(s/buf.length)};
+  // Frequenz -> Tonklasse 0..11 (C=0), nur wenn nah genug an einem Halbton
+  function pcOf(f){const m=69+12*Math.log2(f/440),r=Math.round(m);if(Math.abs(m-r)>.42)return null;return ((r%12)+12)%12}
+  // Entscheidet aus der Folge der Messungen, wann ein neuer Ton richtig oder falsch gespielt wurde
+  function Tracker(o){
+    const S=Object.assign({stable:3,silence:2,dip:.45},o||{});
+    let cand=null,candN=0,armed=true,lastPc=null,peak=0,quiet=0,judged=false,dipped=false,valley=1;
+    return {
+      reset(){cand=null;candN=0;armed=true;lastPc=null;peak=0;quiet=0;judged=false;dipped=false;valley=1},
+      // pc: erkannte Tonklasse oder null (Stille/Geräusch); rms: Lautstärke; want: gesuchte Tonklasse
+      feed(pc,rms,want){
+        if(pc===null){quiet++;if(quiet>=S.silence){armed=true;cand=null;candN=0;judged=false;dipped=false}return null}
+        quiet=0;
+        // gleicher Ton nochmal: erst leiser werden (Zunge/Taste los), dann wieder lauter = neuer Anschlag.
+        // Bloßes Ausklingen zählt nicht als neuer Ton.
+        if(!armed&&lastPc!==null){
+          if(!dipped){if(rms>peak)peak=rms;if(rms<peak*S.dip){dipped=true;valley=rms}}
+          else{if(rms<valley)valley=rms;if(rms>valley*2&&rms>peak*.4){armed=true;judged=false;dipped=false;peak=rms;cand=null;candN=0}}
+        }
+        if(pc===cand)candN++;else{cand=pc;candN=1;judged=false}
+        if(candN<S.stable||judged)return null;
+        const fresh=armed||pc!==lastPc;
+        if(!fresh)return null;
+        judged=true;
+        lastPc=pc;armed=false;peak=rms;dipped=false;
+        return pc===want?'ok':'bad';
+      }
+    };
+  }
+  return {yin,rmsOf,pcOf,Tracker};
+})();
+/*CORE-END*/
+const PCN0={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const pcKey=k=>{const m=/^([A-G])(#?)/.exec(N[k].kb);return (PCN0[m[1]]+(m[2]?1:0))%12};
+const MAINK=['c1','cis1','d1','es1','e1','f1','fis1','g1','gis1','a1','b1','h1','c2','cis2','d2','es2','e2','f2','fis2','g2','a2','h2'];
+const midiK=k=>69+Math.round(12*Math.log2(N[k].f/440));
+// Name des gespielten Tons in der Lage, die dem gesuchten Ton am nächsten liegt (so wie er in der App heißt)
+function pcLabel(pc,near){const m0=midiK(near);let best=null,bd=99;MAINK.forEach(k=>{if(pcKey(k)!==pc)return;const d=Math.abs(midiK(k)-m0);if(d<bd){bd=d;best=k}});const d=N[best];return d.n+(d.up?'↑':'')}
+const L={on:false,stream:null,src:null,an:null,buf:null,timer:0,tr:null,gate:.006,amb:[],t0:0,lastSound:0,mute:0,busy:false,want:null,bad:0};
+let micInfoOk=false;try{micInfoOk=localStorage.getItem('bf-mic-info')==='1'}catch(e){}
+function lStatus(html,cls){const s=document.getElementById('mlst');if(!s)return;s.className='lst '+(cls||'');s.innerHTML=html}
+function lWantSet(){const e=M.ev[M.pos];L.want=e?pcKey(keyFor(e.k)):null}
+function lStart(){
+  if(L.on||L.busy)return;
+  if(mode==='guitar'){lStatus('Zuhören geht bei Blockflöte und Keyboard.','bad');return}
+  if(!micInfoOk){lInfo();return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){lStatus('Dieser Browser kann das Mikrofon hier nicht benutzen. Öffne die App „Meine Lieder“.','bad');return}
+  const a=ctx();if(!a){lStatus('Ton-Ausgabe nicht verfügbar.','bad');return}
+  L.busy=true;lStatus('Mikrofon wird eingeschaltet …');
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(st=>{
+    L.busy=false;
+    if(mit.hidden||MS.mode!=='listen'){st.getTracks().forEach(t=>t.stop());return}
+    L.stream=st;L.src=a.createMediaStreamSource(st);L.an=a.createAnalyser();L.an.fftSize=2048;L.src.connect(L.an);
+    L.buf=new Float32Array(L.an.fftSize);L.tr=LCORE.Tracker();L.amb=[];L.t0=performance.now();L.lastSound=L.t0;L.on=true;
+    if(M.pos<0||M.pos>=M.ev.length){const i=Math.max(0,M.ev.findIndex(e=>e.li===M.li));mitShow(i)}
+    lWantSet();lUi();
+    lStatus('Kurz still sein … dann spielen!');
+    L.timer=setInterval(lTick,35);
+  }).catch(err=>{
+    L.busy=false;lUi();
+    const n=err&&err.name;
+    lStatus(n==='NotAllowedError'||n==='SecurityError'?'Das Mikrofon ist nicht erlaubt. Tippe in Chrome auf das Symbol links neben der Adresse → Berechtigungen → Mikrofon erlauben. (Im Claude-Fenster geht es nicht – nutze die App „Meine Lieder“.)':n==='NotFoundError'?'Es wurde kein Mikrofon gefunden.':'Das Mikrofon konnte nicht eingeschaltet werden.','bad');
+  });
+}
+function lStop(msg){
+  if(L.timer)clearInterval(L.timer);L.timer=0;
+  if(L.stream)L.stream.getTracks().forEach(t=>{try{t.stop()}catch(e){}});
+  try{L.src&&L.src.disconnect()}catch(e){}try{L.an&&L.an.disconnect()}catch(e){}
+  L.stream=L.src=L.an=null;L.buf=null;L.on=false;lUi();
+  const m=document.getElementById('mlvl');if(m)m.style.width='0%';
+  if(msg!==undefined)lStatus(msg);
+}
+function lUi(){
+  const go=document.getElementById('mgo'),ind=document.getElementById('mmic');
+  if(MS.mode==='listen')go.textContent=L.on?'⏸ Mikrofon aus':'🎤 Start';
+  if(ind)ind.hidden=!L.on;
+}
+function lTick(){
+  if(!L.on||!L.an)return;
+  const now=performance.now();
+  L.an.getFloatTimeDomainData(L.buf);
+  const rms=LCORE.rmsOf(L.buf);
+  const lv=document.getElementById('mlvl');if(lv)lv.style.width=Math.min(100,Math.round(Math.sqrt(rms/.2)*100))+'%';
+  if(now-L.t0<450){L.amb.push(rms);return}
+  if(L.amb.length){const s=L.amb.slice().sort((a,b)=>a-b),med=s[s.length>>1];L.gate=Math.max(.006,Math.min(.05,med*3));L.amb=[];lPrompt()}
+  if(now<L.mute){L.tr.reset();return}
+  let pc=null;
+  if(rms>L.gate){
+    const r=LCORE.yin(L.buf,L.an.context.sampleRate,110,2700,.15);
+    if(r&&r.ap<.25)pc=LCORE.pcOf(r.f);
+    L.lastSound=now;
+  }
+  if(now-L.lastSound>90000){lStop('🎤 Mikrofon ausgeschaltet, weil es länger still war. Tippe auf „🎤 Start“ zum Weiterspielen.');return}
+  if(L.want===null)return;
+  const res=L.tr.feed(pc,rms,L.want);
+  if(res==='ok')lGood();
+  else if(res==='bad')lBad(pc);
+}
+function lPrompt(){const e=M.ev[M.pos];if(!e)return;const d=N[keyFor(e.k)];lStatus('🎤 Ich höre zu – spiel <b>'+esc(d.n+(d.up?'↑':''))+'</b>','on')}
+function lFlash(cls,ms){
+  const b=document.getElementById('mbig');b.classList.remove('good','bad');void b.offsetWidth;b.classList.add(cls);
+  const el=document.querySelector('#mcur .note.on');if(el){el.classList.remove('good','bad');void el.getBBox;el.classList.add(cls)}
+  clearTimeout(L.ft);L.ft=setTimeout(()=>{b.classList.remove(cls);document.querySelectorAll('#mcur .note.good,#mcur .note.bad').forEach(n=>n.classList.remove('good','bad'))},ms);
+}
+function lGood(){
+  L.bad=0;lFlash('good',260);
+  let i=M.pos+1;
+  const s=songs[cur];
+  while(i<M.ev.length){const e=M.ev[i],it=s.lines[e.li][e.ni],p=M.ev[i-1];if(it&&it.tie&&p&&p.k===e.k)i++;else break}
+  if(i>=M.ev.length){lStop();lStatus('🎉 Geschafft – super gespielt! Das Mikrofon ist wieder aus.','on');
+    const c=document.getElementById('mcount');c.hidden=false;c.textContent='🎉';setTimeout(()=>{c.hidden=true},1600);
+    M.li=0;mitLines();M.pos=-1;mitPanel(0);return}
+  mitShow(i);lWantSet();lPrompt();
+}
+function lBad(pc){
+  L.bad++;lFlash('bad',800);
+  const e=M.ev[M.pos],d=N[keyFor(e.k)];
+  lStatus('Das war <b>'+esc(pcLabel(pc,keyFor(e.k)))+'</b> – gesucht ist <b>'+esc(d.n+(d.up?'↑':''))+'</b>. Probier nochmal!'+(L.bad>=3?' <button id="mskip">Weiter ▶</button>':''),'bad');
+}
+function lHear(){
+  const e=M.ev[M.pos<0?0:M.pos];if(!e)return;
+  const dur=Math.min(1.2,Math.max(.5,e.d*60/(songs[cur].bpm*.7)));
+  tone(keyFor(e.k),0,dur,MS.sound==='low'?.3:1);
+  L.mute=performance.now()+dur*1000+250;
+}
+function lInfo(){
+  openDlg('<h3>🎤 Die App hört zu</h3><p>Damit die App merkt, ob der richtige Ton gespielt wurde, braucht sie das Mikrofon. So gehen wir damit um:</p>'
+   +'<p>• Die Töne werden <b>nur hier am Gerät</b> ausgewertet – es wird <b>nichts aufgenommen, gespeichert oder verschickt</b>.</p>'
+   +'<p>• Das Mikrofon ist <b>nur an, solange oben „🎤 hört zu“</b> angezeigt wird. Es geht von selbst aus beim Schließen, beim Wechseln der App, am Ende des Liedes und nach 90 Sekunden Stille.</p>'
+   +'<p>• Das Tablet fragt beim ersten Mal, ob die App das Mikrofon benutzen darf. Bitte „Zulassen“ wählen.</p>'
+   +'<div class="row"><button class="pri" id="mok">Verstanden – Mikrofon einschalten</button><button id="mno">Lieber nicht</button></div>');
+  document.getElementById('mok').onclick=()=>{micInfoOk=true;try{localStorage.setItem('bf-mic-info','1')}catch(e){}closeDlg();lStart()};
+  document.getElementById('mno').onclick=()=>{closeDlg();lStatus('Kein Problem – „Schritt für Schritt“ geht auch ohne Mikrofon.')};
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&L.on)lStop('🎤 Mikrofon ausgeschaltet, weil die App im Hintergrund war.')});
+addEventListener('pagehide',()=>{if(L.on)lStop()});
+document.getElementById('mlistenbox').addEventListener('click',e=>{
+  if(e.target.closest('#mskip')){if(!L.on)return;lGood();return}
+  if(e.target.closest('#mhear'))lHear();
+});
+window.__ed&&(window.__ed.L=L);
 
 /* Ansichten */
 function show(id){

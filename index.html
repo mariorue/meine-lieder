@@ -115,7 +115,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d1a18;outline-offset:2p
       <div class="grp">
         <button class="mitbtn" id="mitopen">🎵 Mitspielen</button>
         <button class="play" id="play">▶ Anhören</button>
-        <button id="slow">Langsam</button>
+        <button id="slow" aria-label="Langsam anhören">🐢 Langsam</button>
         <button id="stop">■ Stopp</button>
       </div>
     </div>
@@ -299,6 +299,19 @@ button.warn{background:#c8102e!important;color:#fff!important}
 .mit .nx{display:flex;align-items:center;gap:8px;font-size:14px}
 .mit .vrow{display:flex;align-items:center;justify-content:center;gap:10px;max-width:100%}
 .mit .vcol{display:flex;flex-direction:column;align-items:center;gap:8px}
+.mit .hmove{background:#fff3e0;border:2px solid #f07f2a;border-radius:12px;padding:5px 10px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px}
+.mit .hmove .chip{width:30px;height:30px;font-size:14px}
+.mit .hrow{display:flex;align-items:center;gap:10px}
+.mit .fnm{display:flex;flex-direction:column;text-align:left;font-size:15px}
+.mit .fnm b{font:700 24px Fredoka,sans-serif}
+.mit .fnext span{font-size:15px}
+.mit .more{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-top:4px}
+.mit .more[hidden]{display:none}
+.mit .mlab{font-size:14px;font-weight:700}
+#mmorebtn[aria-expanded=true]{background:#1d1a18;color:#fff}
+.fleg{display:flex;align-items:center;gap:10px;font-size:14px;margin:4px 0 10px;max-width:900px;background:var(--soft);border-radius:14px;padding:6px 12px}
+.fleg svg{flex:none}
+.fleg .fdark{background:#1d1a18;color:#fff;border-radius:8px;padding:0 6px}
 .mit .vnext{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px;border:2px dashed #c9bfb3;border-radius:14px;background:#fff}
 .mit .vlab{font:700 13px Nunito,sans-serif;color:#3a3530;display:flex;flex-direction:column;align-items:center;gap:4px}
 .mit .ctrl{position:relative;z-index:3;background:#fff;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 14px 10px;border-top:1px solid #e7dfd4}
@@ -348,11 +361,14 @@ button.warn{background:#c8102e!important;color:#fff!important}
     <button class="go" id="mstep" hidden>Weiter ▶</button>
     <button id="mprevl">◀ Zeile</button>
     <button id="mnextl">Zeile ▶</button>
-    <div class="seg" role="group" aria-label="Modus"><button data-mm="auto">Automatisch</button><button data-mm="step">Schritt für Schritt</button><button data-mm="listen" id="mmlisten">🎤 Zuhören</button></div>
+    <div class="seg" role="group" aria-label="Modus"><button data-mm="auto">▶ Automatisch</button><button data-mm="step">👆 Schritt für Schritt</button><button data-mm="listen" id="mmlisten">🎤 Zuhören</button></div>
     <label class="tempo" id="mtempow">Tempo <input type="range" id="mtempo" min="40" max="100" step="5" value="70"><span id="mtv">70 %</span></label>
-    <div class="seg" role="group" aria-label="Ton"><button data-ms="on">Ton an</button><button data-ms="low">leise</button><button data-ms="off">aus</button></div>
-    <div class="seg" role="group" aria-label="Metronom" id="mkseg"><button data-mk="1">Klick an</button><button data-mk="0">aus</button></div>
-    <div class="seg" role="group" aria-label="Gitarre hören" id="mgseg"><button data-mg="1">Gitarre an</button><button data-mg="0">aus</button></div>
+    <button id="mmorebtn" aria-expanded="false" aria-controls="mmore">⚙ Mehr</button>
+    <div class="more" id="mmore" hidden>
+      <span class="mlab">🔊 Melodie mitklingen:</span><div class="seg" role="group" aria-label="Melodie mitklingen"><button data-ms="on">laut</button><button data-ms="low">leise</button><button data-ms="off">aus</button></div>
+      <span class="mlab" id="mklab">🥁 Takt-Klick:</span><div class="seg" role="group" aria-label="Takt-Klick" id="mkseg"><button data-mk="1">an</button><button data-mk="0">aus</button></div>
+      <span class="mlab" id="mglab">🎸 Gitarre mitklingen:</span><div class="seg" role="group" aria-label="Gitarre mitklingen" id="mgseg"><button data-mg="1">an</button><button data-mg="0">aus</button></div>
+    </div>
   </div>
   <div class="count" id="mcount" hidden></div>
 </div>
@@ -1042,6 +1058,7 @@ function restSvg(x,d){
 }
 function lineSvg(song,line,si,li){
   const BW=36,X0=20,R=17;
+  const FG=(mode==='kb'&&si!=='ed'&&song.lines&&song.lines[li]===line)?fingering(song)[li]:null;
   let w=0;const pos=[];
   const VW=it=>it.rest?Math.max(.6,it.d)*BW:Math.max(Math.max(1,it.d)*BW,(it.syl||'').length*8.6+8);
   line.forEach(it=>{if(it.bar){pos.push(w);w+=10;return}pos.push(w);w+=VW(it)});
@@ -1080,6 +1097,7 @@ function lineSvg(song,line,si,li){
     if(it.d>1)s+='<rect x="'+(x+R+3)+'" y="147" width="'+Math.max(0,vw-BW/2-R-6)+'" height="9" rx="4.5" fill="'+d.c+'" opacity=".5"/>';
     s+='<g class="bub" style="transform-origin:'+x+'px 152px"><circle cx="'+x+'" cy="152" r="'+R+'" fill="'+d.c+'" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/><text class="lt" x="'+x+'" y="158" text-anchor="middle" style="fill:'+d.tc+';font-size:'+(d.n.length>1?13:17)+'px">'+d.n+'</text></g>';
     if(d.up)s+='<path d="M'+x+' '+(152-R-15)+' l-6.5 7 h4 v6.5 h5 v-6.5 h4 z" fill="'+d.c+'" stroke="#1d1a18" stroke-width="1.3" stroke-linejoin="round"/>';
+    if(FG&&FG[ni]){const g=FG[ni];s+='<g class="fg"><circle cx="'+(x+13)+'" cy="138" r="8.5" fill="'+(g.shift?'#1d1a18':'#fff')+'" stroke="#1d1a18" stroke-width="1.4"/><text x="'+(x+13)+'" y="142" text-anchor="middle" font-size="11.5" font-weight="800" fill="'+(g.shift?'#fff':'#1d1a18')+'">'+g.f+'</text></g>'}
     if(N[it.k].alt&&mode==='flute')s+='<text x="'+x+'" y="'+(152+R+4)+'" text-anchor="middle" font-size="10" fill="#555">(tief '+N[it.k].n+')</text>';
     s+=it.tie?'<path d="M'+(x-28)+' 183 q'+(BW/2-4)+' 10 '+(BW-8)+' 0" fill="none" stroke="#1d1a18" stroke-width="1.6"/>':'<text class="syl" x="'+(x-R)+'" y="196" text-anchor="start">'+esc(it.syl)+'</text>';
     s+='</g>';
@@ -1114,6 +1132,7 @@ function renderSong(si){
     h+='<p class="hint"><b>Schlagmuster ('+s.time+'):</b> <span class="pat">'+PATTERN[s.time]+'</span> pro Takt, alle Saiten nach unten. Für den Anfang reicht <b>ein Schlag, wenn ein neuer Akkord kommt</b>. Die roten Akkorde stehen über der Note, bei der gewechselt wird.</p>';
     h+='<div class="chords">'+s.chordList.map(ch=>{const n=gName(s,ch),sh=shape(n);return '<div class="chd" data-ch="'+esc(ch)+'" role="button" tabindex="0" aria-label="Akkord '+esc(gLabel(s,ch))+'"><b>'+esc(gLabel(s,ch))+'</b>'+(capoOf(s)?'<small>klingt wie '+esc(ch)+'</small>':'')+chordSvg(n,104)+'<small class="lvl l'+sh.lv+'">'+GLV[sh.lv]+'</small></div>'}).join('')+'</div>';
   }else
+  if(mode==='kb')h+='<p class="fleg">'+handSvg(0,'#fff',38)+'<span><b>Fingersatz:</b> Die kleine Zahl an jeder Note sagt, welcher Finger der rechten Hand spielt – 1 Daumen, 2 Zeigefinger, 3 Mittelfinger, 4 Ringfinger, 5 kleiner Finger. <b class="fdark">Dunkle Zahl</b> = hier die Hand verschieben.</span></p>';
   h+='<div class="uses">Töne (antippen): '+used.map(k=>chip(k,'data-n="'+k+'" role="button" tabindex="0" aria-label="'+esc(N[k].full)+'"')).join('')+'</div>';
   h+=s.lines.map((l,li)=>'<div class="line">'+lineSvg(s,l,si,li)+'</div>').join('');
   h+='<p class="credit">'+esc(s.credit)+'</p>'+ownSongHtml(s);
@@ -1250,7 +1269,16 @@ function mitPanel(i){
   const nx=M.ev[i+1],nk=nx?keyFor(nx.k):null;
   const lab=nk?'<div class="vlab">'+(nk===k?'Gleicher Ton':'Als Nächstes')+' '+chip(nk)+'</div>':'';
   if(mode==='flute')vis.innerHTML='<div class="vrow"><div>'+grip(d.h,92)+'</div>'+(nk?'<div class="vnext">'+lab+grip(N[nk].h,58)+'</div>':'')+'</div>';
-  else vis.innerHTML='<div class="vcol">'+keyboard(d.kb,260,false)+(nk?'<div class="vnext">'+lab+keyboard(N[nk].kb,190,false)+'</div>':'')+'</div>';
+  else{
+    const FL=fingering(songs[cur]),g=(FL[e.li]||[])[e.ni],ng=nx?(FL[nx.li]||[])[nx.ni]:null;
+    if(g){
+      const tk=(g.keys&&g.keys[g.T])||WKEY[g.T];
+      vis.innerHTML='<div class="vcol">'+(g.shift?'<div class="hmove">✋ '+(i===0?'Hand hinlegen':'Hand verschieben')+': Daumen auf '+chip(tk)+'</div>':'')
+        +'<div class="hrow">'+handSvg(g.f,d.c,104)+'<div class="fnm"><b>Finger '+g.f+'</b><span>'+FNAME[g.f]+'</span></div></div>'
+        +'<div class="kz">'+kbZoom(g.T,k,g.keys,238)+'</div>'
+        +(nk&&ng?'<div class="vnext fnext">'+lab+'<span>Finger <b>'+ng.f+'</b>'+(ng.shift?' · ✋ Hand verschieben':'')+'</span></div>':'')+'</div>';
+    }else vis.innerHTML='<div class="vcol">'+keyboard(d.kb,260,false)+(nk?'<div class="vnext">'+lab+keyboard(N[nk].kb,190,false)+'</div>':'')+'</div>';
+  }
   nxEl.innerHTML=nk?'':'Letzter Ton';
 }
 function mitShow(i){
@@ -1299,14 +1327,14 @@ function mitSync(){
   document.querySelectorAll('[data-mg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mg===GT.strum));
   const st=MS.mode==='step',li=MS.mode==='listen';
   document.getElementById('mgo').hidden=st;document.getElementById('mstep').hidden=!(st||li);document.getElementById('mback').hidden=!(st||li);
-  document.getElementById('mtempow').hidden=li;document.getElementById('mkseg').hidden=li;document.getElementById('mlistenbox').hidden=!li;
+  document.getElementById('mtempow').hidden=li;document.getElementById('mkseg').hidden=li;document.getElementById('mklab').hidden=li;document.getElementById('mlistenbox').hidden=!li;
   document.getElementById('mmlisten').hidden=mode==='guitar';
   if(li)lUi();else document.getElementById('mgo').textContent=M.playing?'⏸ Pause':'▶ Los';
   document.getElementById('mtempo').value=MS.tempo;document.getElementById('mtv').textContent=MS.tempo+' %';
 }
 function mitOpen(){
   stop();tk.hidden=true;if(mode==='guitar'&&MS.mode==='listen')MS.mode='step';mitEvents();M.li=0;M.pos=-1;M.pch=null;M.pnx=undefined;
-  document.getElementById('mgseg').hidden=mode!=='guitar';document.getElementById('mbeat').innerHTML='';
+  document.getElementById('mgseg').hidden=mode!=='guitar';document.getElementById('mglab').hidden=mode!=='guitar';document.getElementById('mbeat').innerHTML='';
   document.getElementById('mtitle').textContent=songs[cur].title;
   mit.hidden=false;document.body.style.overflow='hidden';
   mitSync();mitLines();mitPanel(0);
@@ -1319,6 +1347,7 @@ function mitLine(dir){
 }
 document.getElementById('mitopen').onclick=mitOpen;
 document.getElementById('mclose').onclick=mitClose;
+document.getElementById('mmorebtn').onclick=()=>{const m=document.getElementById('mmore'),o=m.hidden;m.hidden=!o;document.getElementById('mmorebtn').setAttribute('aria-expanded',o)};
 document.getElementById('mgo').onclick=()=>{if(MS.mode==='listen'){L.on?lStop('Mikrofon ist aus. Tippe auf „🎤 Start“ zum Weiterspielen.'):lStart();return}M.playing?mitStop():mitPlay()};
 document.getElementById('mstep').onclick=()=>mitStep(1);
 document.getElementById('mback').onclick=()=>mitStep(-1);
@@ -1338,6 +1367,97 @@ addEventListener('keydown',e=>{if(mit.hidden)return;
   else if(MS.mode!=='auto'&&e.key==='ArrowLeft'){e.preventDefault();mitStep(-1)}
   else if(MS.mode==='auto'&&e.key===' '){e.preventDefault();M.playing?mitStop():mitPlay()}});
 addEventListener('resize',()=>{if(!mit.hidden)mitLines()});
+/* ---------- Fingersatz (rechte Hand) für das Keyboard ---------- */
+/* Fünffinger-Lagen wie in Kinder-Klavierschulen: Daumen (1) bis kleiner Finger (5) liegen auf fünf
+   benachbarten Stammtönen. Die Hand wechselt die Lage möglichst an Atemstellen (Pause, Zeilenanfang,
+   langer Ton). Daumen nicht unnötig auf eine schwarze Taste. Berechnet mit dynamischer Programmierung. */
+const FNAME=['','Daumen','Zeigefinger','Mittelfinger','Ringfinger','kleiner Finger'];
+/*FCORE-START*/
+function fingerCalc(evs){
+  // evs: [{p (Stammton-Position), blk (schwarze Taste), d (Dauer in Achteln), br (Atemstelle davor), tie (gehaltener gleicher Ton)}]
+  const n=evs.length;if(!n)return [];
+  const TMIN=-4,TMAX=7,INF=1e9;
+  const cand=i=>{const r=[];for(let T=Math.max(TMIN,evs[i].p-4);T<=Math.min(TMAX,evs[i].p);T++)r.push(T);return r};
+  const nodeCost=(i,T)=>{const e=evs[i],f=e.p-T+1;let c=0;
+    if(e.blk&&f===1)c+=9; if(e.blk&&f===5)c+=1.5;
+    if(f===1||f===5)c+=.05;            // bei Gleichstand mittlere Finger bevorzugen
+    return c};
+  const trans=(i,Tp,T)=>{
+    const e=evs[i],q=evs[i-1];
+    if(e.tie&&e.p===q.p)return T===Tp?0:INF;
+    if(T===Tp)return 0;
+    let c=e.br?1.5:(q.d>=4?3:q.d>=2?5:7);
+    c+=.25*Math.abs(T-Tp);
+    const f=e.p-T+1,fq=q.p-Tp+1;
+    if(f===fq&&e.p!==q.p&&!e.br)c+=3;   // gleicher Finger auf verschiedene Tasten ohne Atemstelle
+    return c};
+  let prev=new Map();cand(0).forEach(T=>prev.set(T,{c:nodeCost(0,T),b:null}));
+  const back=[prev];
+  for(let i=1;i<n;i++){
+    const cur=new Map();
+    cand(i).forEach(T=>{let best=INF,bt=null;prev.forEach((v,Tp)=>{const c=v.c+trans(i,Tp,T);if(c<best||(c===best&&Tp===T)){best=c;bt=Tp}});cur.set(T,{c:best+nodeCost(i,T),b:bt})});
+    back.push(cur);prev=cur;
+  }
+  let bt=null,bc=INF;prev.forEach((v,T)=>{if(v.c<bc){bc=v.c;bt=T}});
+  const Ts=new Array(n);for(let i=n-1;i>=0;i--){Ts[i]=bt;bt=back[i].get(bt).b}
+  return Ts.map((T,i)=>({T,f:evs[i].p-T+1,shift:i===0||T!==Ts[i-1]}));
+}
+/*FCORE-END*/
+// Fingersatz eines Liedes: pro Zeile ein Array, Index = Position im Zeilen-Array (Taktstriche/Pausen leer)
+function fingering(s){
+  if(s._fg)return s._fg;
+  const evs=[],ref=[];let rest=true,prevK=null;
+  s.lines.forEach((l,li)=>{let firstInLine=true;l.forEach((it,ni)=>{
+    if(it.bar)return;if(it.rest){rest=true;return}
+    evs.push({p:N[it.k].s,blk:!!N[it.k].up,d:it.d,br:rest||firstInLine,tie:!!it.tie&&prevK===it.k});ref.push([li,ni,it.k]);
+    rest=false;firstInLine=false;prevK=it.k})});
+  const r=fingerCalc(evs);
+  const out=s.lines.map(()=>[]);
+  // Tasten je Lage (für die Anzeige der Hand auf der Tastatur)
+  r.forEach((g,i)=>{const [li,ni,k]=ref[i];out[li][ni]={...g,k}});
+  let segStart=0;
+  for(let i=0;i<=r.length;i++){
+    if(i===r.length||(i>segStart&&r[i].shift)){
+      const keys={};for(let j=segStart;j<i;j++){keys[N[ref[j][2]].s]=ref[j][2]}
+      for(let j=segStart;j<i;j++){const [li,ni]=ref[j];out[li][ni].keys=keys}
+      segStart=i;
+    }
+  }
+  s._fg=out;return out;
+}
+// Stammton-Position -> weiße Taste
+const WKEY={};Object.keys(N).forEach(k=>{if(!N[k].up&&WKEY[N[k].s]===undefined)WKEY[N[k].s]=k});
+// Rechte Hand von oben, Daumen links. Aktiver Finger in der Tonfarbe.
+function handSvg(f,col,w){
+  // Rechte Hand von oben (Handrücken), Daumen links. Aktiver Finger in der Tonfarbe.
+  const F=[{x:6,y:70,h:40,r:-38},{x:34,y:22,h:62,r:-7},{x:58,y:10,h:74,r:0},{x:82,y:18,h:66,r:6},{x:104,y:42,h:46,r:14}];
+  let s='<svg viewBox="-22 0 162 150" width="'+(w||110)+'" aria-hidden="true"><rect x="26" y="78" width="94" height="64" rx="26" fill="#f6d7b8" stroke="#3a3530" stroke-width="2.2"/>';
+  F.forEach((g,i)=>{const on=i+1===f,cx=g.x+10;
+    s+='<g transform="rotate('+g.r+' '+cx+' '+(g.y+g.h)+')"><rect x="'+g.x+'" y="'+g.y+'" width="20" height="'+(g.h+14)+'" rx="10" fill="'+(on?col:'#f6d7b8')+'" stroke="'+(on?'#1d1a18':'#3a3530')+'" stroke-width="'+(on?3.2:2.2)+'"/>'
+      +'<text x="'+cx+'" y="'+(g.y+18)+'" text-anchor="middle" font-size="15" font-weight="800" fill="'+(on?'#fff':'#1d1a18')+'" style="paint-order:stroke" stroke="'+(on?'#1d1a18':'none')+'" stroke-width="'+(on?3:0)+'">'+(i+1)+'</text></g>'});
+  return s+'</svg>';
+}
+// Ausschnitt der Tastatur um die Handlage: Fingernummern auf den fünf Tasten der Hand, gesuchte Taste leuchtet
+function kbZoom(T,target,keys,w){
+  const lo=T-1,hi=T+5,kw=34,kh=118,W=(hi-lo+1)*kw;
+  const handKey={},tkb=N[target].kb;for(let j=0;j<5;j++){const s=T+j,hk=keys&&keys[s]?keys[s]:WKEY[s];if(hk)handKey[N[hk].kb]=j+1}
+  let s='<svg viewBox="0 0 '+W+' '+(kh+4)+'" width="'+(w||W)+'" aria-hidden="true">';
+  const whites=[];for(let p=lo;p<=hi;p++)whites.push(WKEY[p]||null);
+  whites.forEach((k,i)=>{const x=i*kw,on=k&&N[k].kb===tkb,fn=k?handKey[N[k].kb]:0,d=k?N[k]:null;
+    s+='<rect x="'+(x+1)+'" y="1" width="'+(kw-2)+'" height="'+kh+'" rx="5" fill="'+(on?'#fff6db':'#fff')+'" stroke="'+(on?'#c8102e':'#3a3530')+'" stroke-width="'+(on?4.5:1.5)+'"/>';
+    if(d)s+='<rect x="'+(x+7)+'" y="'+(kh-20)+'" width="'+(kw-14)+'" height="12" rx="3" fill="'+d.c+'"/>';
+    if(fn)s+='<circle cx="'+(x+kw/2)+'" cy="'+(kh-38)+'" r="11" fill="'+(on?d.c:'#fff')+'" stroke="#1d1a18" stroke-width="'+(on?3:1.6)+'"/><text x="'+(x+kw/2)+'" y="'+(kh-33)+'" text-anchor="middle" font-size="14" font-weight="800" fill="'+(on?d.tc:'#1d1a18')+'">'+fn+'</text>';
+  });
+  // schwarze Tasten zwischen den weißen
+  whites.forEach((k,i)=>{if(i===whites.length-1||!k)return;
+    const bk=Object.keys(N).find(b=>N[b].up&&N[b].kb===N[k].kb.replace(/^([A-G])(\d)$/,'$1#$2'));
+    if(!bk)return;const x=(i+1)*kw-11,on=N[bk].kb===tkb,fn=handKey[N[bk].kb]||0,d=N[bk];
+    s+='<rect x="'+x+'" y="1" width="22" height="72" rx="4" fill="#1d1a18" stroke="'+(on?'#c8102e':'#1d1a18')+'" stroke-width="'+(on?4.5:1)+'"/>';
+    if(fn)s+='<circle cx="'+(x+11)+'" cy="56" r="10" fill="'+(on?d.c:'#fff')+'" stroke="'+(on?'#fff':'#1d1a18')+'" stroke-width="2"/><text x="'+(x+11)+'" y="61" text-anchor="middle" font-size="13" font-weight="800" fill="'+(on?d.tc:'#1d1a18')+'">'+fn+'</text>';
+  });
+  return s+'</svg>';
+}
+
 /* ---------- Eigene Lieder (nur auf diesem Gerät) ---------- */
 const BARL={'4/4':8,'3/4':6,'2/4':4,'2/2':8,'6/8':6,'3/8':3};
 const DURS=[[.5,'Sechzehntel','16tel'],[1,'Achtel','Achtel'],[1.5,'Achtel mit Punkt','Achtel.'],[2,'Viertel','Viertel'],[3,'Viertel mit Punkt','Viertel.'],[4,'Halbe','Halbe'],[6,'Halbe mit Punkt','Halbe.'],[8,'Ganze','Ganze']];
@@ -1782,7 +1902,7 @@ document.addEventListener('click',e=>{
 },true);
 
 /* nur zum Testen */
-window.__ed={get E(){return E},get OWN(){return OWN},get M(){return M},toRaw,songs};
+window.__ed={get E(){return E},get OWN(){return OWN},get M(){return M},toRaw,songs,fingering,N};
 
 /* ---------- Zuhören: Tonerkennung, nur am Gerät ---------- */
 /* Datenschutz: Es wird nichts aufgenommen, gespeichert oder verschickt. Ausgewertet wird immer nur

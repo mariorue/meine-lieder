@@ -188,7 +188,7 @@ button.warn{background:#c8102e!important;color:#fff!important}
 .edsel .lab{font-weight:800;font-size:15px}
 .edsel input[type=text]{width:150px;min-height:44px}
 .edsep{width:1px;align-self:stretch;background:#e7dfd4;margin:0 2px}
-.edpiano{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));grid-template-rows:40px 52px;gap:4px 2px}
+.edpiano{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));grid-template-rows:40px 52px;gap:4px 2px}
 .edpiano button{min-height:0;padding:0;border-radius:10px;font:700 15px Fredoka,sans-serif;border:1.5px solid rgba(0,0,0,.22);box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .edpiano button:active{transform:translateY(2px);box-shadow:none}
 .edpiano .bk{border:2.5px solid #1d1a18}
@@ -250,9 +250,10 @@ button.warn{background:#c8102e!important;color:#fff!important}
       <ol>
         <li>Oben die <b>Vorzeichen</b> einstellen, die im Buch am Anfang jeder Zeile stehen (♯ oder ♭). Dann passen die Tasten automatisch – bei einem ♯ wird aus f zum Beispiel fis↑.</li>
         <li>Unten die <b>Länge</b> wählen (Viertel, Achtel …), dann die <b>Taste</b> tippen, deren Notenbild genauso aussieht wie die Note im Buch: gleiche Linie oder gleicher Zwischenraum. Jeder Ton kommt hinter den markierten Ton.</li>
+        <li>Hängt eine Note <b>unter</b> der Hilfslinie des tiefen c, ist es das <b>tiefe h</b> (ganz links). Auf der Blockflöte gibt es diesen Ton nicht – im Blockflöten-Modus zeigt die App dafür automatisch das H eine Oktave höher.</li>
         <li>Steht im Buch direkt vor einer Note ein <b>♯</b> oder <b>♭</b>: obere Tastenreihe. Steht ein <b>♮</b> davor: erst rechts oben <b>♮</b> tippen, dann die Taste. Mit <b>🎼</b> schaltest du die Notenbilder auf den Tasten aus und ein.</li>
         <li><b>Taktstriche</b> setzt die Seite von selbst – wähle nur oben den richtigen Takt und Auftakt.</li>
-        <li>Am Ende einer Notenzeile im Buch: <b>↵ Neue Zeile</b>.</li>
+        <li>Am Ende einer Notenzeile im Buch: <b>↵ Neue Zeile</b>. Wiederholung mit „1.“ und „2.“ Schluss: Zeilen mit <b>⧉ Zeile kopieren</b> verdoppeln und in der Kopie nur den Schluss ändern.</li>
         <li>Den <b>Liedtext</b> trägst du am schnellsten mit <b>✎ Text</b> bei jeder Zeile ein, oder Silbe für Silbe im Feld „Silbe“ (Enter springt zum nächsten Ton).</li>
         <li><b>Akkorde</b> für die Gitarre: Ton antippen und unten <b>Akkord</b> wählen – genau bei dem Ton, über dem er im Buch steht.</li>
         <li>Falscher Ton? Antippen und <b>✎ Ändern</b> einschalten, dann Taste oder Länge tippen. <b>↶</b> macht den letzten Schritt rückgängig.</li>
@@ -1379,7 +1380,8 @@ function toRaw(m){
   const out=[],warn=[],bars=[];
   m.lines.forEach((l,li)=>{
     if(!l.notes.length){out.push(null);bars.push(0);return}
-    const mid=t>1e-6&&Math.abs(t-(next-bar))>1e-6;
+    // mitten im Takt – außer die Zeile beginnt genau wie das Lied mit dem Auftakt (Wiederholung nach 1. Schluss)
+    const mid=t>1e-6&&Math.abs(t-(next-bar))>1e-6&&!(m.pickup&&Math.abs((next-t)-m.pickup)<1e-6);
     const tk=[];let nb=1;
     l.notes.forEach((n,ni)=>{
       tk.push(n.k==='_'?'_:'+n.d:n.k+':'+n.d+':'+(n.tie?'~':cleanSyl(n.syl))+(n.ch?':'+n.ch:''));
@@ -1484,6 +1486,7 @@ function edRenderLines(){
     const act=li===E.l,ws=r.warn.filter(w=>w.li===li);
     h+='<div class="edline'+(act?' act':'')+'" data-eli="'+li+'"><div class="edlh"><b>Zeile '+(li+1)+'</b><span class="cnt">'+(l.notes.length?l.notes.filter(n=>n.k!=='_').length+' Töne · '+r.bars[li]+(r.bars[li]===1?' Takt':' Takte'):'noch leer')+'</span>'
       +(l.notes.some(n=>n.k!=='_')?'<button data-ea="text" data-li="'+li+'">✎ Text</button>':'')
+      +(l.notes.length?'<button data-ea="copy" data-li="'+li+'" title="Kopie dieser Zeile direkt darunter einfügen – praktisch für Wiederholungen">⧉ Zeile kopieren</button>':'')
       +(m.lines.length>1?'<button data-ea="dell" data-li="'+li+'">🗑 Zeile</button>':'')+'</div>';
     if(r.lines[li]){
       const p=prep({...full,lines:[r.lines[li]],chords:null});p.capo=full.capo;
@@ -1540,7 +1543,7 @@ let edPics=true;try{edPics=localStorage.getItem('bf-ed-pics')!=='0'}catch(e){}
 function sigKey(w){if(E.nat)return w;const a=(SIGS[String(E.m.sig||0)]||{})[w[0]];return (a&&SALT[w]&&SALT[w][a])||w}
 function miniStaff(k,showAcc){
   const d=N[k],s=d.s,y=v=>50-v*4,x=33;
-  let o='<svg class="ms" viewBox="0 0 60 62" aria-hidden="true">';
+  let o='<svg class="ms" viewBox="0 0 60 68" aria-hidden="true">';
   [0,2,4,6,8].forEach(v=>{o+='<line x1="3" x2="57" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#3a3530" stroke-width="1.3"/>'});
   if(s<=-2)o+='<line x1="23" x2="43" y1="'+y(-2)+'" y2="'+y(-2)+'" stroke="#3a3530" stroke-width="1.6"/>';
   if(s>=10)o+='<line x1="23" x2="43" y1="'+y(10)+'" y2="'+y(10)+'" stroke="#3a3530" stroke-width="1.6"/>';
@@ -1550,14 +1553,14 @@ function miniStaff(k,showAcc){
 }
 function edPiano(){
   const piano=document.getElementById('edpiano');
-  const WH=['c1','d1','e1','f1','g1','a1','h1','c2','d2','e2','f2','g2','a2','h2'],BK={0:'cis1',1:'es1',3:'fis1',4:'gis1',5:'b1',7:'cis2',8:'es2',10:'fis2'};
+  const WH=['h0','c1','d1','e1','f1','g1','a1','h1','c2','d2','e2','f2','g2','a2','h2'],BK={1:'cis1',2:'es1',4:'fis1',5:'gis1',6:'b1',8:'cis2',9:'es2',11:'fis2'};
   const btn=(k,st,cls,acc)=>{const d=N[k];const lab=d.n+(d.up?'↑':'');
     return '<button data-ek="'+k+'" class="'+(cls||'')+'" style="'+st+';background:'+d.c+';color:'+d.tc+'" aria-label="'+esc(d.full)+'">'+(edPics?'<span>'+lab+'</span>'+miniStaff(k,acc):lab)+'</button>'};
   piano.classList.toggle('pics',edPics);
   piano.innerHTML=Object.keys(BK).map(i=>btn(BK[i],'grid-column:'+(2*i+2)+' / span 2;grid-row:1','bk',true)).join('')
     +WH.map((w,i)=>{const k=sigKey(w);return btn(k,'grid-column:'+(2*i+1)+' / span 2;grid-row:2',k!==w?'sg':'',false)}).join('');
-  piano.insertAdjacentHTML('beforeend',(E.m.sig?'<button id="ednat" class="tool" style="grid-column:24 / span 2;grid-row:1" aria-pressed="'+!!E.nat+'" aria-label="Nächster Ton ohne Vorzeichen" title="Nächster Ton ohne Vorzeichen (♮ im Buch)">♮<small>einmal</small></button>':'')
-    +'<button id="edpics" class="tool" style="grid-column:26 / span 3;grid-row:1" aria-pressed="'+edPics+'" aria-label="Notenbilder auf den Tasten" title="Notenbilder auf den Tasten an oder aus">🎼<small>Noten '+(edPics?'an':'aus')+'</small></button>');
+  piano.insertAdjacentHTML('beforeend',(E.m.sig?'<button id="ednat" class="tool" style="grid-column:26 / span 2;grid-row:1" aria-pressed="'+!!E.nat+'" aria-label="Nächster Ton ohne Vorzeichen" title="Nächster Ton ohne Vorzeichen (♮ im Buch)">♮<small>einmal</small></button>':'')
+    +'<button id="edpics" class="tool" style="grid-column:28 / span 3;grid-row:1" aria-pressed="'+edPics+'" aria-label="Notenbilder auf den Tasten" title="Notenbilder auf den Tasten an oder aus">🎼<small>Noten '+(edPics?'an':'aus')+'</small></button>');
 }
 function edKey(k){
   const L=edLine().notes,n=edNote();
@@ -1698,6 +1701,8 @@ document.getElementById('edlines').addEventListener('click',e=>{
   const a=e.target.closest('[data-ea]');
   if(a){const li=+a.dataset.li;
     if(a.dataset.ea==='text'){edTextDlg(li);return}
+    if(a.dataset.ea==='copy'){snap();E.m.lines.splice(li+1,0,clone(E.m.lines[li]));E.l=li+1;E.sel=E.m.lines[li+1].notes.length-1;
+      E.msg={cls:'ok',html:'⧉ Zeile '+(li+1)+' wurde kopiert – die Kopie ist jetzt Zeile '+(li+2)+'. Ändere dort nur, was anders ist (z. B. den Schluss oder den Text der 2. Strophe).'};edChanged();edRender(true);return}
     if(a.dataset.ea==='here'){E.l=li;E.sel=E.m.lines[li].notes.length-1;edRender();return}
     if(a.dataset.ea==='dell'){const del=()=>{snap();E.m.lines.splice(li,1);if(!E.m.lines.length)E.m.lines.push({text:'',notes:[]});E.l=Math.min(E.l>li?E.l-1:E.l,E.m.lines.length-1);E.sel=E.m.lines[E.l].notes.length-1;edChanged();edRender()};
       if(E.m.lines[li].notes.length)twoTap(a,'Wirklich löschen?',del);else del();return}

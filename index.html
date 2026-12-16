@@ -218,6 +218,13 @@ button.warn{background:#c8102e!important;color:#fff!important}
 .dlg .cnt{font-weight:800}
 .dlg .cnt.bad{color:#a10d26}.dlg .cnt.ok{color:#1f6b4a}
 .dlg .pri{background:#1d1a18;color:#fff}
+.dlg .cpl{display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow:auto}
+.dlg .cpi{display:flex;align-items:center;gap:10px;border:1.5px solid #e7dfd4;border-radius:12px;padding:8px 12px;cursor:pointer;min-height:48px}
+.dlg .cpi input{width:24px;height:24px;flex:none;accent-color:#1d1a18}
+.dlg .cpi b{flex:none}
+.dlg .cpi span{font-size:14px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dlg .cpi:has(input:checked){border-color:#1d1a18;background:#f7f6ff}
+.dlg button:disabled{opacity:.45}
 </style>
 <section id="eigen" hidden>
   <div class="bar">
@@ -253,7 +260,7 @@ button.warn{background:#c8102e!important;color:#fff!important}
         <li>Hängt eine Note <b>unter</b> der Hilfslinie des tiefen c, ist es das <b>tiefe h</b> (ganz links). Auf der Blockflöte gibt es diesen Ton nicht – im Blockflöten-Modus zeigt die App dafür automatisch das H eine Oktave höher.</li>
         <li>Steht im Buch direkt vor einer Note ein <b>♯</b> oder <b>♭</b>: obere Tastenreihe. Steht ein <b>♮</b> davor: erst rechts oben <b>♮</b> tippen, dann die Taste. Mit <b>🎼</b> schaltest du die Notenbilder auf den Tasten aus und ein.</li>
         <li><b>Taktstriche</b> setzt die Seite von selbst – wähle nur oben den richtigen Takt und Auftakt.</li>
-        <li>Am Ende einer Notenzeile im Buch: <b>↵ Neue Zeile</b>. Wiederholung mit „1.“ und „2.“ Schluss: Zeilen mit <b>⧉ Zeile kopieren</b> verdoppeln und in der Kopie nur den Schluss ändern.</li>
+        <li>Am Ende einer Notenzeile im Buch: <b>↵ Neue Zeile</b>. Wiederholung mit „1.“ und „2.“ Schluss: bei einer Zeile <b>⧉ Kopieren</b> tippen, alle zu wiederholenden Zeilen anhaken und <b>„Ans Ende anhängen“</b>. In der Kopie nur den Schluss ändern. Mit <b>▲ ▼</b> verschiebst du Zeilen.</li>
         <li>Den <b>Liedtext</b> trägst du am schnellsten mit <b>✎ Text</b> bei jeder Zeile ein, oder Silbe für Silbe im Feld „Silbe“ (Enter springt zum nächsten Ton).</li>
         <li><b>Akkorde</b> für die Gitarre: Ton antippen und unten <b>Akkord</b> wählen – genau bei dem Ton, über dem er im Buch steht.</li>
         <li>Falscher Ton? Antippen und <b>✎ Ändern</b> einschalten, dann Taste oder Länge tippen. <b>↶</b> macht den letzten Schritt rückgängig.</li>
@@ -1606,7 +1613,9 @@ function edRenderLines(){
     const act=li===E.l,ws=r.warn.filter(w=>w.li===li);
     h+='<div class="edline'+(act?' act':'')+'" data-eli="'+li+'"><div class="edlh"><b>Zeile '+(li+1)+'</b><span class="cnt">'+(l.notes.length?l.notes.filter(n=>n.k!=='_').length+' Töne · '+r.bars[li]+(r.bars[li]===1?' Takt':' Takte'):'noch leer')+'</span>'
       +(l.notes.some(n=>n.k!=='_')?'<button data-ea="text" data-li="'+li+'">✎ Text</button>':'')
-      +(l.notes.length?'<button data-ea="copy" data-li="'+li+'" title="Kopie dieser Zeile direkt darunter einfügen – praktisch für Wiederholungen">⧉ Zeile kopieren</button>':'')
+      +(l.notes.length?'<button data-ea="copy" data-li="'+li+'" title="Zeilen kopieren – praktisch für Wiederholungen">⧉ Kopieren</button>':'')
+      +(li>0?'<button data-ea="up" data-li="'+li+'" aria-label="Zeile '+(li+1)+' nach oben" title="Nach oben">▲</button>':'')
+      +(li<m.lines.length-1?'<button data-ea="down" data-li="'+li+'" aria-label="Zeile '+(li+1)+' nach unten" title="Nach unten">▼</button>':'')
       +(m.lines.length>1?'<button data-ea="dell" data-li="'+li+'">🗑 Zeile</button>':'')+'</div>';
     if(r.lines[li]){
       const p=prep({...full,lines:[r.lines[li]],chords:null});p.capo=full.capo;
@@ -1732,6 +1741,31 @@ function edTextDlg(li){
     L.text=tx.value.trim().slice(0,800);closeDlg();edChanged();edRender();
   };
 }
+function lineLabel(l){
+  const syl=l.notes.filter(n=>n.k!=='_').map(n=>n.tie?'':n.syl.replace(/\u00a0/g,' ')).filter(Boolean).join(' ');
+  const t=syl||l.notes.filter(n=>n.k!=='_').map(n=>N[n.k].n+(N[n.k].up?'↑':'')).join(' ');
+  return t.length>42?t.slice(0,40)+' …':t;
+}
+function edCopyDlg(li0){
+  const ls=E.m.lines,sel=new Set([li0]);
+  const draw=()=>{
+    const last=Math.max(...sel);
+    openDlg('<h3>⧉ Zeilen kopieren</h3><p>Hake alle Zeilen an, die wiederholt werden sollen (z. B. Zeile 1 und 2 bei einer Wiederholung mit 1. und 2. Schluss).</p>'
+      +'<div class="cpl">'+ls.map((l,i)=>l.notes.length?'<label class="cpi"><input type="checkbox" data-cp="'+i+'"'+(sel.has(i)?' checked':'')+'><b>Zeile '+(i+1)+'</b><span>'+esc(lineLabel(l))+'</span></label>':'').join('')+'</div>'
+      +'<p class="cnt '+(sel.size?'ok':'bad')+'">'+(sel.size?sel.size+(sel.size===1?' Zeile':' Zeilen')+' ausgewählt':'Bitte mindestens eine Zeile anhaken.')+'</p>'
+      +'<div class="row"><button class="pri" id="cpend"'+(sel.size?'':' disabled')+'>Ans Ende anhängen</button><button id="cpafter"'+(sel.size?'':' disabled')+'>Direkt nach Zeile '+(last+1)+' einfügen</button><button id="cpx">Abbrechen</button></div>');
+    dlg.querySelectorAll('[data-cp]').forEach(c=>c.onchange=()=>{const i=+c.dataset.cp;c.checked?sel.add(i):sel.delete(i);draw()});
+    const go=at=>{if(!sel.size)return;snap();const idx=[...sel].sort((a,b)=>a-b),copies=idx.map(i=>clone(ls[i]));
+      const pos=at==='end'?ls.length:Math.max(...idx)+1;ls.splice(pos,0,...copies);
+      E.l=pos+copies.length-1;E.sel=ls[E.l].notes.length-1;   // Ende der Kopie markieren – dort kommt meist der 2. Schluss
+      E.msg={cls:'ok',html:'⧉ '+(idx.length===1?'Zeile '+(idx[0]+1)+' wurde':'Zeilen '+idx.map(i=>i+1).join(', ')+' wurden')+' kopiert – jetzt Zeile '+(pos+1)+(copies.length>1?' bis '+(pos+copies.length):'')+'. Ändere dort nur, was anders ist (z. B. den 2. Schluss oder den Text der 2. Strophe). Mit ▲ ▼ kannst du Zeilen verschieben.'};
+      closeDlg();edChanged();edRender(true)};
+    document.getElementById('cpend').onclick=()=>go('end');
+    document.getElementById('cpafter').onclick=()=>go('after');
+    document.getElementById('cpx').onclick=closeDlg;
+  };
+  draw();
+}
 function edChordDlg(){
   const n=edNote();if(!n||n.k==='_')return;
   const ROOTS=['C','Cis','D','Es','E','F','Fis','G','As','A','B','H'];
@@ -1821,8 +1855,10 @@ document.getElementById('edlines').addEventListener('click',e=>{
   const a=e.target.closest('[data-ea]');
   if(a){const li=+a.dataset.li;
     if(a.dataset.ea==='text'){edTextDlg(li);return}
-    if(a.dataset.ea==='copy'){snap();E.m.lines.splice(li+1,0,clone(E.m.lines[li]));E.l=li+1;E.sel=E.m.lines[li+1].notes.length-1;
-      E.msg={cls:'ok',html:'⧉ Zeile '+(li+1)+' wurde kopiert – die Kopie ist jetzt Zeile '+(li+2)+'. Ändere dort nur, was anders ist (z. B. den Schluss oder den Text der 2. Strophe).'};edChanged();edRender(true);return}
+    if(a.dataset.ea==='copy'){edCopyDlg(li);return}
+    if(a.dataset.ea==='up'||a.dataset.ea==='down'){const to=a.dataset.ea==='up'?li-1:li+1;if(to<0||to>=E.m.lines.length)return;snap();
+      const ls=E.m.lines,t=ls[li];ls[li]=ls[to];ls[to]=t;E.l=to;E.sel=ls[to].notes.length-1;E.msg=null;edChanged();edRender(true);
+      const nb=document.querySelector('#edlines [data-eli="'+to+'"] [data-ea="'+a.dataset.ea+'"]');if(nb)try{nb.focus({preventScroll:true})}catch(x){}return}
     if(a.dataset.ea==='here'){E.l=li;E.sel=E.m.lines[li].notes.length-1;edRender();return}
     if(a.dataset.ea==='dell'){const del=()=>{snap();E.m.lines.splice(li,1);if(!E.m.lines.length)E.m.lines.push({text:'',notes:[]});E.l=Math.min(E.l>li?E.l-1:E.l,E.m.lines.length-1);E.sel=E.m.lines[E.l].notes.length-1;edChanged();edRender()};
       if(E.m.lines[li].notes.length)twoTap(a,'Wirklich löschen?',del);else del();return}

@@ -225,6 +225,22 @@ button.warn{background:#c8102e!important;color:#fff!important}
 .dlg .cpi span{font-size:14px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dlg .cpi:has(input:checked){border-color:#1d1a18;background:#f7f6ff}
 .dlg button:disabled{opacity:.45}
+.edmic{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#fff1f2;border:2px solid #c8102e;border-radius:14px;padding:6px 10px}
+.edmic .emdot{width:14px;height:14px;border-radius:50%;background:#c8102e;flex:none;animation:empulse 1.2s ease-in-out infinite}
+@keyframes empulse{50%{opacity:.35;transform:scale(.8)}}
+@media (prefers-reduced-motion:reduce){.edmic .emdot{animation:none}}
+.edmic .emst{font-weight:800;font-size:15px;flex:1 1 220px;min-width:0}
+.edmic .emst .chip{display:inline-flex;vertical-align:middle;min-width:34px;height:30px;padding:0 8px;border-radius:15px;align-items:center;justify-content:center;font:700 15px Fredoka,sans-serif;border:1.5px solid rgba(0,0,0,.25);margin:0 2px}
+.edmic .emlv{width:90px;height:10px;border-radius:5px;background:#f3d4d9;overflow:hidden;flex:none}
+.edmic .emlv i{display:block;height:100%;width:0;background:#c8102e;transition:width .08s linear}
+.edmic .eminst{display:flex;flex-wrap:wrap;gap:4px}
+.edmic button{min-height:40px;padding:4px 10px;font-size:14px}
+.edmic .eminst button[aria-pressed=true]{background:#1d1a18;color:#fff}
+.edmic.hit{background:#dff1e7;border-color:#1f9d55}.edmic.hit .emdot{background:#1f9d55}
+#edmic[aria-pressed=true]{background:#c8102e;color:#fff}
+.ownby{display:inline-block;align-self:flex-start;font-size:13px;font-weight:800;background:#fff6db;border-radius:10px;padding:1px 8px;margin:2px 0 0}
+.ownlink{min-height:36px!important;padding:4px 10px!important;font-size:14px!important;margin:4px 4px 0 0}
+@media (max-width:600px){.edmic .emlv{display:none}.edmic .eminst button{padding:4px 7px;font-size:13px}}
 </style>
 <section id="eigen" hidden>
   <div class="bar">
@@ -249,6 +265,8 @@ button.warn{background:#c8102e!important;color:#fff!important}
         <label>Tempo<select id="edBpm"><option value="140">sehr ruhig</option><option value="160">ruhig</option><option value="190">mittel</option><option value="220">flott</option><option value="260">schnell</option></select></label>
         <label>Vorzeichen am Zeilenanfang<select id="edSig"><option value="0">keine</option><option value="1">1 ♯ (fis) – z. B. G-Dur</option><option value="2">2 ♯ (fis, cis) – z. B. D-Dur</option><option value="3">3 ♯ (fis, cis, gis) – A-Dur</option><option value="4">4 ♯ (fis, cis, gis, dis) – E-Dur</option><option value="-1">1 ♭ (b) – z. B. F-Dur</option><option value="-2">2 ♭ (b, es) – B-Dur, g-Moll</option><option value="-3">3 ♭ (b, es, as) – Es-Dur</option></select></label>
         <label>Tonart (freiwillig)<input type="text" id="edKey" maxlength="20" placeholder="z. B. G-Dur" autocomplete="off"></label>
+        <label>Eingetragen von (freiwillig)<input type="text" id="edBy" maxlength="30" placeholder="z. B. Mario" autocomplete="off"></label>
+        <label>Kategorie in der Liste<select id="edCat"><option value="m">⭐ Meine eigenen Lieder</option><option value="w">🎄 Weihnachten &amp; Winter</option><option value="k">🐣 Kinderlieder</option><option value="c">🎬 Coole Klassiker</option></select></label>
         <label class="wide">Woher? (freiwillig)<input type="text" id="edSrc" maxlength="80" placeholder="z. B. Liederbuch, Seite 12" autocomplete="off"></label>
       </div>
     </details>
@@ -261,6 +279,7 @@ button.warn{background:#c8102e!important;color:#fff!important}
         <li>Steht im Buch direkt vor einer Note ein <b>♯</b> oder <b>♭</b>: obere Tastenreihe. Steht ein <b>♮</b> davor: erst rechts oben <b>♮</b> tippen, dann die Taste. Mit <b>🎼</b> schaltest du die Notenbilder auf den Tasten aus und ein.</li>
         <li><b>Taktstriche</b> setzt die Seite von selbst – wähle nur oben den richtigen Takt und Auftakt.</li>
         <li>Am Ende einer Notenzeile im Buch: <b>↵ Neue Zeile</b>. Wiederholung mit „1.“ und „2.“ Schluss: bei einer Zeile <b>⧉ Kopieren</b> tippen, alle zu wiederholenden Zeilen anhaken und <b>„Ans Ende anhängen“</b>. In der Kopie nur den Schluss ändern. Mit <b>▲ ▼</b> verschiebst du Zeilen.</li>
+        <li><b>🎤 Einspielen:</b> Statt zu tippen kannst du die Töne auch vorspielen – auf Blockflöte, Keyboard, Gitarre oder gesungen. Langsam und Ton für Ton spielen. Die App schreibt jeden Ton mit der unten gewählten <b>Länge</b> hin; die richtigen Längen trägst du danach nach (Ton antippen, <b>✎ Ändern</b>, Länge tippen). Ist <b>✎ Ändern</b> schon an, ersetzt jeder gespielte Ton den markierten und springt zum nächsten – so kannst du einen fertigen Rhythmus mit Tönen „füllen“.</li>
         <li>Den <b>Liedtext</b> trägst du am schnellsten mit <b>✎ Text</b> bei jeder Zeile ein, oder Silbe für Silbe im Feld „Silbe“ (Enter springt zum nächsten Ton).</li>
         <li><b>Akkorde</b> für die Gitarre: Ton antippen und unten <b>Akkord</b> wählen – genau bei dem Ton, über dem er im Buch steht.</li>
         <li>Falscher Ton? Antippen und <b>✎ Ändern</b> einschalten, dann Taste oder Länge tippen. <b>↶</b> macht den letzten Schritt rückgängig.</li>
@@ -280,7 +299,16 @@ button.warn{background:#c8102e!important;color:#fff!important}
         <button id="ednl">↵ Neue Zeile</button>
         <button id="edundo" aria-label="Rückgängig">↶</button>
         <button id="eddel" aria-label="Markierten Ton löschen">⌫</button>
+        <span class="edsep"></span>
+        <button id="edmic" aria-pressed="false" title="Töne vorspielen – die App schreibt sie mit">🎤 Einspielen</button>
 
+      </div>
+      <div class="edmic" id="edmicbar" hidden aria-live="polite">
+        <span class="emdot" aria-hidden="true"></span>
+        <span class="emst" id="emst">Mikrofon wird eingeschaltet …</span>
+        <span class="emlv" aria-hidden="true"><i id="emlvl"></i></span>
+        <span class="eminst" id="eminst" role="group" aria-label="Was spielst du?"></span>
+        <button id="emoff">■ Mikrofon aus</button>
       </div>
       <div class="edpiano" id="edpiano" role="group" aria-label="Töne"></div>
     </div>
@@ -1032,7 +1060,7 @@ function renderList(){
   const cats=[['w','🎄 Weihnachten & Winter'],['k','🐣 Kinderlieder'],['c','🎬 Coole Klassiker']];
   const card=s=>{
       const i=songs.indexOf(s),l=LVL(s);
-      return '<button class="card" data-go="'+s.id+'" style="--lc:'+['','#1f9d55','#d97700','#c8102e'][l]+'"><b>'+(i+1)+'. '+esc(s.title)+'</b><small>'+(s.key?esc(s.key)+' · ':'')+s.time+(G&&capoOf(s)?' · Kapo '+capoOf(s)+'. Bund':'')+(mode==='kb'?'':' · <span class="lv">'+dots(l)+'</span> '+LV[l])+'</small><span class="chips">'+(G?s.chordList.map(ch=>'<span class="chip" style="background:#1d1a18;color:#fff">'+esc(gName(s,ch))+'</span>').join(''):s.used.map(k=>keyFor(k)).filter((k,j,a)=>a.indexOf(k)===j).map(k=>chip(k)).join(''))+'</span></button>'};
+      return '<button class="card" data-go="'+s.id+'" style="--lc:'+['','#1f9d55','#d97700','#c8102e'][l]+'"><b>'+(i+1)+'. '+esc(s.title)+'</b>'+(s.own?'<span class="ownby">⭐ '+(s.by?'eingetragen von '+esc(s.by):'eigenes Lied')+'</span>':'')+'<small>'+(s.key?esc(s.key)+' · ':'')+s.time+(G&&capoOf(s)?' · Kapo '+capoOf(s)+'. Bund':'')+(mode==='kb'?'':' · <span class="lv">'+dots(l)+'</span> '+LV[l])+'</small><span class="chips">'+(G?s.chordList.map(ch=>'<span class="chip" style="background:#1d1a18;color:#fff">'+esc(gName(s,ch))+'</span>').join(''):s.used.map(k=>keyFor(k)).filter((k,j,a)=>a.indexOf(k)===j).map(k=>chip(k)).join(''))+'</span></button>'};
   document.getElementById('groups').innerHTML=cats.map(([c,name])=>{
     const ss=songs.filter(s=>(s.cat||'w')===c);if(!ss.length)return '';
     return '<h2>'+name+'</h2><div class="cards">'+ss.map(card).join('')+'</div>';
@@ -1478,6 +1506,8 @@ const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
 const newId=()=>'eigen-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const cleanSyl=t=>String(t==null?'':t).replace(/[:|~]/g,'').replace(/\s+/g,' ').trim().replace(/ /g,' ').slice(0,24);
 const clone=o=>JSON.parse(JSON.stringify(o));
+const OCATS=[['m','⭐ Meine eigenen Lieder'],['w','🎄 Weihnachten & Winter'],['k','🐣 Kinderlieder'],['c','🎬 Coole Klassiker']];
+const cleanBy=t=>String(t==null?'':t).replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,30);
 const hasTone=m=>m.lines.some(l=>l.notes.some(n=>n.k!=='_'));
 
 function sanit(m){
@@ -1498,7 +1528,8 @@ function sanit(m){
   if(!lines.length)lines.push({text:'',notes:[]});
   return {id:(typeof m.id==='string'&&/^eigen-[a-z0-9]{1,30}$/.test(m.id))?m.id:newId(),
     sig:[-3,-2,-1,0,1,2,3,4].includes(+m.sig)?+m.sig:0,
-    title:String(m.title||'').replace(/\s+/g,' ').trim().slice(0,80),key:String(m.key||'').trim().slice(0,20),src:String(m.src||'').trim().slice(0,80),time,pickup,bpm,lines};
+    title:String(m.title||'').replace(/\s+/g,' ').trim().slice(0,80),key:String(m.key||'').trim().slice(0,20),src:String(m.src||'').trim().slice(0,80),
+    by:cleanBy(m.by),cat:OCATS.some(c=>c[0]===m.cat)?m.cat:'m',time,pickup,bpm,lines};
 }
 
 /* Modell -> Liedzeilen mit automatischen Taktstrichen */
@@ -1528,8 +1559,8 @@ function ownSong(m){
   const E1=['g1','a1','h1','c2','d2'],E2=E1.concat(['c1','d1','e1','f1','fis1','b1','e2']);
   const ks=[...keys],level=ks.every(k=>E1.includes(k))?1:ks.every(k=>E2.includes(k))?2:3;
   const anySyl=m.lines.some(l=>l.notes.some(n=>n.k!=='_'&&(n.syl||n.tie)));
-  return {id:m.id,cat:'m',own:1,title:m.title||'Ohne Titel',key:m.key,time:m.time,bar:BARL[m.time],pickup:m.pickup,bpm:m.bpm,level,instr:anySyl?0:1,
-    credit:'Selbst eingetragen'+(m.src?' · '+m.src:''),
+  return {id:m.id,cat:m.cat||'m',by:m.by||'',own:1,title:m.title||'Ohne Titel',key:m.key,time:m.time,bar:BARL[m.time],pickup:m.pickup,bpm:m.bpm,level,instr:anySyl?0:1,
+    credit:(m.by?'Eingetragen von '+m.by:'Selbst eingetragen')+(m.src?' · '+m.src:''),
     hint:'Mein eigenes Lied – gespeichert nur auf diesem Gerät. Ändern kannst du es ganz unten mit „Bearbeiten“.',
     lines:r.lines.filter(Boolean)};
 }
@@ -1559,7 +1590,7 @@ addEventListener('keydown',e=>{if(!dlgw.hidden&&e.key==='Escape')closeDlg()});
 
 /* ---------- Editor ---------- */
 let E=null;
-const blank=()=>({id:newId(),title:'',key:'',src:'',sig:0,time:'4/4',pickup:0,bpm:190,lines:[{text:'',notes:[]}]});
+const blank=()=>({id:newId(),title:'',key:'',src:'',by:cleanBy(lsGet('bf-ed-by')),cat:'m',sig:0,time:'4/4',pickup:0,bpm:190,lines:[{text:'',notes:[]}]});
 function draftGet(){try{const d=JSON.parse(lsGet(DRAFTK)||'null');if(d&&d.m){const m=sanit(d.m);if(m)return {m,isNew:!!d.isNew}}}catch(e){}return null}
 function curDraft(){if(E&&E.dirty)return {m:E.m,isNew:E.isNew,mem:1};return draftGet()}
 function edStart(m,isNew,dirty,msg){
@@ -1592,6 +1623,7 @@ function edFillSet(){
   document.getElementById('edBpm').value=String(m.bpm);
   if(document.getElementById('edBpm').value!==String(m.bpm)){const o=document.createElement('option');o.value=String(m.bpm);o.textContent='eigenes Tempo';document.getElementById('edBpm').appendChild(o);document.getElementById('edBpm').value=String(m.bpm)}
   document.getElementById('edSig').value=String(m.sig||0);document.getElementById('edKey').value=m.key;document.getElementById('edSrc').value=m.src;
+  document.getElementById('edBy').value=m.by||'';document.getElementById('edCat').value=m.cat||'m';
   edPickOptions();
   document.getElementById('edsetbox').open=!m.title||!hasTone(m);
   document.getElementById('edhelpbox').open=!hasTone(m)&&!OWN.length;
@@ -1691,7 +1723,7 @@ function edPiano(){
   piano.insertAdjacentHTML('beforeend',(E.m.sig?'<button id="ednat" class="tool" style="grid-column:26 / span 2;grid-row:1" aria-pressed="'+!!E.nat+'" aria-label="Nächster Ton ohne Vorzeichen" title="Nächster Ton ohne Vorzeichen (♮ im Buch)">♮<small>einmal</small></button>':'')
     +'<button id="edpics" class="tool" style="grid-column:28 / span 3;grid-row:1" aria-pressed="'+edPics+'" aria-label="Notenbilder auf den Tasten" title="Notenbilder auf den Tasten an oder aus">🎼<small>Noten '+(edPics?'an':'aus')+'</small></button>');
 }
-function edKey(k){
+function edKey(k,silent){
   const L=edLine().notes,n=edNote();
   snap();
   if(E.rep&&n){
@@ -1701,7 +1733,7 @@ function edKey(k){
   }else{
     L.splice(E.sel+1,0,k==='_'?{k:'_',d:E.len}:{k,d:E.len,syl:'',tie:0,ch:''});E.sel++;
   }
-  if(k!=='_')tone(keyFor(k),0,Math.max(.25,Math.min(.9,(E.rep&&n?n.d:E.len)*60/E.m.bpm)),mode==='guitar'?.6:1);
+  if(k!=='_'&&!silent){const dur=Math.max(.25,Math.min(.9,(E.rep&&n?n.d:E.len)*60/E.m.bpm));tone(keyFor(k),0,dur,mode==='guitar'?.6:1);if(typeof emMute==='function')emMute(dur)}
   if(E.msg&&E.msg.cls!=='bad')E.msg=null;
   if(E.nat){E.nat=false;edPiano()}
   edChanged();edRender(true);
@@ -1802,6 +1834,7 @@ function edSave(){
 }
 function edPlay(){
   stop();if(!ctx()||!E)return;
+  if(typeof EM!=='undefined'&&EM.on)emStop('🎤 Mikrofon aus, damit das Anhören nicht mitgeschrieben wird.');
   const full=prep(ownSong(E.m));capoCalc(full);const beat=60/E.m.bpm;let t=.15;
   full.lines.forEach(l=>l.forEach(it=>{if(it.bar)return;const dur=it.d*beat;
     if(!it.rest){tone(keyFor(it.k),t,dur,mode==='guitar'?.6:1);if(mode==='guitar'&&it.ch)strum(gName(full,it.ch),capoOf(full),t,.9)}
@@ -1816,6 +1849,9 @@ document.getElementById('edsave').onclick=edSave;
 document.getElementById('edT').oninput=e=>{E.m.title=e.target.value.slice(0,80);edTitle();edChanged()};
 document.getElementById('edKey').oninput=e=>{E.m.key=e.target.value.slice(0,20);edChanged()};
 document.getElementById('edSrc').oninput=e=>{E.m.src=e.target.value.slice(0,80);edChanged()};
+document.getElementById('edBy').oninput=e=>{E.m.by=e.target.value.slice(0,30);edChanged()};
+document.getElementById('edBy').onchange=e=>{const v=cleanBy(e.target.value);E.m.by=v;if(v)lsSet('bf-ed-by',v);edChanged()};
+document.getElementById('edCat').onchange=e=>{E.m.cat=OCATS.some(c=>c[0]===e.target.value)?e.target.value:'m';edChanged()};
 document.getElementById('edTime').onchange=e=>{snap();E.m.time=e.target.value;if(E.m.pickup>=BARL[E.m.time])E.m.pickup=0;edPickOptions();edChanged();edRender()};
 document.getElementById('edPick').onchange=e=>{snap();E.m.pickup=+e.target.value;edChanged();edRender()};
 document.getElementById('edSig').onchange=e=>{E.m.sig=+e.target.value;E.nat=false;edChanged();edPiano()};
@@ -1906,12 +1942,13 @@ function openBackup(){
 
 /* Liste und Liedansicht: eigene Lieder */
 function ownListHtml(card){
-  const own=songs.filter(s=>s.own);
+  const own=songs.filter(s=>s.own&&s.cat==='m'),else_=songs.filter(s=>s.own&&s.cat!=='m');
   let h='<div class="ownh" id="ownsec"><h2>⭐ Meine eigenen Lieder</h2></div>';
   if(!storeOK)h+='<p class="ownnote">⚠ In diesem Browser kann die Seite nichts dauerhaft speichern (das passiert z. B., wenn die Datei direkt aus WhatsApp geöffnet wird). Öffne die Datei aus dem Download-Ordner – oder mach nach dem Eintragen gleich eine Sicherung.</p>';
   const d=curDraft();
   if(d)h+='<div class="ownnote">✏️ Du hast ein Lied angefangen: <b>'+esc(d.m.title||'noch ohne Titel')+'</b> – noch nicht gespeichert.<br><button data-oact="resume">Weiter bearbeiten</button><button data-oact="drop">Entwurf verwerfen</button></div>';
   h+='<div class="cards">'+own.map(card).join('')+'<button class="card addcard" data-oact="new"><b>＋ Neues Lied eintragen</b><small>Aus deinem eigenen Liederbuch abtippen – mit Farben, Griffen und Mitspielen. Es bleibt nur auf diesem Gerät.</small></button></div>';
+  if(else_.length)h+='<p class="ownnote">⭐ '+(else_.length===1?'Ein weiteres eigenes Lied steht':else_.length+' weitere eigene Lieder stehen')+' oben in '+(else_.length===1?'seiner':'ihren')+' Kategorie'+(else_.length===1?'':'n')+': '+else_.map(s=>'<button data-go="'+esc(s.id)+'" class="ownlink">'+esc(s.title)+'</button>').join(' ')+'</p>';
   h+='<div class="owntools"><button data-oact="backup">💾 Sicherung speichern oder laden</button></div>';
   return h;
 }
@@ -1938,7 +1975,7 @@ document.addEventListener('click',e=>{
 },true);
 
 /* nur zum Testen */
-window.__ed={get E(){return E},get OWN(){return OWN},get M(){return M},toRaw,songs,fingering,N};
+window.__ed={get E(){return E},sanit,get OWN(){return OWN},get M(){return M},toRaw,songs,fingering,N};
 
 /* ---------- Zuhören: Tonerkennung, nur am Gerät ---------- */
 /* Datenschutz: Es wird nichts aufgenommen, gespeichert oder verschickt. Ausgewertet wird immer nur
@@ -2100,6 +2137,140 @@ document.getElementById('mlistenbox').addEventListener('click',e=>{
   if(e.target.closest('#mhear'))lHear();
 });
 window.__ed&&(window.__ed.L=L);
+
+/* ---------- Editor: Töne einspielen (Mikrofon) ---------- */
+/* Datenschutz wie beim Zuhören: alles nur hier am Gerät. Es wird nichts aufgenommen, gespeichert oder
+   verschickt – ausgewertet wird immer nur das gerade klingende Stück von ca. 40 ms. */
+const EM_INST=[['flute','🎵 Flöte',-12],['kb','🎹 Keyboard',0],['guitar','🎸 Gitarre',12],['voice','🗣 Singen',0]];
+const EM={on:false,busy:false,stream:null,src:null,an:null,buf:null,timer:0,tr:null,gate:.006,amb:[],t0:0,
+  lastSound:0,mute:0,cnt:0,hitT:0,inst:null,req:0};
+try{const v=localStorage.getItem('bf-ed-inst');if(EM_INST.some(x=>x[0]===v))EM.inst=v}catch(e){}
+const emInst=()=>EM.inst||(mode==='guitar'?'guitar':mode==='kb'?'kb':'flute');
+
+/* Klingender Ton (MIDI) -> Taste im Editor.
+   Blockflöte klingt eine Oktave höher als notiert, Gitarre eine tiefer. Danach wird in den Bereich des
+   Editors geschoben; schwarze Tasten heißen passend zu den Vorzeichen (♯-Tonart: dis/gis/ais, sonst es/as/b). */
+const EM_MIDI={};ORDER.forEach(k=>{const m=69+Math.round(12*Math.log2(N[k].f/440));(EM_MIDI[m]=EM_MIDI[m]||[]).push(k)});
+function emKeyFor(sounding,inst,sig){
+  const off=(EM_INST.find(x=>x[0]===inst)||EM_INST[0])[2];
+  const lo=inst==='flute'||inst==='voice'?60:57,hi=83;
+  let m=Math.round(sounding)+off;
+  while(m>hi)m-=12;while(m<lo)m+=12;
+  const pick=mm=>{const ks=EM_MIDI[mm];if(!ks)return null;if(ks.length===1)return ks[0];
+    const want=sig>0?/^(dis|gis|ais)/:sig<0?/^(es|as|b)/:/^(es|gis|b)/;return ks.find(k=>want.test(k))||ks[0]};
+  return pick(m)||(m-12>=lo?pick(m-12):null)||(m+12<=hi?pick(m+12):null);
+}
+function emMidiOf(f){const m=69+12*Math.log2(f/440),r=Math.round(m);return Math.abs(m-r)>.42?null:r}
+
+function emStatus(html,hit){
+  const s=document.getElementById('emst');if(s)s.innerHTML=html;
+  const bar=document.getElementById('edmicbar');if(bar)bar.classList.toggle('hit',!!hit);
+}
+function emChip(k){const d=N[k];return '<span class="chip" style="background:'+d.c+';color:'+d.tc+'">'+esc(d.n+(d.up?'↑':''))+'</span>'}
+function emInstUi(){
+  const w=document.getElementById('eminst');if(!w)return;const cur=emInst();
+  w.innerHTML=EM_INST.map(([v,l])=>'<button data-emi="'+v+'" aria-pressed="'+(v===cur)+'">'+l+'</button>').join('');
+}
+function emUi(){
+  const b=document.getElementById('edmic'),bar=document.getElementById('edmicbar');
+  if(b){b.setAttribute('aria-pressed',String(EM.on||EM.busy));b.textContent=EM.on||EM.busy?'⏹ Mikro aus':'🎤 Einspielen'}
+  if(bar)bar.hidden=!(EM.on||EM.busy);
+  if(EM.on||EM.busy)emInstUi();
+}
+function emHint(){
+  const len=E?DURN[E.len]:'';
+  return E&&E.rep&&edNote()?'🎤 Spiel den Ton für den <b>markierten</b> Ton – danach geht es zum nächsten.'
+    :'🎤 Spiel langsam Ton für Ton. Jeder Ton kommt als <b>'+esc(len)+'</b> hinter den markierten.';
+}
+function emStart(){
+  if(EM.on||EM.busy||!E)return;
+  if(!micInfoOk){emInfo();return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){E.msg={cls:'bad',html:'Dieser Browser kann das Mikrofon hier nicht benutzen. Öffne die App „Meine Lieder“.'};edSetMsg();return}
+  const a=ctx();if(!a){E.msg={cls:'bad',html:'Ton-Ausgabe nicht verfügbar.'};edSetMsg();return}
+  if(typeof L!=='undefined'&&L.on)lStop();
+  stop();
+  EM.busy=true;const tok=++EM.req;emUi();emStatus('Mikrofon wird eingeschaltet …');
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(st=>{
+    if(tok!==EM.req||!E||document.getElementById('eigen').hidden){st.getTracks().forEach(t=>t.stop());if(tok===EM.req){EM.busy=false;emUi()}return}
+    EM.busy=false;
+    EM.stream=st;EM.src=a.createMediaStreamSource(st);EM.an=a.createAnalyser();EM.an.fftSize=2048;EM.src.connect(EM.an);
+    EM.buf=new Float32Array(EM.an.fftSize);EM.tr=LCORE.Tracker({stable:3});EM.amb=[];EM.t0=performance.now();EM.lastSound=EM.t0;EM.cnt=0;EM.mute=0;
+    EM.on=true;emUi();emStatus('Kurz still sein …');
+    EM.timer=setInterval(emTick,35);
+  }).catch(err=>{
+    if(tok!==EM.req)return;
+    EM.busy=false;emUi();const n=err&&err.name;
+    E&&(E.msg={cls:'bad',html:n==='NotAllowedError'||n==='SecurityError'?'Das Mikrofon ist nicht erlaubt. Tippe in Chrome auf das Symbol links neben der Adresse → Berechtigungen → Mikrofon erlauben. (Im Claude-Fenster geht es nicht – nutze die App „Meine Lieder“.)':n==='NotFoundError'?'Es wurde kein Mikrofon gefunden.':'Das Mikrofon konnte nicht eingeschaltet werden.'},edSetMsg());
+  });
+}
+function emStop(msg){
+  const was=EM.on||EM.busy;EM.req++;
+  if(EM.timer)clearInterval(EM.timer);EM.timer=0;
+  if(EM.stream)EM.stream.getTracks().forEach(t=>{try{t.stop()}catch(e){}});
+  try{EM.src&&EM.src.disconnect()}catch(e){}try{EM.an&&EM.an.disconnect()}catch(e){}
+  EM.stream=EM.src=EM.an=EM.buf=EM.tr=null;EM.on=false;EM.busy=false;
+  const lv=document.getElementById('emlvl');if(lv)lv.style.width='0%';
+  emUi();
+  if(was&&msg&&E){E.msg={cls:'info',html:msg};edSetMsg()}
+}
+function emMute(sec){if(!EM.on)return;EM.mute=performance.now()+sec*1000+250;EM.tr&&EM.tr.reset()}
+function emTick(){
+  if(!EM.on||!EM.an)return;
+  // Sicherheitsnetz: Editor verlassen oder gespeichert -> Mikrofon sofort aus
+  if(!E||document.getElementById('eigen').hidden){emStop();return}
+  const now=performance.now();
+  EM.an.getFloatTimeDomainData(EM.buf);
+  const rms=LCORE.rmsOf(EM.buf);
+  const lv=document.getElementById('emlvl');if(lv)lv.style.width=Math.min(100,Math.round(Math.sqrt(rms/.2)*100))+'%';
+  if(now-EM.t0<450){EM.amb.push(rms);return}
+  if(EM.amb.length){const s=EM.amb.slice().sort((a,b)=>a-b),med=s[s.length>>1];EM.gate=Math.max(.006,Math.min(.05,med*3));EM.amb=[];emStatus(emHint())}
+  if(EM.hitT&&now-EM.hitT>900){EM.hitT=0;document.getElementById('edmicbar').classList.remove('hit')}
+  if(now<EM.mute){EM.tr.reset();return}
+  let m=null;
+  if(rms>EM.gate){
+    const r=LCORE.yin(EM.buf,EM.an.context.sampleRate,75,2700,.15);
+    if(r&&r.ap<.25)m=emMidiOf(r.f);
+    EM.lastSound=now;
+  }
+  if(now-EM.lastSound>60000){emStop('🎤 Mikrofon ausgeschaltet, weil es eine Minute still war. Mit „🎤 Einspielen“ geht es weiter.');return}
+  if(EM.tr.feed(m,rms,-1))emNote(m);
+}
+// nächster Ton (keine Pause) nach dem markierten, auch in den folgenden Zeilen
+function emNextTone(){
+  const ls=E.m.lines;let l=E.l,i=E.sel;
+  for(;;){i++;if(i>=ls[l].notes.length){l++;i=-1;if(l>=ls.length)return null;continue}if(ls[l].notes[i].k!=='_')return {l,i}}
+}
+function emNote(sounding){
+  if(!E)return;
+  const k=emKeyFor(sounding,emInst(),E.m.sig||0);if(!k)return;
+  const n=edNote();
+  if(E.rep&&n){
+    edKey(k,true);
+    const nx=emNextTone();
+    if(nx){E.l=nx.l;E.sel=nx.i;edRender(true);emStatus('✓ '+emChip(k)+' eingesetzt – weiter mit dem nächsten Ton.',true)}
+    else{E.rep=false;edRender(true);emStatus('✓ '+emChip(k)+' eingesetzt – das war der letzte Ton. „Ändern“ ist jetzt aus; neue Töne kommen hinten dazu.',true)}
+  }else{
+    edKey(k,true);EM.cnt++;
+    emStatus('✓ '+emChip(k)+' eingetragen'+(EM.cnt>1?' · schon '+EM.cnt+' Töne':'')+'. Weiter spielen …',true);
+  }
+  EM.hitT=performance.now();
+}
+function emInfo(){
+  openDlg('<h3>🎤 Töne einspielen</h3><p>Du spielst die Melodie vor, die App schreibt die Töne hin. Dafür braucht sie das Mikrofon:</p>'
+   +'<p>• Die Töne werden <b>nur hier am Gerät</b> erkannt – es wird <b>nichts aufgenommen, gespeichert oder verschickt</b>.</p>'
+   +'<p>• Das Mikrofon ist <b>nur an, solange der rote Balken</b> über den Tasten zu sehen ist. Es geht von selbst aus beim Speichern, beim Verlassen des Editors, beim Wechseln der App und nach einer Minute Stille.</p>'
+   +'<p>• Das Tablet fragt beim ersten Mal, ob die App das Mikrofon benutzen darf. Bitte „Zulassen“ wählen.</p>'
+   +'<div class="row"><button class="pri" id="emok">Verstanden – Mikrofon einschalten</button><button id="emno">Lieber nicht</button></div>');
+  document.getElementById('emok').onclick=()=>{micInfoOk=true;try{localStorage.setItem('bf-mic-info','1')}catch(e){}closeDlg();emStart()};
+  document.getElementById('emno').onclick=closeDlg;
+}
+document.getElementById('edmic').onclick=()=>{if(EM.on||EM.busy)emStop();else emStart()};
+document.getElementById('emoff').onclick=()=>emStop();
+document.getElementById('eminst').addEventListener('click',e=>{const b=e.target.closest('[data-emi]');if(!b)return;
+  EM.inst=b.dataset.emi;try{localStorage.setItem('bf-ed-inst',EM.inst)}catch(x){}emInstUi();if(EM.tr)EM.tr.reset()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(EM.on||EM.busy))emStop('🎤 Mikrofon ausgeschaltet, weil die App im Hintergrund war.')});
+addEventListener('pagehide',()=>{if(EM.on||EM.busy)emStop()});
+window.__ed&&(window.__ed.EM=EM,window.__ed.emKeyFor=emKeyFor);
 
 /* Ansichten */
 function show(id){

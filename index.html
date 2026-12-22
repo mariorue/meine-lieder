@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weihnachts- und Kinderlieder für Blockflöte, Keyboard und Gitarre</title>
+<title>NoYa – Lieder für Noel &amp; Yara</title>
 <meta name="claude:search" content="Kindgerechte Übungsseite mit 44 Weihnachts-, Winter-, Kinderliedern und bekannten Klassikern für Sopranblockflöte, Keyboard und Gitarre mit Akkordgriffen und Kapodaster. Jede Note hat dieselbe Farbe wie die markierte Taste am Keyboard; man wählt oben Blockflöte oder Keyboard und sieht dazu Griffbilder oder eine Mini-Tastatur. Lieder lassen sich anhören, die aktuelle Note leuchtet auf. Für das Tablet gemacht.">
 <style>
-:root{color-scheme:light;--bg:#ffffff;--ink:#1d1a18;--soft:#f6f1ea;--line:#3a3530;--red:#c8102e;--green:#1f6b4a}
+:root{color-scheme:light;--noya:linear-gradient(110deg,#db2777 0%,#7c3aed 38%,#2563eb 70%,#0d9488 100%);--lila:#6d28d9;--bg:#ffffff;--ink:#1d1a18;--soft:#f6f1ea;--line:#3a3530;--red:#c8102e;--green:#1f6b4a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
@@ -19,7 +19,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d1a18;outline-offset:2p
 <meta name="robots" content="noindex, nofollow">
 <style>@font-face{font-family:Fredoka;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Fredoka;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Fredoka;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format('woff2')}@font-face{font-family:Nunito;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Nunito;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}@font-face{font-family:Nunito;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}</style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#c8102e">
+<meta name="theme-color" content="#7c3aed">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -27,17 +27,24 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d1a18;outline-offset:2p
 <body>
 
 <style>
-.top{background:var(--red);color:#fff}
+.top{background:var(--noya);color:#fff}
 .top .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
 .top h1{font-size:clamp(22px,3.2vw,32px)}
-.top h1 a{color:#fff;text-decoration:none}
+.top h1 a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+.top h1 .logo{width:clamp(40px,5vw,52px);height:auto;flex:none;border-radius:13px;box-shadow:0 3px 10px rgba(30,0,60,.25)}
+.top h1 .nm{display:flex;flex-direction:column;line-height:1}
+.top h1 .nm b{font:700 clamp(28px,3.6vw,38px) Fredoka,sans-serif;letter-spacing:.5px}
+.top h1 .nm small{font:600 clamp(13px,1.5vw,16px) Nunito,sans-serif;opacity:.92;margin-top:3px}
+.hello{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:linear-gradient(110deg,#fde7f3,#efe7ff 45%,#e3ecff 72%,#d9f6f2);border-radius:22px;padding:14px 18px;margin:0 0 14px;max-width:860px}
+.hello b{font:700 clamp(22px,2.8vw,28px) Fredoka,sans-serif;background:var(--noya);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hello span{font-size:16px;font-weight:700;color:#4c1d95}
 .mode{display:flex;background:rgba(255,255,255,.18);border-radius:16px;padding:4px;gap:4px}
 .mode button{background:transparent;color:#fff;min-width:118px;font-size:18px}
-.mode button[aria-pressed=true]{background:#fff;color:var(--red)}
+.mode button[aria-pressed=true]{background:#fff;color:var(--lila)}
 </style>
 <header class="top">
   <div class="wrap">
-    <h1><a href="#liste">🎄 Meine Lieder</a></h1>
+    <h1><a href="#liste" aria-label="NoYa – zur Liederliste"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset=".32" stop-color="#8b5cf6"/><stop offset=".62" stop-color="#3b82f6"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="#fff"/><g transform="translate(8 4) scale(.84)"><ellipse cx="35" cy="66" rx="12" ry="8.6" transform="rotate(-22 35 66)" fill="url(#lg)"/><ellipse cx="68" cy="59" rx="12" ry="8.6" transform="rotate(-22 68 59)" fill="url(#lg)"/><path d="M44.2 63.5V25.5 M77.2 56.5V18.5" stroke="url(#lg)" stroke-width="5" stroke-linecap="round"/><path d="M41.7 22.8 L79.7 15.8 L79.7 26.6 L41.7 33.6Z" fill="url(#lg)" stroke="url(#lg)" stroke-width="2" stroke-linejoin="round"/><path d="M20 22 l2.2 5.8 5.8 2.2 -5.8 2.2 -2.2 5.8 -2.2 -5.8 -5.8 -2.2 5.8 -2.2z" fill="url(#lg)" opacity=".9"/></g></svg><span class="nm"><b>NoYa</b><small>Lieder für Noel &amp; Yara</small></span></a></h1>
     <div class="mode" role="group" aria-label="Instrument">
       <button id="m-flute" aria-pressed="true">Blockflöte</button>
       <button id="m-kb" aria-pressed="false">Keyboard</button>
@@ -60,6 +67,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d1a18;outline-offset:2p
 .extra{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 </style>
 <main id="liste" class="list wrap" hidden>
+  <div class="hello"><b id="hellot">Hallo Noel und Yara!</b><span>🎶 Was spielen wir heute?</span></div>
   <p class="intro">Tippe auf ein Lied. Oben wählst du, ob du <b>Blockflöte</b>, <b>Keyboard</b> oder <b>Gitarre</b> spielst – alle passen zusammen. Die Farben sind überall gleich: Gleiche Farbe = gleicher Ton = gleiche Taste. Ein ↑ heißt: die schwarze Taste rechts daneben.</p>
   <div class="extra" style="margin:10px 0 0"><button data-oact="jump">⭐ Meine eigenen Lieder</button><button data-oact="new">＋ Neues Lied eintragen</button></div>
   <div id="groups"></div>
@@ -1974,6 +1982,8 @@ document.addEventListener('click',e=>{
     OWN=OWN.filter(x=>x.id!==id);saveOwn();syncOwn();const dd=draftGet();if(dd&&dd.m.id===id)lsDel(DRAFTK);if(E&&E.m.id===id)E=null;show('liste')});return}
 },true);
 
+/* Begrüßung je nach Tageszeit */
+(function(){const h=new Date().getHours(),t=document.getElementById('hellot');if(t)t.textContent=(h<5||h>=18?'Guten Abend':h<11?'Guten Morgen':'Hallo')+', Noel und Yara!'})();
 /* nur zum Testen */
 window.__ed={get E(){return E},sanit,get OWN(){return OWN},get M(){return M},toRaw,songs,fingering,N};
 
@@ -2042,7 +2052,7 @@ function lStart(){
   if(L.on||L.busy)return;
   if(mode==='guitar'){lStatus('Zuhören geht bei Blockflöte und Keyboard.','bad');return}
   if(!micInfoOk){lInfo();return}
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){lStatus('Dieser Browser kann das Mikrofon hier nicht benutzen. Öffne die App „Meine Lieder“.','bad');return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){lStatus('Dieser Browser kann das Mikrofon hier nicht benutzen. Öffne die App „NoYa“.','bad');return}
   const a=ctx();if(!a){lStatus('Ton-Ausgabe nicht verfügbar.','bad');return}
   L.busy=true;lStatus('Mikrofon wird eingeschaltet …');
   navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(st=>{
@@ -2057,7 +2067,7 @@ function lStart(){
   }).catch(err=>{
     L.busy=false;lUi();
     const n=err&&err.name;
-    lStatus(n==='NotAllowedError'||n==='SecurityError'?'Das Mikrofon ist nicht erlaubt. Tippe in Chrome auf das Symbol links neben der Adresse → Berechtigungen → Mikrofon erlauben. (Im Claude-Fenster geht es nicht – nutze die App „Meine Lieder“.)':n==='NotFoundError'?'Es wurde kein Mikrofon gefunden.':'Das Mikrofon konnte nicht eingeschaltet werden.','bad');
+    lStatus(n==='NotAllowedError'||n==='SecurityError'?'Das Mikrofon ist nicht erlaubt. Tippe in Chrome auf das Symbol links neben der Adresse → Berechtigungen → Mikrofon erlauben. (Im Claude-Fenster geht es nicht – nutze die App „NoYa“.)':n==='NotFoundError'?'Es wurde kein Mikrofon gefunden.':'Das Mikrofon konnte nicht eingeschaltet werden.','bad');
   });
 }
 function lStop(msg){
@@ -2185,7 +2195,7 @@ function emHint(){
 function emStart(){
   if(EM.on||EM.busy||!E)return;
   if(!micInfoOk){emInfo();return}
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){E.msg={cls:'bad',html:'Dieser Browser kann das Mikrofon hier nicht benutzen. Öffne die App „Meine Lieder“.'};edSetMsg();return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){E.msg={cls:'bad',html:'Dieser Browser kann das Mikrofon hier nicht benutzen. Öffne die App „NoYa“.'};edSetMsg();return}
   const a=ctx();if(!a){E.msg={cls:'bad',html:'Ton-Ausgabe nicht verfügbar.'};edSetMsg();return}
   if(typeof L!=='undefined'&&L.on)lStop();
   stop();
@@ -2200,7 +2210,7 @@ function emStart(){
   }).catch(err=>{
     if(tok!==EM.req)return;
     EM.busy=false;emUi();const n=err&&err.name;
-    E&&(E.msg={cls:'bad',html:n==='NotAllowedError'||n==='SecurityError'?'Das Mikrofon ist nicht erlaubt. Tippe in Chrome auf das Symbol links neben der Adresse → Berechtigungen → Mikrofon erlauben. (Im Claude-Fenster geht es nicht – nutze die App „Meine Lieder“.)':n==='NotFoundError'?'Es wurde kein Mikrofon gefunden.':'Das Mikrofon konnte nicht eingeschaltet werden.'},edSetMsg());
+    E&&(E.msg={cls:'bad',html:n==='NotAllowedError'||n==='SecurityError'?'Das Mikrofon ist nicht erlaubt. Tippe in Chrome auf das Symbol links neben der Adresse → Berechtigungen → Mikrofon erlauben. (Im Claude-Fenster geht es nicht – nutze die App „NoYa“.)':n==='NotFoundError'?'Es wurde kein Mikrofon gefunden.':'Das Mikrofon konnte nicht eingeschaltet werden.'},edSetMsg());
   });
 }
 function emStop(msg){

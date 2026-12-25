@@ -69,7 +69,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d1a18;outline-offset:2p
 <main id="liste" class="list wrap" hidden>
   <div class="hello"><b id="hellot">Hallo Noel und Yara!</b><span>🎶 Was spielen wir heute?</span></div>
   <p class="intro">Tippe auf ein Lied. Oben wählst du, ob du <b>Blockflöte</b>, <b>Keyboard</b> oder <b>Gitarre</b> spielst – alle passen zusammen. Die Farben sind überall gleich: Gleiche Farbe = gleicher Ton = gleiche Taste. Ein ↑ heißt: die schwarze Taste rechts daneben.</p>
-  <div class="extra" style="margin:10px 0 0"><button data-oact="jump">⭐ Meine eigenen Lieder</button><button data-oact="new">＋ Neues Lied eintragen</button></div>
+  <div class="extra" style="margin:10px 0 0"><button data-oact="jump">⭐ Meine eigenen Lieder</button><button data-oact="new">＋ Neues Lied eintragen</button><button data-go="stimmen">🎸 Gitarre stimmen</button></div>
   <div id="groups"></div>
   <div class="extra"><button data-go="griffe">Alle Griffe und Tasten ansehen</button></div>
 <p style="margin:28px 0 0;font-size:13px;opacity:.7;max-width:820px">Offenlegung gemäß § 25 Mediengesetz: Mario Rührnößl, St. Leonhard bei Freistadt. Private, nicht kommerzielle Liederseite für die Familie.</p>
@@ -144,6 +144,71 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d1a18;outline-offset:2p
 .legend em{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}
 .kbbig{overflow-x:auto;background:var(--soft);border-radius:18px;padding:14px}
 .kbbig svg{display:block;width:100%;min-width:640px;height:auto}
+</style>
+<section id="stimmen" class="tu wrap" hidden>
+  <div class="extra" style="margin:14px 0 4px"><button data-go="liste" aria-label="Zurück zur Liederliste">☰ Zurück zu den Liedern</button></div>
+  <h2>🎸 Gitarre stimmen</h2>
+  <p class="tuhint">Normale Stimmung <b>E A D G H e</b> (a = 440 Hz). Kapodaster vorher abnehmen. Halte die Gitarre nah ans Tablet, zupf <b>eine</b> Saite und lass sie ausklingen.</p>
+  <div class="tubox" id="tubox">
+    <div class="tutop">
+      <div class="tunote"><b id="tunote">–</b><span id="tusub"></span></div>
+      <div class="tumic" id="tumic" hidden><span class="tudot" aria-hidden="true"></span>Mikrofon an<span class="tulv" aria-hidden="true"><i id="tulvl"></i></span></div>
+    </div>
+    <div class="tuscale" aria-hidden="true"><div class="tuzone"></div><div class="tumid"></div><div class="tuneedle" id="tuneedle"></div></div>
+    <div class="tulab" aria-hidden="true"><span>zu tief</span><span>passt</span><span>zu hoch</span></div>
+    <p class="tumsg" id="tumsg" aria-live="polite"></p>
+    <p class="tuhz" id="tuhz"></p>
+  </div>
+  <div class="tustrings" id="tustrings" role="group" aria-label="Saiten – antippen, um eine Saite fest zu wählen"></div>
+  <p class="tumode" id="tumode"></p>
+  <div class="extra tubtns"><button id="tustart" class="tugo">🎤 Stimmen starten</button><button id="turef">🔊 Ton anhören</button><button id="tureset">↺ Neu anfangen</button></div>
+  <p class="tuall" id="tuall" hidden>🎉 Alle sechs Saiten sind gestimmt – viel Spaß beim Spielen!</p>
+  <details class="tuhow"><summary>So stimmst du – Schritt für Schritt</summary><ol>
+    <li>Auf <b>„🎤 Stimmen starten“</b> tippen.</li>
+    <li>Mit der <b>dicksten Saite (6 · E)</b> anfangen: einmal zupfen und ausklingen lassen.</li>
+    <li>Zeigt die App <b>„zu tief“</b>, den Wirbel dieser Saite <b>langsam fester</b> drehen; bei <b>„zu hoch“</b> lockerer. Immer nur ein kleines Stück, dann wieder zupfen.</li>
+    <li>Wird es <b>grün</b> und erscheint <b>„✓ Passt genau!“</b>, ist die Saite fertig – sie bekommt ein ✓.</li>
+    <li>Dann die nächste Saite: 5 · A, 4 · D, 3 · G, 2 · H und zuletzt 1 · e.</li>
+    <li>Zum Schluss alle noch einmal kurz prüfen – beim Stimmen ziehen sich die Saiten gegenseitig ein wenig nach.</li>
+  </ol><p><b>Tipp:</b> Findet die App die Saite nicht (z. B. weil sie sehr verstimmt ist), tippe die Saite unten an. Dann vergleicht sie nur noch mit dieser. Mit <b>„🔊 Ton anhören“</b> hörst du, wie die Saite klingen soll.</p></details>
+</section>
+<style>
+.tu{padding-top:18px;padding-bottom:160px;max-width:980px}
+.tu h2{font-size:30px;margin:8px 0 4px}
+.tuhint{margin:0 0 14px;max-width:820px}
+.tubox{background:var(--soft);border:3px solid transparent;border-radius:24px;padding:16px 20px 12px;transition:background .2s,border-color .2s}
+.tubox.ok{background:#dff1e7;border-color:#1f9d55}.tubox.lo,.tubox.hi{background:#fff3e6;border-color:#f07f2a}
+.tutop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tunote{display:flex;align-items:baseline;gap:14px}
+.tunote b{font:700 clamp(64px,9vw,96px)/1 Fredoka,sans-serif;min-width:1ch}
+.tunote span{font-weight:800;font-size:18px}
+.tumic{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:#c8102e}
+.tudot{width:14px;height:14px;border-radius:50%;background:#c8102e;animation:empulse 1.2s ease-in-out infinite}
+@keyframes empulse{50%{opacity:.35;transform:scale(.8)}}
+.tulv{width:90px;height:10px;border-radius:5px;background:#f3d4d9;overflow:hidden}.tulv i{display:block;height:100%;width:0;background:#c8102e;transition:width .08s linear}
+.tuscale{position:relative;height:56px;margin:14px 0 4px;border-radius:14px;background:#fff repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#cfc8c2 calc(10% - 2px) 10%);border:2px solid var(--line)}
+.tuzone{position:absolute;top:0;bottom:0;left:46%;width:8%;background:#bfe6cf}
+.tumid{position:absolute;top:-4px;bottom:-4px;left:50%;width:3px;margin-left:-1.5px;background:#1f9d55;border-radius:2px}
+.tuneedle{position:absolute;top:-8px;bottom:-8px;left:50%;width:8px;margin-left:-4px;background:#1d1a18;border-radius:4px;transition:left .15s ease-out,opacity .2s;box-shadow:0 0 0 2px #fff}
+.tubox.ok .tuneedle{background:#1f9d55}.tubox.lo .tuneedle,.tubox.hi .tuneedle{background:#c2410c}
+.tulab{display:flex;justify-content:space-between;font-weight:800;font-size:14px;color:#57534e}
+.tumsg{font:700 clamp(20px,2.6vw,26px)/1.25 Fredoka,sans-serif;margin:10px 0 2px;min-height:1.25em}
+.tuhz{margin:0;font-weight:700;color:#57534e;min-height:1.2em}
+.tustrings{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:16px 0 6px}
+.tustrings button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;min-height:96px;border-radius:18px;position:relative}
+.tustrings .no{position:absolute;top:6px;left:10px;font-size:13px;font-weight:800;opacity:.7}
+.tustrings b{font:700 34px/1 Fredoka,sans-serif}
+.tustrings small{font-size:12.5px;font-weight:700;line-height:1.2}
+.tustrings button.cur{outline:3px solid #6d28d9;outline-offset:2px}
+.tustrings button[aria-pressed=true]{background:#1d1a18;color:#fff}
+.tustrings button.ok{background:#dff1e7;color:#14532d}.tustrings button.ok[aria-pressed=true]{background:#14532d;color:#fff}
+.tumode{margin:4px 0 10px;font-weight:700;color:#57534e}
+.tubtns .tugo{background:#6d28d9;color:#fff}.tubtns .tugo[aria-pressed=true]{background:#c8102e}
+.tuall{font:700 22px Fredoka,sans-serif;color:#14532d;background:#dff1e7;border-radius:16px;padding:12px 16px}
+.tuhow{margin-top:16px;background:var(--soft);border-radius:18px;padding:12px 16px}.tuhow summary{font-weight:800;cursor:pointer;min-height:32px}
+.tuhow li{margin:4px 0}
+@media (max-width:640px){.tustrings{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.tudot{animation:none}.tuneedle{transition:none}}
 </style>
 <section id="griffe" class="gr wrap" hidden>
   <div class="extra" style="margin:14px 0 4px"><button data-go="liste" aria-label="Zurück zur Liederliste">☰ Zurück zu den Liedern</button></div>
@@ -1173,6 +1238,7 @@ function renderSong(si){
     const cap=capoOf(s);
     h+='<div class="gopt"><span class="seg2" role="group" aria-label="Kapodaster"><button data-cap="ohne" aria-pressed="'+(GT.capo==='ohne')+'">Ohne Kapo</button><button data-cap="mit" aria-pressed="'+(GT.capo==='mit')+'">Mit Kapo</button></span><span class="capinfo">'+(s.capo===0?'Kein Kapodaster nötig – die Griffe sind schon leicht.':cap?'<b>Kapodaster in den '+cap+'. Bund klemmen.</b> Dann klingt alles wie auf dem Blatt und passt zu Flöte und Keyboard.':'Griffe wie auf dem Blatt (ohne Kapo). Mit Kapo im '+s.capo+'. Bund wären sie leichter.')+'</span></div>';
     if(s.chordNote)h+='<p class="hint"><i>'+esc(s.chordNote)+'</i></p>';
+    h+='<p class="hint"><button data-go="stimmen">🎸 Gitarre vorher stimmen</button></p>';
     h+='<p class="hint"><b>Schlagmuster ('+s.time+'):</b> <span class="pat">'+PATTERN[s.time]+'</span> pro Takt, alle Saiten nach unten. Für den Anfang reicht <b>ein Schlag, wenn ein neuer Akkord kommt</b>. Die roten Akkorde stehen über der Note, bei der gewechselt wird.</p>';
     h+='<div class="chords">'+s.chordList.map(ch=>{const n=gName(s,ch),sh=shape(n);return '<div class="chd" data-ch="'+esc(ch)+'" role="button" tabindex="0" aria-label="Akkord '+esc(gLabel(s,ch))+'"><b>'+esc(gLabel(s,ch))+'</b>'+(capoOf(s)?'<small>klingt wie '+esc(ch)+'</small>':'')+chordSvg(n,104)+'<small class="lvl l'+sh.lv+'">'+GLV[sh.lv]+'</small></div>'}).join('')+'</div>';
   }else
@@ -2344,21 +2410,187 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&(EM.on||EM
 addEventListener('pagehide',()=>{if(EM.on||EM.busy)emStop()});
 window.__ed&&(window.__ed.EM=EM,window.__ed.emKeyFor=emKeyFor);
 
+/* ---------- Gitarre stimmen ---------- */
+/* Datenschutz wie beim Zuhören: alles nur hier am Gerät, nichts wird aufgenommen, gespeichert oder verschickt.
+   Ausgewertet wird immer nur das gerade klingende Stück von ca. 85 ms. */
+const TSTR=[ // Standardstimmung, Kammerton a = 440 Hz
+  {no:6,n:'E',sub:'dickste Saite',m:40},{no:5,n:'A',sub:'',m:45},{no:4,n:'D',sub:'',m:50},
+  {no:3,n:'G',sub:'',m:55},{no:2,n:'H',sub:'',m:59},{no:1,n:'e',sub:'dünnste Saite',m:64}];
+TSTR.forEach(s=>s.f=440*Math.pow(2,(s.m-69)/12));
+const TU={on:false,busy:false,req:0,stream:null,src:null,an:null,buf:null,timer:0,gate:.005,amb:[],t0:0,lastSound:0,mute:0,
+  sel:-1,cur:-1,cand:-1,candN:0,hist:[],cents:null,okSince:0,done:[false,false,false,false,false,false],lastShow:0};
+
+/* Genaue Tonhöhe (YIN mit Feinabgleich auf der Differenzfunktion), für 70–420 Hz */
+function tuPitch(buf,sr){
+  const W=buf.length>>1,tmin=Math.floor(sr/420),tmax=Math.min(W-2,Math.ceil(sr/70));
+  const d=new Float32Array(tmax+2);
+  for(let t=1;t<=tmax+1;t++){let s=0;for(let i=0;i<W;i++){const x=buf[i]-buf[i+t];s+=x*x}d[t]=s}
+  const c=new Float32Array(tmax+2);c[0]=1;let run=0;
+  for(let t=1;t<=tmax+1;t++){run+=d[t];c[t]=run>0?d[t]*t/run:1}
+  let tau=-1;
+  for(let t=tmin;t<=tmax;t++){if(c[t]<.12){while(t+1<=tmax&&c[t+1]<c[t])t++;tau=t;break}}
+  if(tau<0){ // kein klarer Treffer: bestes Minimum, wenn es deutlich genug ist
+    let best=tmin;for(let t=tmin;t<=tmax;t++)if(c[t]<c[best])best=t;
+    if(c[best]>.3)return null;tau=best;
+  }
+  const a=d[tau-1],b=d[tau],g=d[tau+1],den=a-2*b+g;
+  const sh=den>0?.5*(a-g)/den:0,tt=tau+(Math.abs(sh)<1?sh:0);
+  return {f:sr/tt,ap:c[tau]};
+}
+const tuCents=(f,ref)=>1200*Math.log2(f/ref);
+// in Oktaven zur Zielfrequenz schieben (falls der Obertöne wegen eine Oktave daneben gemessen wurde)
+function tuFold(f,ref){while(f/ref>1.4142)f/=2;while(ref/f>1.4142)f*=2;return f}
+
+function tuNearest(f){let bi=0,bc=1e9;TSTR.forEach((s,i)=>{const c=Math.abs(tuCents(f,s.f));if(c<bc){bc=c;bi=i}});return {i:bi,c:bc}}
+
+function tuUi(){
+  const st=document.getElementById('tustrings');if(!st)return;
+  st.innerHTML=TSTR.map((s,i)=>'<button data-tus="'+i+'" aria-pressed="'+(TU.sel===i)+'" class="'+(TU.done[i]?'ok':'')+(TU.cur===i&&TU.on?' cur':'')+'">'
+    +'<span class="no">'+s.no+'</span><b>'+s.n+'</b><small>'+(TU.done[i]?'✓ gestimmt':s.sub||'&nbsp;')+'</small></button>').join('');
+  const b=document.getElementById('tustart');b.textContent=TU.on||TU.busy?'⏹ Mikrofon aus':'🎤 Stimmen starten';b.setAttribute('aria-pressed',String(TU.on||TU.busy));
+  document.getElementById('tumode').textContent=TU.sel<0?'Automatisch: die App erkennt die Saite selbst.':'Saite '+TSTR[TU.sel].no+' ('+TSTR[TU.sel].n+') ist fest gewählt – nochmal antippen für automatisch.';
+  document.getElementById('tumic').hidden=!(TU.on||TU.busy);
+  const all=TU.done.every(Boolean);document.getElementById('tuall').hidden=!all;
+}
+function tuShow(){
+  const tgt=TU.sel>=0?TU.sel:TU.cur,big=document.getElementById('tunote'),sub=document.getElementById('tusub'),
+    msg=document.getElementById('tumsg'),nd=document.getElementById('tuneedle'),box=document.getElementById('tubox'),hz=document.getElementById('tuhz');
+  if(!big)return;
+  const c=TU.cents;
+  big.textContent=tgt>=0?TSTR[tgt].n:'–';
+  sub.textContent=tgt>=0?'Saite '+TSTR[tgt].no+(TSTR[tgt].sub?' · '+TSTR[tgt].sub:''):'';
+  let cls='',t;
+  if(TU.refUntil&&performance.now()<TU.refUntil){t='🔊 So klingt Saite '+TSTR[TU.refI].no+' ('+TSTR[TU.refI].n+') richtig gestimmt.'+(TU.on?' Danach hört die App wieder zu.':'')}
+  else if(!TU.on){t=TU.busy?'Mikrofon wird eingeschaltet …':'Tippe auf „🎤 Stimmen starten“ und zupf dann eine Saite.'}
+  else if(c===null){t=TU.t0&&performance.now()-TU.t0<450?'Kurz still sein …':tgt>=0&&TU.sel>=0?'Zupf die Saite '+TSTR[tgt].no+' ('+TSTR[tgt].n+') an …':'Zupf eine Saite an …'}
+  else if(Math.abs(c)<=4){cls='ok';
+    if(TU.okSince&&performance.now()-TU.okSince>600){const nx=TU.done.findIndex((d,j)=>!d&&j!==tgt);
+      t='✓ Passt genau!'+(TU.done.every(Boolean)?' Alle Saiten fertig.':nx>=0?' Weiter mit Saite '+TSTR[nx].no+' ('+TSTR[nx].n+').':'')}
+    else t='✓ Fast – kurz halten …'}
+  else if(c<-50){cls='lo';t='Viel zu tief – Wirbel fester drehen (straffer).'}
+  else if(c>50){cls='hi';t='Viel zu hoch – Wirbel lockerer drehen.'}
+  else if(c<0){cls='lo';t=c<-15?'Zu tief – Wirbel etwas fester drehen.':'Ein bisschen zu tief – ganz wenig fester.'}
+  else{cls='hi';t=c>15?'Zu hoch – Wirbel etwas lockerer drehen.':'Ein bisschen zu hoch – ganz wenig lockerer.'}
+  msg.textContent=t;box.className='tubox '+cls;
+  const v=c===null?0:Math.max(-50,Math.min(50,c));
+  nd.style.left=(50+v)+'%';nd.style.opacity=c===null?'.25':'1';
+  hz.textContent=c===null||tgt<0?'':(c>0?'+':'')+Math.round(c)+' Cent';
+}
+function tuStart(){
+  if(TU.on||TU.busy)return;
+  if(!micInfoOk){tuInfo();return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){document.getElementById('tumsg').textContent='Dieser Browser kann das Mikrofon hier nicht benutzen. Öffne die App „NoYa“.';return}
+  const a=ctx();if(!a)return;
+  if(typeof L!=='undefined'&&L.on)lStop();
+  stop();TU.busy=true;const tok=++TU.req;tuUi();tuShow();
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(st=>{
+    if(tok!==TU.req||document.getElementById('stimmen').hidden){st.getTracks().forEach(t=>t.stop());if(tok===TU.req){TU.busy=false;tuUi();tuShow()}return}
+    TU.busy=false;TU.stream=st;TU.src=a.createMediaStreamSource(st);TU.an=a.createAnalyser();TU.an.fftSize=4096;TU.src.connect(TU.an);
+    TU.buf=new Float32Array(TU.an.fftSize);TU.amb=[];TU.t0=performance.now();TU.lastSound=TU.t0;TU.hist=[];TU.cents=null;TU.okSince=0;TU.cand=-1;TU.candN=0;
+    TU.on=true;tuUi();tuShow();TU.timer=setInterval(tuTick,45);
+  }).catch(err=>{
+    if(tok!==TU.req)return;TU.busy=false;tuUi();tuShow();const n=err&&err.name;
+    document.getElementById('tumsg').textContent=n==='NotAllowedError'||n==='SecurityError'?'Das Mikrofon ist nicht erlaubt. Tippe in Chrome auf das Symbol links neben der Adresse → Berechtigungen → Mikrofon erlauben. (Im Claude-Fenster geht es nicht – nutze die App „NoYa“.)':n==='NotFoundError'?'Es wurde kein Mikrofon gefunden.':'Das Mikrofon konnte nicht eingeschaltet werden.';
+  });
+}
+function tuStop(msg){
+  TU.req++;if(TU.timer)clearInterval(TU.timer);TU.timer=0;
+  if(TU.stream)TU.stream.getTracks().forEach(t=>{try{t.stop()}catch(e){}});
+  try{TU.src&&TU.src.disconnect()}catch(e){}try{TU.an&&TU.an.disconnect()}catch(e){}
+  TU.stream=TU.src=TU.an=TU.buf=null;TU.on=false;TU.busy=false;TU.cents=null;TU.okSince=0;TU.t0=0;
+  const lv=document.getElementById('tulvl');if(lv)lv.style.width='0%';
+  tuUi();tuShow();if(msg)document.getElementById('tumsg').textContent=msg;
+}
+function tuTick(){
+  if(!TU.on||!TU.an)return;
+  if(document.getElementById('stimmen').hidden){tuStop();return}
+  const now=performance.now();
+  TU.an.getFloatTimeDomainData(TU.buf);
+  const rms=LCORE.rmsOf(TU.buf);
+  const lv=document.getElementById('tulvl');if(lv)lv.style.width=Math.min(100,Math.round(Math.sqrt(rms/.15)*100))+'%';
+  if(now-TU.t0<450){TU.amb.push(rms);tuShow();return}
+  if(TU.amb.length){const s=TU.amb.slice().sort((a,b)=>a-b);TU.gate=Math.max(.004,Math.min(.05,s[s.length>>1]*3));TU.amb=[]}
+  if(now-TU.lastSound>90000){tuStop('🎤 Mikrofon ausgeschaltet, weil es 1½ Minuten still war.');return}
+  if(now<TU.mute){TU.hist=[];TU.cents=null;TU.okSince=0;tuShow();return}
+  let r=null;
+  if(rms>TU.gate){r=tuPitch(TU.buf,TU.an.context.sampleRate);TU.lastSound=now}
+  if(!r||r.ap>.3){ // Stille oder kein klarer Ton: Anzeige kurz halten, dann zurücksetzen
+    if(now-TU.lastShow>1200){TU.cents=null;TU.hist=[];TU.okSince=0;tuShow()}
+    return;
+  }
+  let i;
+  if(TU.sel>=0)i=TU.sel;
+  else{ // automatisch: Saite erst wechseln, wenn sie 3 Messungen lang dieselbe ist
+    const nb=tuNearest(r.f);
+    if(nb.i!==TU.cur){if(nb.i===TU.cand)TU.candN++;else{TU.cand=nb.i;TU.candN=1}
+      if(TU.candN>=3||TU.cur<0){TU.cur=nb.i;TU.hist=[];TU.okSince=0;TU.candN=0;tuUi()}}
+    else TU.candN=0;
+    i=TU.cur;
+  }
+  const ref=TSTR[i].f;
+  const f=TU.sel>=0?tuFold(r.f,ref):r.f;
+  const c=tuCents(f,ref);
+  TU.hist.push(c);if(TU.hist.length>5)TU.hist.shift();
+  const s=TU.hist.slice().sort((a,b)=>a-b);TU.cents=s[s.length>>1];TU.lastShow=now;
+  if(Math.abs(TU.cents)<=4){if(!TU.okSince)TU.okSince=now;
+    if(now-TU.okSince>600&&!TU.done[i]){TU.done[i]=true;tuUi()}}
+  else TU.okSince=0;
+  tuShow();
+}
+// Vergleichston: gezupfte Saite, klingt länger als beim Liederspielen
+function tuRef(){
+  const i=TU.sel>=0?TU.sel:TU.cur>=0?TU.cur:Math.max(0,TU.done.indexOf(false));
+  const a=ctx();if(!a)return;stop();
+  const m=TSTR[i].m,st=a.currentTime+.02,f=TSTR[i].f;
+  const o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),g2=a.createGain(),lp=a.createBiquadFilter();
+  o.type='sawtooth';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*2;g2.gain.value=.35;
+  lp.type='lowpass';lp.frequency.setValueAtTime(3600,st);lp.frequency.exponentialRampToValueAtTime(900,st+1.5);
+  o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(a.destination);
+  const vol=m<50?.2:.13;
+  g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(vol,st+.008);g.gain.exponentialRampToValueAtTime(.001,st+3);
+  o.start(st);o2.start(st);o.stop(st+3.05);o2.stop(st+3.05);nodes.push(o,o2);
+  if(TU.sel<0&&TU.cur!==i){TU.cur=i;tuUi()}
+  TU.mute=TU.refUntil=performance.now()+3300;TU.refI=i;TU.cents=null;tuShow();
+  clearTimeout(TU.refT);TU.refT=setTimeout(tuShow,3350);
+}
+function tuInfo(){
+  openDlg('<h3>🎸 Gitarre stimmen</h3><p>Zum Stimmen hört die App über das Mikrofon zu:</p>'
+   +'<p>• Die Töne werden <b>nur hier am Gerät</b> gemessen – es wird <b>nichts aufgenommen, gespeichert oder verschickt</b>.</p>'
+   +'<p>• Das Mikrofon ist <b>nur an, solange der rote Punkt</b> leuchtet. Es geht von selbst aus, wenn du den Stimm-Bereich verlässt, die App wechselst oder es länger still ist.</p>'
+   +'<p>• Das Tablet fragt beim ersten Mal, ob die App das Mikrofon benutzen darf. Bitte „Zulassen“ wählen.</p>'
+   +'<div class="row"><button class="pri" id="tuok">Verstanden – Mikrofon einschalten</button><button id="tuno">Lieber nicht</button></div>');
+  document.getElementById('tuok').onclick=()=>{micInfoOk=true;try{localStorage.setItem('bf-mic-info','1')}catch(e){}closeDlg();tuStart()};
+  document.getElementById('tuno').onclick=closeDlg;
+}
+function renderTuner(){TU.hist=[];TU.cents=null;tuUi();tuShow()}
+document.getElementById('tustart').onclick=()=>{if(TU.on||TU.busy)tuStop();else tuStart()};
+document.getElementById('turef').onclick=tuRef;
+document.getElementById('tureset').onclick=()=>{TU.done=TU.done.map(()=>false);TU.sel=-1;TU.cur=-1;tuUi();tuShow()};
+document.getElementById('tustrings').addEventListener('click',e=>{const b=e.target.closest('[data-tus]');if(!b)return;
+  const i=+b.dataset.tus;TU.sel=TU.sel===i?-1:i;if(TU.sel>=0)TU.cur=TU.sel;TU.hist=[];TU.cents=null;TU.okSince=0;tuUi();tuShow()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(TU.on||TU.busy))tuStop('🎤 Mikrofon ausgeschaltet, weil die App im Hintergrund war.')});
+addEventListener('pagehide',()=>{if(TU.on||TU.busy)tuStop()});
+window.__ed&&(window.__ed.TU=TU,window.__ed.tuPitch=tuPitch);
+
 /* Ansichten */
 function show(id){
   stop();if(!mit.hidden)mitClose();
+  if(typeof TU!=='undefined'&&(TU.on||TU.busy)&&id!=='stimmen')tuStop();
   const si=songs.findIndex(s=>s.id===id);
   if(!dlgw.hidden)closeDlg();
   const ed=si<0&&id==='bearbeiten';
-  document.getElementById('liste').hidden=!(si<0&&id!=='griffe'&&!ed);
+  const tu=si<0&&id==='stimmen';
+  document.getElementById('liste').hidden=!(si<0&&id!=='griffe'&&!ed&&!tu);
+  document.getElementById('stimmen').hidden=!tu;
   document.getElementById('lied').hidden=si<0;
   document.getElementById('griffe').hidden=id!=='griffe';
   document.getElementById('eigen').hidden=!ed;
   if(si>=0)renderSong(si);
   else if(id==='griffe')renderGrips();
   else if(ed)edOpen();
+  else if(tu)renderTuner();
   else renderList();
-  const want=si>=0?id:(id==='griffe'?'griffe':ed?'bearbeiten':'liste');
+  const want=si>=0?id:(id==='griffe'?'griffe':ed?'bearbeiten':tu?'stimmen':'liste');
   if(location.hash.slice(1)!==want){try{history.replaceState(null,'','#'+want)}catch(e){}}
   scrollTo(0,0);
 }
@@ -2370,7 +2602,7 @@ function setMode(m){
   tk.hidden=true;stop();
   const id=location.hash.slice(1)||'liste';
   const si=songs.findIndex(s=>s.id===id);
-  if(si>=0)renderSong(si);else if(id==='griffe')renderGrips();else if(id==='bearbeiten'&&E)edRender();else renderList();
+  if(si>=0)renderSong(si);else if(id==='griffe')renderGrips();else if(id==='bearbeiten'&&E)edRender();else if(id==='stimmen')renderTuner();else renderList();
 }
 document.getElementById('m-flute').onclick=()=>setMode('flute');
 document.getElementById('m-kb').onclick=()=>setMode('kb');
